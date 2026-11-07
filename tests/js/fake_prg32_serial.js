@@ -149,8 +149,12 @@
     const port = {
       device,
       getInfo: () => ({ usbVendorId: 0x303a, usbProductId: 0x1001 }),
+      readable: null,
+      writable: null,
       async open() {
         if (device.busy) throw networkError('Failed to open serial port.');
+        // As in Chrome: a port this page already holds cannot be opened again until it is closed.
+        if (this.readable) throw Object.assign(new Error('The port is already open.'), { name: 'InvalidStateError' });
         device.opened += 1;
         this.readable = new ReadableStream({
           start(c) {
@@ -167,7 +171,7 @@
         });
       },
       async setSignals() { device.setSignalsCalls += 1; },
-      async close() { device.closed += 1; controller = null; }
+      async close() { device.closed += 1; controller = null; this.readable = null; this.writable = null; }
     };
     return port;
   }

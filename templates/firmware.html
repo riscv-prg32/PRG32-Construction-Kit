@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ t("firmware.title", name=(site.name)) }}{% endblock %}
+{% block content %}
+{# Firmware (docs/firmware.md): a PRG32 firmware release onto an ESP32-C6 over Web Serial with esptool-js.
+   firmware_flash.js; the release files come from the kit's own server (firmware.py). #}
+<div id="firmwarePage" data-source="{{ firmware_source }}">
+  <h1 class="h3 mb-2"><i class="bi bi-motherboard" aria-hidden="true"></i> {{ t("firmware.heading") }}</h1>
+  <p class="text-muted">{{ t("firmware.intro") }}</p>
+  <div class="alert alert-info" role="note"><i class="bi bi-shield-check" aria-hidden="true"></i> {{ t("firmware.kept") }}</div>
+  <div id="firmwareUnsupported" class="alert alert-warning d-none" role="status">{{ t("firmware.unsupported") }}</div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <section class="card shadow-sm mb-4" aria-labelledby="firmwareReleaseTitle">
+        <div class="card-header"><h2 class="h6 mb-0" id="firmwareReleaseTitle">{{ t("firmware.step_release") }}</h2></div>
+        <div class="card-body">
+          <label class="form-label" for="firmwareRelease">{{ t("firmware.release") }}</label>
+          <div class="input-group mb-2">
+            <select class="form-select" id="firmwareRelease" aria-describedby="firmwareReleaseInfo"></select>
+            <button class="btn btn-outline-secondary" type="button" id="firmwareRefresh"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> {{ t("firmware.refresh") }}</button>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="firmwarePrereleases">
+            <label class="form-check-label" for="firmwarePrereleases">{{ t("firmware.prereleases") }}</label>
+          </div>
+          <div class="small text-muted" id="firmwareReleaseInfo" aria-live="polite"></div>
+          <div class="small text-muted mt-1">{% if firmware_source == "mirror" %}{{ t("firmware.source_mirror") }}{% else %}{{ t("firmware.source_github") }}{% endif %}</div>
+        </div>
+      </section>
+
+      <section class="card shadow-sm mb-4" aria-labelledby="firmwareProfileTitle">
+        <div class="card-header"><h2 class="h6 mb-0" id="firmwareProfileTitle">{{ t("firmware.step_profile") }}</h2></div>
+        <div class="card-body">
+          <label class="form-label" for="firmwareProfile">{{ t("firmware.profile") }}</label>
+          <select class="form-select mb-2" id="firmwareProfile" aria-describedby="firmwareProfileHelp firmwareProfileDescription"></select>
+          <div class="form-text" id="firmwareProfileHelp">{{ t("firmware.profile_help") }}</div>
+          <p class="small mt-2 mb-0" id="firmwareProfileDescription"></p>
+          <div class="alert alert-danger mt-3 d-none" role="alert" id="firmwareWarning">
+            <p class="mb-2"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> <strong>{{ t("firmware.warning") }}</strong> <span id="firmwareWarningText"></span></p>
+            <div class="form-check mb-0">
+              <input class="form-check-input" type="checkbox" id="firmwareWarningConfirm">
+              <label class="form-check-label" for="firmwareWarningConfirm">{{ t("firmware.warning_confirm") }}</label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-lg-6">
+      <section class="card shadow-sm mb-4" aria-labelledby="firmwareDownloadTitle">
+        <div class="card-header"><h2 class="h6 mb-0" id="firmwareDownloadTitle">{{ t("firmware.step_download") }}</h2></div>
+        <div class="card-body">
+          <p class="small text-muted">{{ t("firmware.download_help") }}</p>
+          <div class="table-responsive">
+            <table class="table table-sm small mb-2" aria-describedby="firmwareDownloadTitle">
+              <thead><tr><th scope="col">{{ t("firmware.offset") }}</th><th scope="col">{{ t("firmware.part") }}</th><th scope="col">{{ t("firmware.size") }}</th><th scope="col">{{ t("firmware.check") }}</th></tr></thead>
+              <tbody id="firmwareParts"></tbody>
+            </table>
+          </div>
+          <button class="btn btn-outline-primary" type="button" id="firmwareDownload" disabled><i class="bi bi-cloud-download" aria-hidden="true"></i> {{ t("firmware.download") }}</button>
+        </div>
+      </section>
+
+      <section class="card shadow-sm mb-4" aria-labelledby="firmwareFlashTitle">
+        <div class="card-header"><h2 class="h6 mb-0" id="firmwareFlashTitle"><i class="bi bi-usb-symbol" aria-hidden="true"></i> {{ t("firmware.step_flash") }}</h2></div>
+        <div class="card-body">
+          <p class="small text-muted">{{ t("firmware.flash_help") }}</p>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="firmwareEraseAll">
+            <label class="form-check-label" for="firmwareEraseAll">{{ t("firmware.erase_all") }}</label>
+          </div>
+          <div class="alert alert-danger d-none" role="alert" id="firmwareEraseWarning">
+            <p class="mb-2"><i class="bi bi-exclamation-octagon" aria-hidden="true"></i> {{ t("firmware.erase_warning") }}</p>
+            <div class="form-check mb-0">
+              <input class="form-check-input" type="checkbox" id="firmwareEraseConfirm">
+              <label class="form-check-label" for="firmwareEraseConfirm">{{ t("firmware.erase_confirm") }}</label>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-primary" type="button" id="firmwareFlash" disabled><i class="bi bi-lightning-charge" aria-hidden="true"></i> <span id="firmwareFlashLabel">{{ t("firmware.flash") }}</span></button>
+            <button class="btn btn-outline-secondary" type="button" id="firmwareCheck"><i class="bi bi-info-circle" aria-hidden="true"></i> {{ t("firmware.read_version") }}</button>
+          </div>
+          <div class="progress mt-3 d-none" role="progressbar" aria-label="{{ t('firmware.progress') }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="firmwareProgress"><div class="progress-bar"></div></div>
+          <div class="small mt-2" id="firmwareStatus" aria-live="polite"></div>
+          <pre class="small bg-body-tertiary border rounded p-2 mt-2 d-none text-wrap" id="firmwareLog" aria-label="{{ t('firmware.log') }}"></pre>
+          <p class="small text-muted mt-2 mb-0">{{ t("firmware.reset_hint") }}</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/firmware_flash.js') }}"></script>
+{% endblock %}

@@ -34,6 +34,7 @@ and what is still open. Reporting: contact the maintainers privately.
 | SSO forgery | HMAC-signed requests and one-time tickets | `sso_protocol.py` |
 | Host files in handwritten assembly | Directive allow-list; no `include`/`incbin`/`_Pragma` words; only simple `#define` and `#if` lines; entry labels checked | `source_project.py` `validate_asm_source` |
 | Malicious project archives | Size, entry-count and per-file limits; no `..`, absolute paths, backslashes, links or encryption; only manifest-listed files are read; imported project always owned by the importer | `project_format.py` |
+| A firmware release that would erase cartridges or Wi-Fi settings, or a changed download | Only the GitHub releases API and downloads of `PRG32_FIRMWARE_REPO` (or the configured mirror), with a timeout and a size limit; the token goes to the API host only and is dropped on a redirect to another host; a manifest is refused unless its parts sit at `0x0`, `0x8000` and `0x10000` and end before NVS and the cartridge slots; each part is served only when its size and SHA-256 match, and checked again in the browser before writing; a full erase needs its own confirmation | `firmware.py`, `static/js/prg32_firmware.js`, [firmware.md](firmware.md) |
 
 ## Threat model — open items
 

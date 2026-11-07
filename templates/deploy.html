@@ -39,6 +39,8 @@
           <p class="small text-muted">{{ t("deploy.usb_help") }}</p>
           <div class="alert alert-info small" role="note">{{ t("deploy.usb_auto_help") }}</div>
           <div id="usbDeployUnsupported" class="alert alert-warning d-none" role="status">{{ t("deploy.usb_unsupported") }}</div>
+          {# The resident firmware itself is written on its own page (firmware.html, docs/firmware.md). #}
+          <p class="small"><a href="/firmware" id="deployFirmwareLink"><i class="bi bi-motherboard" aria-hidden="true"></i> {{ t("deploy.firmware_link") }}</a></p>
           <label class="form-label" for="usbDeploySlot">{{ t("deploy.slot") }}</label>
           <select class="form-select mb-3" id="usbDeploySlot">
             <option value="" selected>{{ t("deploy.usb_choose_slot") }}</option>

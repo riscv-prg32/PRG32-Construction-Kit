@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Firmware: a PRG32 firmware release onto a board, from the browser
+
+- **New Firmware page** (`/firmware`, linked from the Deploy page's USB card): choose a published
+  PRG32 firmware release (newest first, with its cartridge ABI) and the board's pin profile,
+  download and check it, and flash it over USB with esptool-js. Only the bootloader, partition
+  table and application are written: cartridges, Wi-Fi settings, calibration and scores stay
+  ([firmware.md](firmware.md)).
+- The kit's server fetches releases from GitHub (or a school mirror, for classrooms without
+  internet), checks every part's SHA-256 and keeps them in a bounded cache; the browser checks
+  them again before writing. The `pcb1` warning and a full erase each need a confirmation.
+- Not yet run on a board from the page: tested with a pretend GitHub, PRG32 and esptool-js.
+
 ### USB deploy: clearer messages, no slot chosen for you
 
 - **A pulled cable is not a busy port:** the Deploy page used to say "The USB port is busy" both

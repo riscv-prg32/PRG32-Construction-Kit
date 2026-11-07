@@ -75,7 +75,8 @@ def test_nothing_is_left_in_english_by_accident(locale):
 
 
 NEW_TOOLS = ("tools.", "js.tools.", "deploy.", "js.deploy.", "evaluate.", "js.evaluate.", "sprite_lab.", "js.sprite_editor.",
-             "backgrounds.", "js.backgrounds.", "audio_studio.record", "js.audio_studio.record")
+             "backgrounds.", "js.backgrounds.", "audio_studio.record", "js.audio_studio.record",
+             "firmware.", "js.firmware.")
 
 
 def test_every_untranslated_term_of_the_new_tools_says_why():

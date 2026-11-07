@@ -47,6 +47,7 @@ http://127.0.0.1:5090/
 | `PRG32_STORE_ALLOWED_ORIGINS` | origins of `PRG32_STORE_URL` and `PRG32_SSO_PEER_URL` | Cartridge Stores bundles may be sent to (`admin-guide.md`). |
 | `PRG32_STORE_TRUSTED_LOCAL` | `0` | `1` allows a Store on a private/loopback address; plain http then also works outside production. |
 | `PRG32_STORE_CA_BUNDLE` | public CAs | CA file for a Store with a school-issued certificate. |
+| `PRG32_FIRMWARE_REPO`, `PRG32_FIRMWARE_MIRROR`, `GITHUB_TOKEN` | `riscv-prg32/PRG32`, none, none | Where the Firmware page finds PRG32 firmware releases; the cache and timeouts too (`firmware.md`). |
 | `PRG32_KIT_PROXY_COUNT` | `0` | Trusted reverse proxies in front of the kit; only then is `X-Forwarded-For` used for sign-in limits (`security.md`). |
 | `PRG32_KIT_THROTTLE_<NAME>` | see `security.md` | Change a sign-in limit, e.g. `PRG32_KIT_THROTTLE_LOGIN_USER=5/900` (attempts/seconds). |
 | `PRG32_KIT_REVISION`, `PRG32_SDK_REVISION` | read from `.git` | Commit ids recorded in build provenance when there is no `.git` folder (the Docker image sets the first). |

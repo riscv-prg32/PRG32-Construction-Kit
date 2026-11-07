@@ -23,6 +23,7 @@ PRG32-Construction-Kit is a classroom web application for making PRG32 games wit
 8. `cartridge_store_publish.md` - publishing bundles.
    - `audio_engine.md` - how PRG32 games sound: 8 voices, ADSR, stereo, and how the browser matches the console.
    - `deploy.md` - the Deploy tool: a compiled cartridge onto a PRG32 console, PRG32-QT or QEMU, checked step by step.
+   - `firmware.md` - the Firmware page: a PRG32 firmware release onto an ESP32-C6 over USB, keeping cartridges and Wi-Fi settings.
    - `backgrounds.md` - Backgrounds: PRG32 tiles and the two-layer maps made of them, as C.
    - `project_art.md` - using the project's sprites, backgrounds and sounds by name in Blocks, Python, C and assembly (`#include "prg32_assets.h"`).
    - `multiplayer.md` - rooms, sharing and reading other players, in Blocks and PRG32 Python.

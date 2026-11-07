@@ -47,6 +47,17 @@ class Config:
     QEMU_FIRMWARE = os.environ.get("PRG32_QEMU_FIRMWARE") or None
     QEMU_BINARY = os.environ.get("PRG32_QEMU") or None
     QEMU_GDB = os.environ.get("PRG32_QEMU_GDB") or None
+    # PRG32 firmware releases for the Firmware page (firmware.py, docs/firmware.md). GitHub by
+    # default; PRG32_FIRMWARE_MIRROR (folders or manifest URLs, comma-separated) for classrooms
+    # without internet, and then GitHub is never contacted. GITHUB_TOKEN raises GitHub's request
+    # limit and is sent to the GitHub API only.
+    PRG32_FIRMWARE_REPO = os.environ.get("PRG32_FIRMWARE_REPO") or "riscv-prg32/PRG32"
+    PRG32_FIRMWARE_MIRROR = os.environ.get("PRG32_FIRMWARE_MIRROR") or ""
+    PRG32_FIRMWARE_GITHUB_TOKEN = os.environ.get("PRG32_FIRMWARE_GITHUB_TOKEN") or os.environ.get("GITHUB_TOKEN") or None
+    PRG32_FIRMWARE_CACHE = os.environ.get("PRG32_FIRMWARE_CACHE") or None     # default: DATA_DIR/firmware-cache
+    PRG32_FIRMWARE_CACHE_MB = int(os.environ.get("PRG32_FIRMWARE_CACHE_MB", "64"))
+    PRG32_FIRMWARE_TIMEOUT = float(os.environ.get("PRG32_FIRMWARE_TIMEOUT", "30"))
+    PRG32_FIRMWARE_LIST_SECONDS = float(os.environ.get("PRG32_FIRMWARE_LIST_SECONDS", "600"))
     # Store egress policy (docs/adr/0008-store-egress-policy.md). Origins bundles may be
     # sent to; unset = the origins of PRG32_STORE_URL and PRG32_SSO_PEER_URL.
     STORE_ALLOWED_ORIGINS = ([item.strip() for item in os.environ["PRG32_STORE_ALLOWED_ORIGINS"].split(",") if item.strip()]

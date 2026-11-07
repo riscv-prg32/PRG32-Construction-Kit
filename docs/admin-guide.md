@@ -39,6 +39,12 @@ The kit has **no default password**. The first start, while no admin exists:
 - There is no password-reset back door. If no admin can sign in any more,
   restore a database backup (and keep backups for that reason).
 
+## Firmware releases
+
+The Firmware page fetches PRG32 firmware releases from GitHub through the kit's server, or from a
+folder the school keeps for a classroom without internet (`PRG32_FIRMWARE_MIRROR`). Its settings,
+the GitHub request limit and the cache are in [firmware.md](firmware.md#for-administrators).
+
 ## Publishing to a Store
 
 The kit only sends bundles to Stores you approve (ADR-0008, audit finding H-01):

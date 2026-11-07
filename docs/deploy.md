@@ -62,6 +62,9 @@ power) it also shows UPLOAD TIMED OUT within ten seconds, erases the slot and re
 console powered only by the USB cable restarts instead, and the half-written slot stays until the
 next deploy replaces it.
 
+To update the PRG32 firmware itself (not a cartridge), use the **Firmware** page linked from the
+USB card: [firmware.md](firmware.md). It keeps the cartridges and Wi-Fi settings.
+
 Use **Retrieve performance results** to read the latest performance JSON through the same USB
 connection. **debug** starts the cartridge under PRG32-QT's debugger. Physical PRG32 firmware
 advertises that instruction debugging is unavailable, so the page refuses the operation before it
