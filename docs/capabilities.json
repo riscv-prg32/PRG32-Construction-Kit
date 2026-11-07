@@ -935,7 +935,7 @@
   {
    "id": "DEP-05",
    "title": "PRG32 firmware releases flashed from the browser",
-   "status": "partial",
+   "status": "implemented",
    "audit_score": null,
    "source": [
     "prg32_construction_kit/firmware.py::validate_manifest",
@@ -955,7 +955,7 @@
     "tests/test_firmware_browser.py::test_pcb1_shows_its_warning_and_needs_a_confirmation",
     "tests/test_firmware_browser.py::test_the_real_esptool_js_loads_from_the_kit_under_the_csp"
    ],
-   "note": "Release list, manifest and parts fetched, checked and cached by the server (GitHub or a mirror) and written by esptool-js over Web Serial, each part at its own offset. The server read the real v1.8.0 release (2026-11-07, all breadboard1 parts matched). Otherwise tested against a pretend GitHub, a pretend PRG32 and a pretend esptool-js only: no board has been flashed from the page yet (Chrome's port chooser needs a person)."
+   "note": "Release list, manifest and parts fetched, checked and cached by the server (GitHub or a mirror) and written by esptool-js over Web Serial, each part at its own offset and exactly as released. Recorded on hardware: 2026-11-07, desktop Chrome on macOS, port picked by a person: the real `v1.8.0` release, profile `breadboard1`, flashed onto a breadboard1 ESP32-C6. The board then answered HELLO with firmware `v1.8.0`. Read back with esptool: the bootloader, partition table and app equal the release files byte for byte, and NVS, phy_init, cart0-cart7, scores and the rest of the flash equal a backup taken before."
   },
   {
    "id": "EVAL-01",

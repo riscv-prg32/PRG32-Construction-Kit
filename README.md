@@ -61,7 +61,7 @@ as a PWA, with every library served by the kit itself. MIT License.
 | PRG32-QT (desktop) | verified through its web API; the Import menu has not been driven | [delivery.md](docs/delivery.md) |
 | PRG32 firmware in QEMU | verified, including sound over whole recordings | [audio_engine.md](docs/audio_engine.md) |
 | PRG32 console (ESP32-C6) | **not verified**: cartridges download, but no delivery or sound capture is recorded | [hardware_audio_check.md](docs/hardware_audio_check.md) |
-| Firmware releases flashed from the browser | **not run on a board**: pretend GitHub, PRG32 and esptool-js only | [firmware.md](docs/firmware.md) |
+| Firmware releases flashed from the browser | verified on one breadboard1 board (v1.8.0, read back byte for byte, cartridges kept) | [firmware.md](docs/firmware.md) |
 | PRG32-iOS | **unsupported** | [ADR-0020](docs/adr/0020-delivery-targets-and-evidence.md) |
 | School sign-in | verified against a throwaway Keycloak; no real school tenant | [identity_live_testing.md](docs/identity_live_testing.md) |
 | Google Drive, OneDrive | **not run against real accounts** | [cloud_storage.md](docs/cloud_storage.md) |

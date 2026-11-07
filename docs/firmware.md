@@ -129,6 +129,7 @@ Recorded 2026-11-07 (macOS, Python 3.12): the kit's server listed the real `v1.8
 from GitHub (ABI 1.8, profiles `breadboard1`, `breadboard2`, `pcb1`, the `pcb1` warning) and
 served the three `breadboard1` parts, each matching its SHA-256. No board was written.
 
-Not checked yet: flashing a real board from the page. Chrome closes its port chooser when
-browser automation presses the button, so this needs a person; see
-[external_gates.md](external_gates.md). [DEP-05]
+Recorded on hardware, 2026-11-07, desktop Chrome on macOS, port picked by a person: the real `v1.8.0` release, profile `breadboard1`, flashed onto a breadboard1 ESP32-C6. The board then answered HELLO with firmware `v1.8.0`. Read back with esptool: the bootloader, partition table and app equal the release files byte for byte, and NVS, phy_init, cart0-cart7, scores and the rest of the flash equal a backup taken before. A first run that day showed one
+byte of the bootloader header changed (esptool-js wrote the ESP32-C6 flash frequency wrongly
+when given the manifest's `80m`); the page has written the flash settings as released (`keep`)
+since then, and the second run above is with that fix. [DEP-05]

@@ -12,7 +12,8 @@
 - The kit's server fetches releases from GitHub (or a school mirror, for classrooms without
   internet), checks every part's SHA-256 and keeps them in a bounded cache; the browser checks
   them again before writing. The `pcb1` warning and a full erase each need a confirmation.
-- Not yet run on a board from the page: tested with a pretend GitHub, PRG32 and esptool-js.
+- Checked on a breadboard1 board in Chrome: v1.8.0 written exactly as released, its cartridges,
+  Wi-Fi settings and scores unchanged.
 
 ### USB deploy: clearer messages, no slot chosen for you
 

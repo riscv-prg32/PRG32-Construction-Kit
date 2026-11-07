@@ -31,7 +31,7 @@ gate, who closes it, what the kit already has ready, and what evidence closes it
 | After the merge | move the pins (`static/wasm/BUILD.json`, CI's SDK and PRG32-QT revisions), then regenerate and check: `python3 tools/build_language_index.py`, `python3 tools/build_audio_fixtures.py`, `python3 tools/build_debug_fixtures.py`, `python3 tools/build_contract_fixtures.py`, `python3 tools/build_wasm.py`; `tests/test_upstream_sdk_patches.py` then tests the merged SDK itself |
 | Closes it | the upstream conformance run green on the merged revisions, with the patches deleted from `docs/upstream/` |
 
-## 4. A physical PRG32 console (DEP-01, DEP-04, DEP-05, EVAL-01, AUD-02)
+## 4. A physical PRG32 console (DEP-01, DEP-04, EVAL-01, AUD-02)
 
 | | |
 | --- | --- |
@@ -39,7 +39,6 @@ gate, who closes it, what the kit already has ready, and what evidence closes it
 | Ready | Deploy and Evaluate speak the console's web API, tested against `tests/fake_prg32.py`; the recording tools |
 | Run | `python3 tools/deploy_evidence.py --console http://192.168.4.1 --slot cart7 --out docs/evidence/deploy/DATE-console` |
 | | `python3 tools/evaluation_evidence.py --console http://192.168.4.1 --slot cart7 --out docs/evidence/evaluate/DATE-console` |
-| | the Firmware page in desktop Chrome, port picked by a person: a release flashed with the board's own profile, the HELLO version after it, and the cartridge slots still listed ([firmware.md](firmware.md)) |
 | | the stereo recording of [hardware_audio_check.md](hardware_audio_check.md) (integrity, eight voices, pan, ADSR, silence and reset, no buzzer output) |
 | Closes it | those records, committed with the console's firmware revision in them. A stand-in device or an emulator never counts |
 
