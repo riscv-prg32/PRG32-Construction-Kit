@@ -103,13 +103,16 @@ export async function verifiedImages(profile, downloads, subtle = globalThis.cry
 
 // What esptool-js's writeFlash receives: each part at its own offset, never a merged image,
 // never an erase (a full erase is a separate, explicit eraseFlash() before it).
+// The flash settings are 'keep': the release's bootloader already carries them, and the bytes
+// written must be exactly the bytes whose SHA-256 was checked. (esptool-js 0.7.0 maps '80m' to
+// 0xF for every chip; on the ESP32-C6 the right value is 0, so passing the manifest's
+// flash_freq rewrote the bootloader header. Found on a breadboard1 board, 2026-11-07.)
 export function writeFlashOptions(manifest, images, reportProgress) {
-  const flash = manifest.flash || {};
   return {
     fileArray: images.map(image => ({ data: image.data, address: image.offset })),
-    flashMode: flash.flash_mode || 'dio',
-    flashFreq: flash.flash_freq || '80m',
-    flashSize: flash.flash_size || '4MB',
+    flashMode: 'keep',
+    flashFreq: 'keep',
+    flashSize: 'keep',
     eraseAll: false,
     compress: true,
     reportProgress

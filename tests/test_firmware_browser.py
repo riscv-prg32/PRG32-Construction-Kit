@@ -96,7 +96,7 @@ def test_a_teacher_flashes_breadboard1_and_the_board_reports_the_new_version(bro
     written = esptool(page, "written")
     assert [item["address"] for item in written] == [0x0, 0x8000, 0x10000]
     assert [item["sha256"] for item in written] == [part["sha256"] for part in parts]
-    assert esptool(page, "options") == {"flashMode": "dio", "flashFreq": "80m", "flashSize": "4MB",
+    assert esptool(page, "options") == {"flashMode": "keep", "flashFreq": "keep", "flashSize": "keep",
                                         "eraseAll": False, "compress": True}
     assert esptool(page, "erased") == 0 and esptool(page, "mainModes") == ["default_reset"]
     assert esptool(page, "after") == ["hard_reset"] and esptool(page, "baudrate") == 460800

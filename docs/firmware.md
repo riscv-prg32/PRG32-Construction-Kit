@@ -59,6 +59,9 @@ when a board does not start any more.
   a CDN. esptool-js uses its own reset sequence for the ESP32-C6 USB Serial/JTAG port to reach
   the ROM bootloader; the page never changes the DTR and RTS lines itself. Each part goes to
   its own address with `writeFlash`; nothing is erased, unless the full erase was confirmed.
+  The flash settings are left as the release's bootloader has them (`keep`), so the bytes
+  written are exactly the bytes whose SHA-256 was checked: esptool-js 0.7.0 would otherwise
+  write the wrong flash-frequency value into an ESP32-C6 bootloader header.
 - Before flashing, a port the page still holds is closed. After flashing, the page waits for
   the board to restart and sends one `prg32-io-1.0` HELLO (`static/js/prg32_usb_protocol.js`,
   the same client as the Deploy page) to read the new version.

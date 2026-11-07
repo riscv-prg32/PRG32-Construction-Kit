@@ -75,7 +75,8 @@ test('parts are written in offset order, each at its own address, without erasin
   assert.deepEqual(options.fileArray.map(item => item.address), [0x0, 0x8000, 0x10000]);
   assert.ok(options.fileArray.every(item => item.data instanceof Uint8Array));
   assert.equal(options.eraseAll, false);
-  assert.deepEqual([options.flashMode, options.flashFreq, options.flashSize], ['dio', '80m', '4MB']);
+  // Written exactly as released and checked: esptool-js must not rewrite the bootloader header.
+  assert.deepEqual([options.flashMode, options.flashFreq, options.flashSize], ['keep', 'keep', 'keep']);
 });
 
 test('a part with another SHA-256 or size is refused before anything is written', async () => {
