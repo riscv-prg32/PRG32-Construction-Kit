@@ -1,5 +1,7 @@
 // The Firmware page (docs/firmware.md): choose a PRG32 firmware release and a pin profile,
-// download and check its parts, and write them to an ESP32-C6 over Web Serial.
+// download and check its parts, and write them to an ESP32-C6 or ESP32-P4 over Web Serial. Each
+// profile names its chip (release format 1.1); the browser's port chooser offers that chip's USB
+// device only, and the chip esptool-js reports must be the profile's before anything is written.
 //
 // The release files come from the kit's own server (prg32_construction_kit/firmware.py): GitHub's
 // download servers do not let a page read them. The board is written by Espressif's esptool-js
@@ -9,10 +11,10 @@
 // flash is erased only when the person ticks the full erase and confirms it.
 // Contract: PRG32 docs/usage/firmware_releases.md and docs/software/web_usb_deployment.md.
 import { ESPLoader, Transport } from '../vendor/esptool-js/0.7.0/bundle.js';
-import { ProtocolSession, USB_FILTERS, choosePort } from './prg32_usb_protocol.js';
+import { ProtocolSession } from './prg32_usb_protocol.js';
 import {
-  FLASH_BAUD, FirmwareError, findProfile, manifestProblems, orderedParts, overallProgress, sameVersion,
-  verifiedImages, writeFlashOptions
+  CHIPS, FLASH_BAUD, FirmwareError, chipMatches, findProfile, manifestProblems, orderedParts, overallProgress,
+  profileChip, sameVersion, usbFilters, verifiedImages, writeFlashOptions
 } from './prg32_firmware.js';
 
 const $release = $('#firmwareRelease');
@@ -22,6 +24,7 @@ const $profile = $('#firmwareProfile');
 const $description = $('#firmwareProfileDescription');
 const $warning = $('#firmwareWarning');
 const $warningConfirm = $('#firmwareWarningConfirm');
+const $note = $('#firmwareNote');
 const $parts = $('#firmwareParts');
 const $download = $('#firmwareDownload');
 const $eraseAll = $('#firmwareEraseAll');
@@ -50,6 +53,15 @@ function webSerialAvailable() {
 
 function chosenProfile() {
   return state.manifest ? findProfile(state.manifest, $profile.val()) : null;
+}
+
+// The chip of a profile ('esp32c6', 'esp32p4') and its name as people read it.
+function chipOf(profile) {
+  return profileChip(state.manifest, profile);
+}
+
+function chipLabel(chip) {
+  return CHIPS[chip] ? CHIPS[chip].label : String(chip);
 }
 
 function ready() {
@@ -156,7 +168,8 @@ async function loadManifest() {
   state.manifest = data.manifest;
   state.filesBase = data.files;
   for (const profile of state.manifest.profiles) {
-    $profile.append($('<option>').val(profile.name).text(profile.name + (profile.description ? ' · ' + profile.description : '')));
+    const label = [profile.name, chipLabel(chipOf(profile)), profile.description].filter(Boolean).join(' · ');
+    $profile.append($('<option>').val(profile.name).text(label));
   }
   // No profile is chosen for the person: the wrong one can make the board unreachable over USB.
   $profile.val('');
@@ -166,6 +179,9 @@ async function loadManifest() {
 function showProfile() {
   const profile = chosenProfile();
   $description.text(profile ? profile.description : '');
+  // A note is shown and needs no confirmation; a warning asks (PRG32 format 1.1 host rules).
+  $note.toggleClass('d-none', !(profile && profile.note));
+  $('#firmwareNoteText').text(profile && profile.note ? profile.note : '');
   $warning.toggleClass('d-none', !(profile && profile.warning));
   $('#firmwareWarningText').text(profile && profile.warning ? profile.warning : '');
   $warningConfirm.prop('checked', false);
@@ -241,7 +257,7 @@ function firmwareMessage(error) {
 
 // --- talking to the board ------------------------------------------------------------------------
 
-function serialMessage(error, phase) {
+function serialMessage(error, phase, chip = 'esp32c6') {
   const name = error && error.name;
   if (name === 'NotFoundError') return tr('js.firmware.cancelled', 'No USB device was selected; nothing was written.');
   if (phase === 'opening' && (name === 'NetworkError' || name === 'InvalidStateError')) {
@@ -249,8 +265,8 @@ function serialMessage(error, phase) {
   }
   if (name === 'SecurityError') return tr('js.firmware.blocked', 'The browser blocked USB access on this page. Open it over HTTPS or as localhost.');
   if (phase === 'connecting') {
-    return tr('js.firmware.no_bootloader', 'The ESP32-C6 bootloader did not answer ({detail}). Nothing was written. Hold BOOT, press and release RESET, release BOOT, then try again.',
-      { detail: error && error.message ? error.message : String(error) });
+    return tr('js.firmware.no_bootloader', 'The {chip} bootloader did not answer ({detail}). Nothing was written. Hold BOOT, press and release RESET, release BOOT, then try again.',
+      { chip: chipLabel(chip), detail: error && error.message ? error.message : String(error) });
   }
   if (phase === 'writing') {
     return tr('js.firmware.write_failed', 'Writing stopped ({detail}). The board may not start until it is flashed again: try again, or hold BOOT and press RESET first.',
@@ -277,12 +293,32 @@ async function readVersion(port) {
   }
 }
 
-async function authorizedPrg32(previous) {
-  const ports = (await navigator.serial.getPorts()).filter(port => {
+// Ports this page may already use whose USB device is one of `filters`.
+async function allowedPorts(filters) {
+  return (await navigator.serial.getPorts()).filter(port => {
     const info = port.getInfo ? port.getInfo() : {};
-    return USB_FILTERS.some(filter => info.usbVendorId === filter.usbVendorId && info.usbProductId === filter.usbProductId);
+    return filters.some(filter => info.usbVendorId === filter.usbVendorId && info.usbProductId === filter.usbProductId);
   });
+}
+
+// The board's port: the one allowed port of that USB device, else the browser's chooser offering
+// only that device (an ESP32-C6's USB Serial/JTAG, an ESP32-P4 DEV-KIT's CH343). Called before any
+// other await of the click, so the click still counts as the gesture Web Serial needs.
+async function choosePortFor(filters) {
+  const allowed = await allowedPorts(filters);
+  if (allowed.length === 1) return allowed[0];
+  return navigator.serial.requestPort({ filters });
+}
+
+async function authorizedPrg32(previous, chip) {
+  const ports = await allowedPorts(usbFilters(chip));
   return ports.includes(previous) ? previous : (ports.length === 1 ? ports[0] : null);
+}
+
+function choosePortMessage(chip) {
+  return chip === 'esp32p4'
+    ? tr('js.firmware.choose_port_uart', 'Choose the USB-UART device of the ESP32-P4 DEV-KIT (WCH CH343).')
+    : tr('js.firmware.choose_port', 'Choose the PRG32 USB device (the connector labelled USB).');
 }
 
 function wait(milliseconds) {
@@ -290,11 +326,11 @@ function wait(milliseconds) {
 }
 
 // After the reset, ask the new firmware who it is (HELLO); without an answer, ask for RESET.
-async function confirmVersion(port, expected) {
+async function confirmVersion(port, expected, chip) {
   say(tr('js.firmware.asking', 'Asking the PRG32 for its firmware version…'));
   for (let attempt = 0; attempt < HELLO_ATTEMPTS; attempt += 1) {
     await wait(BOOT_WAIT_MS);
-    const current = await authorizedPrg32(port);
+    const current = await authorizedPrg32(port, chip);
     if (!current) continue;
     try {
       const hello = await readVersion(current);
@@ -320,6 +356,8 @@ async function flashFirmware() {
   if (profile.warning && !$warningConfirm.is(':checked')) return;
   const eraseAll = $eraseAll.is(':checked');
   if (eraseAll && !$eraseConfirm.is(':checked')) return;
+  const chip = chipOf(profile);
+  if (!CHIPS[chip]) return;
   state.busy = true;
   ready();
   $log.text('').addClass('d-none');
@@ -328,26 +366,32 @@ async function flashFirmware() {
   let transport = null;
   let port = null;
   try {
-    say(tr('js.firmware.choose_port', 'Choose the PRG32 USB device (the connector labelled USB).'));
-    // choosePort() runs before any other await, so the click still counts as the user gesture.
-    port = await choosePort(navigator.serial);
+    say(choosePortMessage(chip));
+    // choosePortFor() runs before any other await, so the click still counts as the user gesture.
+    port = await choosePortFor(usbFilters(chip));
     await releasePort(port);
     // Checked again right before writing: exactly the bytes the manifest names.
     const images = await verifiedImages(profile, state.downloads);
-    appendLog('Firmware ' + manifest.version + ', profile ' + profile.name + ', ABI ' + manifest.abi.major + '.' + manifest.abi.minor);
+    appendLog('Firmware ' + manifest.version + ', profile ' + profile.name + ' (' + chipLabel(chip) + '), ABI '
+      + manifest.abi.major + '.' + manifest.abi.minor);
     for (const image of images) appendLog('  0x' + image.offset.toString(16) + '  ' + image.part.role + '  ' + image.part.file + '  SHA-256 OK');
     appendLog(eraseAll ? 'Full erase: Wi-Fi settings, calibration, cartridges and scores are deleted.'
       : 'Kept on the board: ' + (manifest.preserves || []).join(', '));
 
     phase = 'connecting';
-    say(tr('js.firmware.connecting', 'Starting the ESP32-C6 bootloader…'));
+    say(tr('js.firmware.connecting', 'Starting the {chip} bootloader…', { chip: chipLabel(chip) }));
     transport = new Transport(port, false);
     const terminal = { clean() {}, writeLine(text) { appendLog(text); }, write(text) { appendLog(text); } };
     const loader = new ESPLoader({ transport, baudrate: FLASH_BAUD, terminal, debugLogging: false });
-    // esptool-js's own reset sequence (USB Serial/JTAG) puts the chip into its ROM bootloader.
-    const chip = await loader.main('default_reset');
-    appendLog('Chip: ' + chip);
-    if (!/ESP32-C6/i.test(String(chip))) throw new Error(tr('js.firmware.wrong_chip', 'This board is a {chip}, not an ESP32-C6. Nothing was written.', { chip }));
+    // esptool-js's own reset sequence (USB Serial/JTAG on the ESP32-C6, the DTR/RTS auto-reset of
+    // the DEV-KIT's USB-UART bridge on the ESP32-P4) puts the chip into its ROM bootloader.
+    const reported = await loader.main('default_reset');
+    appendLog('Chip: ' + reported);
+    phase = 'identified';            // the bootloader answered: a refusal now is not "did not answer"
+    if (!chipMatches(reported, chip)) {
+      throw new Error(tr('js.firmware.wrong_chip', 'This board is a {chip}, not an {expected}. Nothing was written.',
+        { chip: reported, expected: chipLabel(chip) }));
+    }
 
     phase = 'writing';
     if (eraseAll) {
@@ -362,9 +406,9 @@ async function flashFirmware() {
     try { await transport.disconnect(); } catch (_error) { /* the board restarted */ }
     transport = null;
     phase = 'checking';
-    await confirmVersion(port, manifest.version);
+    await confirmVersion(port, manifest.version, chip);
   } catch (error) {
-    const message = phase === 'checking' ? firmwareMessage(error) : serialMessage(error, phase);
+    const message = phase === 'checking' ? firmwareMessage(error) : serialMessage(error, phase, chip);
     say(message, 'danger');
     appendLog(message);
   } finally {
@@ -380,9 +424,12 @@ async function readFirmwareVersion() {
   state.busy = true;
   ready();
   let phase = 'opening';
+  // The chosen profile's chip, else any board the page knows (an ESP32-C6 or an ESP32-P4 DEV-KIT).
+  const profile = chosenProfile();
+  const chip = profile ? chipOf(profile) : '';
   try {
-    say(tr('js.firmware.choose_port', 'Choose the PRG32 USB device (the connector labelled USB).'));
-    const port = await choosePort(navigator.serial);
+    say(chip ? choosePortMessage(chip) : tr('js.firmware.choose_port', 'Choose the PRG32 USB device (the connector labelled USB).'));
+    const port = await choosePortFor(usbFilters(chip));
     phase = 'open';
     say(tr('js.firmware.asking', 'Asking the PRG32 for its firmware version…'));
     const hello = await readVersion(port);

@@ -15,8 +15,9 @@ from pathlib import Path
 import pytest
 
 from conftest import make_app
-from fake_firmware import REPO, FakeGitHub, kit_config, make_release, write_release_folder
+from fake_firmware import P4_NOTE, REPO, FakeGitHub, kit_config, make_release, make_release_1_1, write_release_folder
 from prg32_construction_kit import firmware
+from prg32_construction_kit.messages import body as message_body
 
 
 @pytest.fixture()
@@ -291,4 +292,75 @@ def test_releases_in_the_kit_and_the_sdk_flasher_read_the_same_manifest():
     source = sdk.read_text(encoding="utf-8")
     assert f'RELEASE_FORMAT = "{firmware.RELEASE_FORMAT}"' in source
     assert f'MANIFEST_NAME = "{firmware.MANIFEST_NAME}"' in source
+    assert f'RELEASE_FORMAT_1_1 = "{firmware.RELEASE_FORMAT_1_1}"' in source
+    assert f'MANIFEST_1_1_NAME = "{firmware.MANIFEST_1_1_NAME}"' in source
+    assert f"SUPPORTED_CHIPS = {firmware.SUPPORTED_CHIPS!r}".replace("'", '"') in source
     assert json.dumps(sorted(firmware.PART_PLACES)) == json.dumps(sorted({"bootloader", "partition-table", "app"}))
+
+
+def test_a_release_with_format_1_1_offers_its_esp32p4_profile(tmp_path, github):
+    github.add_release("v1.8.0", published="2026-11-07")
+    new, files = github.add_release_1_1("v1.9.0", published="2026-12-07")
+    client = kit(tmp_path, github).test_client()
+
+    answer = client.get("/api/firmware/releases").get_json()
+    assert answer["formats"] == [firmware.RELEASE_FORMAT, firmware.RELEASE_FORMAT_1_1]
+    assert answer["chips"] == ["esp32c6", "esp32p4"]
+    newest, older = answer["releases"]
+    assert newest["format"] == firmware.RELEASE_FORMAT_1_1 and newest["chips"] == ["esp32c6", "esp32p4"]
+    # The profile for a chip the kit cannot flash is left out (format 1.1 host rule).
+    assert newest["profiles"] == ["breadboard1", "pcb1", "p4devkit1"]
+    assert older["format"] == firmware.RELEASE_FORMAT and older["chips"] == ["esp32c6"]
+    assert not [path for path in github.downloads() if path.endswith("/v1.9.0/prg32-firmware.json")]
+
+    manifest = client.get("/api/firmware/releases/v1.9.0").get_json()["manifest"]
+    p4 = next(item for item in manifest["profiles"] if item["name"] == "p4devkit1")
+    assert p4["chip"] == "esp32p4" and p4["note"] == P4_NOTE and p4["flash"]["flash_size"] == "16MB"
+    assert [part["offset"] for part in p4["parts"]] == ["0x2000", "0x8000", "0x10000"]
+    assert "chip" not in manifest and "flash" not in manifest
+    c6 = next(item for item in manifest["profiles"] if item["name"] == "breadboard1")
+    assert c6["chip"] == "esp32c6" and c6["flash"]["flash_size"] == "4MB"
+    bootloader = p4["parts"][0]["file"]
+    served = client.get(f"/api/firmware/releases/v1.9.0/files/{bootloader}")
+    assert served.status_code == 200 and served.data == files[bootloader]
+    unknown = "prg32-firmware-v1.9.0-esp32s9-future1-app.bin"
+    assert client.get(f"/api/firmware/releases/v1.9.0/files/{unknown}").status_code == 404
+
+    # A 1.0 manifest still reads as before, with each profile's chip and flash added.
+    old = client.get("/api/firmware/releases/v1.8.0").get_json()["manifest"]
+    assert old["chip"] == "esp32c6" and old["flash"]["flash_size"] == "4MB"
+    assert {item["chip"] for item in old["profiles"]} == {"esp32c6"}
+
+
+@pytest.mark.parametrize("offset", ["0x0", "0x1000"])
+def test_an_esp32p4_bootloader_away_from_0x2000_is_refused(offset):
+    new, _old, _files = make_release_1_1("v1.9.0")
+    next(item for item in new["profiles"] if item["name"] == "p4devkit1")["parts"][0]["offset"] = offset
+    with pytest.raises(firmware.FirmwareProblem) as refused:
+        firmware.validate_manifest(new)
+    assert refused.value.code == "bad_manifest"
+    assert "outside 0x2000-0x8000" in message_body(refused.value.args[0])["error"]
+
+
+def test_a_format_1_1_release_with_no_chip_the_kit_knows_is_refused():
+    new, _old, _files = make_release_1_1("v1.9.0")
+    new["profiles"] = [item for item in new["profiles"] if item["chip"] == "esp32s9"]
+    with pytest.raises(firmware.FirmwareProblem):
+        firmware.validate_manifest(new)
+    with pytest.raises(firmware.FirmwareProblem):
+        firmware.validate_manifest({**new, "format": "prg32-firmware-release-2.0"})
+
+
+def test_a_mirror_folder_with_a_format_1_1_release(tmp_path):
+    new, old, files = make_release_1_1("v1.9.0")
+    folder = tmp_path / "mirror" / "v1.9.0"
+    folder.mkdir(parents=True)
+    (folder / "prg32-firmware-1.1.json").write_text(json.dumps(new), encoding="utf-8")
+    (folder / "prg32-firmware.json").write_text(json.dumps(old), encoding="utf-8")
+    for name, data in files.items():
+        (folder / name).write_bytes(data)
+    client = kit(tmp_path, PRG32_FIRMWARE_MIRROR=str(tmp_path / "mirror")).test_client()
+    release = client.get("/api/firmware/releases").get_json()["releases"][0]
+    assert release["chips"] == ["esp32c6", "esp32p4"] and "p4devkit1" in release["profiles"]
+    app = "prg32-firmware-v1.9.0-esp32p4-p4devkit1-app.bin"
+    assert client.get(f"/api/firmware/releases/v1.9.0/files/{app}").status_code == 200

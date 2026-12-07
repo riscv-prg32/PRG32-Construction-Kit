@@ -9,7 +9,10 @@ One loopback HTTP server answers both GitHub hosts the kit uses for firmware
 Releases are made by ``make_release``: a ``prg32-firmware.json`` in the
 ``prg32-firmware-release-1.0`` format (PRG32 docs/usage/firmware_releases.md)
 with three parts per pin profile, filled with bytes made from the tag, so their
-SHA-256 values are real. Every request is recorded with its headers.
+SHA-256 values are real. ``make_release_1_1`` makes a release like ``v1.9.0``:
+both manifests, the 1.1 one with an ESP32-P4 profile (bootloader at 0x2000) and
+a profile for a chip the kit does not know. Every request is recorded with its
+headers.
 """
 
 from __future__ import annotations
@@ -66,6 +69,36 @@ def make_release(tag: str, abi=(1, 8), pins=PROFILES, **changes: Any) -> tuple[d
     return manifest, files
 
 
+P4_NOTE = ("Connect the DEV-KIT's USB-UART port and give it with --port. A board that ran other firmware "
+           "before may hold anything in the cartridge and save region: flash it once with --erase-all.")
+
+
+def make_release_1_1(tag: str, abi=(1, 17)) -> tuple[dict, dict, dict[str, bytes]]:
+    """(format 1.1 manifest, format 1.0 manifest, {file name: bytes}), as PRG32 v1.9.0 publishes them."""
+    old, files = make_release(tag, abi=abi, pins={"breadboard1": PROFILES["breadboard1"], "pcb1": PROFILES["pcb1"]})
+    flash_c6 = old["flash"]
+    profiles = [{**entry, "chip": "esp32c6", "flash": flash_c6} for entry in old["profiles"]]
+    for name, chip, bootloader, flash_size in (("p4devkit1", "esp32p4", "0x2000", "16MB"),
+                                               ("future1", "esp32s9", "0x0", "4MB")):
+        parts = []
+        for role, (offset, size) in PLACES.items():
+            offset = bootloader if role == "bootloader" else offset
+            data = part_bytes(tag, name, role, size)
+            file = f"prg32-firmware-{tag}-{chip}-{name}-{role}.bin"
+            files[file] = data
+            parts.append({"role": role, "offset": offset, "file": file, "size": size,
+                          "sha256": hashlib.sha256(data).hexdigest()})
+        entry = {"name": name, "chip": chip, "description": f"{name} wiring",
+                 "flash": {**flash_c6, "flash_size": flash_size}, "parts": parts}
+        if chip == "esp32p4":
+            entry["note"] = P4_NOTE
+        profiles.append(entry)
+    new = {key: value for key, value in old.items() if key not in ("chip", "flash", "profiles")}
+    new.update({"format": "prg32-firmware-release-1.1", "chips": ["esp32c6", "esp32p4", "esp32s9"],
+                "profiles": profiles})
+    return new, old, files
+
+
 def write_release_folder(folder: Path, tag: str, **changes: Any) -> dict:
     """A release as a classroom mirror keeps it: the manifest and its parts in one folder."""
     manifest, files = make_release(tag, **changes)
@@ -92,12 +125,17 @@ class FakeGitHub:
         return f"http://{host}:{port}"
 
     def add_release(self, tag: str, *, draft=False, prerelease=False, published="2026-11-07",
-                    manifest: dict | None = None, files: dict[str, bytes] | None = None, with_manifest=True, **changes):
+                    manifest: dict | None = None, files: dict[str, bytes] | None = None, with_manifest=True,
+                    manifest_1_1: dict | None = None, **changes):
         if manifest is None:
             manifest, made = make_release(tag, **changes)
             files = made if files is None else files
         assets = [{"name": name, "browser_download_url": f"{self.url}/{REPO}/releases/download/{tag}/{name}"}
                   for name in (files or {})]
+        if manifest_1_1 is not None:
+            assets.append({"name": "prg32-firmware-1.1.json",
+                           "browser_download_url": f"{self.url}/{REPO}/releases/download/{tag}/prg32-firmware-1.1.json"})
+            self.files[(tag, "prg32-firmware-1.1.json")] = json.dumps(manifest_1_1).encode()
         if with_manifest:
             assets.append({"name": "prg32-firmware.json",
                            "browser_download_url": f"{self.url}/{REPO}/releases/download/{tag}/prg32-firmware.json"})
@@ -108,6 +146,12 @@ class FakeGitHub:
         self.releases.insert(0, {"tag_name": tag, "name": f"PRG32 firmware {tag}", "draft": draft,
                                  "prerelease": prerelease, "published_at": f"{published}T10:00:00Z", "assets": assets})
         return manifest, files
+
+    def add_release_1_1(self, tag: str, **options):
+        """A release with both manifests (make_release_1_1); returns (1.1 manifest, files)."""
+        new, old, files = make_release_1_1(tag)
+        self.add_release(tag, manifest=old, files=files, manifest_1_1=new, **options)
+        return new, files
 
     def downloads(self) -> list[str]:
         return [item["path"] for item in self.requests if "/releases/download/" in item["path"]]

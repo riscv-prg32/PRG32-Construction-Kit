@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ t("firmware.title", name=(site.name)) }}{% endblock %}
 {% block content %}
-{# Firmware (docs/firmware.md): a PRG32 firmware release onto an ESP32-C6 over Web Serial with esptool-js.
+{# Firmware (docs/firmware.md): a PRG32 firmware release onto an ESP32-C6 or ESP32-P4 over Web Serial with esptool-js.
    firmware_flash.js; the release files come from the kit's own server (firmware.py). #}
 <div id="firmwarePage" data-source="{{ firmware_source }}">
   <h1 class="h3 mb-2"><i class="bi bi-motherboard" aria-hidden="true"></i> {{ t("firmware.heading") }}</h1>
@@ -35,6 +35,9 @@
           <select class="form-select mb-2" id="firmwareProfile" aria-describedby="firmwareProfileHelp firmwareProfileDescription"></select>
           <div class="form-text" id="firmwareProfileHelp">{{ t("firmware.profile_help") }}</div>
           <p class="small mt-2 mb-0" id="firmwareProfileDescription"></p>
+          <div class="alert alert-info mt-3 mb-0 d-none" role="note" id="firmwareNote">
+            <i class="bi bi-info-circle" aria-hidden="true"></i> <strong>{{ t("firmware.note") }}</strong> <span id="firmwareNoteText"></span>
+          </div>
           <div class="alert alert-danger mt-3 d-none" role="alert" id="firmwareWarning">
             <p class="mb-2"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> <strong>{{ t("firmware.warning") }}</strong> <span id="firmwareWarningText"></span></p>
             <div class="form-check mb-0">

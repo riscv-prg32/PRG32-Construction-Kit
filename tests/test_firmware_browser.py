@@ -44,6 +44,22 @@ def firmware_kit(tmp_path_factory):
     github.stop()
 
 
+@pytest.fixture(scope="module")
+def firmware_kit_1_1(tmp_path_factory):
+    """A kit whose newest release is like PRG32 v1.9.0: both manifests, an ESP32-P4 profile."""
+    from werkzeug.serving import make_server
+
+    github = FakeGitHub().start()
+    github.add_release("v1.8.0", published="2026-11-07")
+    manifest, files = github.add_release_1_1("v1.9.0", published="2026-12-07")
+    app = make_app(tmp_path_factory.mktemp("firmware-kit-1-1"), **kit_config(github))
+    server = make_server("127.0.0.1", 0, app, threaded=True)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield SimpleNamespace(url=f"http://127.0.0.1:{server.server_port}", github=github, manifest=manifest, files=files)
+    server.shutdown()
+    github.stop()
+
+
 def firmware_page(browser, kit, esptool=None, **serial):  # noqa: F811
     # Service workers are blocked so the pretend esptool-js is the one the page loads.
     context = browser.new_context(viewport={"width": 1280, "height": 1000}, service_workers="block")
@@ -176,7 +192,7 @@ def test_another_chip_is_never_written(browser, firmware_kit):  # noqa: F811
     choose(page, "breadboard1")
     page.click("#firmwareFlash")
     wait_until(page, "document.querySelector('#firmwareStatus .text-danger') !== null", timeout=30)
-    assert "not an ESP32-C6. Nothing was written." in page.text_content("#firmwareStatus")
+    assert page.text_content("#firmwareStatus") == "This board is a ESP32-C3 (QFN32), not an ESP32-C6. Nothing was written."
     assert esptool(page, "written") == []
     context.close()
 
@@ -243,6 +259,67 @@ def test_the_real_esptool_js_loads_from_the_kit_under_the_csp(browser, firmware_
     assert names == ["function", "function"]
     assert record.third_party() == [] and record.csp_violations() == []
     assert not [line for line in record.console if line.startswith("error")]
+    context.close()
+
+
+CH343 = {"usbVendorId": 0x1a86, "usbProductId": 0x55d3}
+P4_CHIP = "ESP32-P4 (revision v1.3)"
+
+
+def test_a_teacher_flashes_the_esp32p4_devkit_from_a_format_1_1_release(browser, firmware_kit_1_1):  # noqa: F811
+    context, record, page = firmware_page(browser, firmware_kit_1_1, esptool={"chip": P4_CHIP, "newFirmware": "v1.9.0"},
+                                          usb=CH343)
+    options = page.eval_on_selector_all("#firmwareRelease option", "items => items.map(item => item.textContent)")
+    assert options[0].startswith("v1.9.0 · ABI 1.17")
+    labels = page.eval_on_selector_all("#firmwareProfile option", "items => items.map(item => item.value + '|' + item.textContent)")
+    assert "p4devkit1|p4devkit1 · ESP32-P4 · p4devkit1 wiring" in labels
+    assert "breadboard1|breadboard1 · ESP32-C6 · " + "First breadboard: 5-way digital joystick, buttons A and B" in labels
+    assert not [label for label in labels if label.startswith("future1|")]      # a chip the kit cannot write
+
+    page.select_option("#firmwareProfile", "p4devkit1")
+    assert page.is_visible("#firmwareNote") and "USB-UART" in page.text_content("#firmwareNoteText")
+    assert not page.is_visible("#firmwareWarning")           # a note asks for no confirmation
+    choose(page, "p4devkit1")
+    assert page.eval_on_selector_all("#firmwareParts code", "items => items.map(item => item.textContent)") == [
+        "0x2000", "0x8000", "0x10000"]
+    page.click("#firmwareFlash")
+    wait_until(page, "document.querySelector('#firmwareStatus').textContent.startsWith('Done')", timeout=30)
+    assert page.text_content("#firmwareStatus") == "Done. The PRG32 now runs firmware v1.9.0."
+
+    assert page.evaluate("window.__fakeSerial.requestPortFilters") == [CH343]   # only the DEV-KIT's bridge offered
+    parts = next(item for item in firmware_kit_1_1.manifest["profiles"] if item["name"] == "p4devkit1")["parts"]
+    written = esptool(page, "written")
+    assert [item["address"] for item in written] == [0x2000, 0x8000, 0x10000]
+    assert [item["sha256"] for item in written] == [part["sha256"] for part in parts]
+    assert esptool(page, "options") == {"flashMode": "keep", "flashFreq": "keep", "flashSize": "keep",
+                                        "eraseAll": False, "compress": True}
+    assert esptool(page, "erased") == 0
+    assert "p4devkit1 (ESP32-P4)" in page.text_content("#firmwareLog")
+    assert page.evaluate("window.__fakeSerial.port.device.setSignalsCalls") == 0
+    assert record.third_party() == [] and record.csp_violations() == [] and serious(page) == []
+    context.close()
+
+
+def test_an_esp32c6_is_never_written_with_the_esp32p4_profile(browser, firmware_kit_1_1):  # noqa: F811
+    context, _record, page = firmware_page(browser, firmware_kit_1_1, esptool={"newFirmware": "v1.9.0"},
+                                           usb=CH343)
+    choose(page, "p4devkit1")
+    page.click("#firmwareFlash")
+    wait_until(page, "document.querySelector('#firmwareStatus .text-danger') !== null", timeout=30)
+    assert page.text_content("#firmwareStatus") == ("This board is a ESP32-C6 (QFN40) (revision v0.1), not an ESP32-P4. "
+                                                    "Nothing was written.")
+    assert esptool(page, "written") == []
+    context.close()
+
+
+def test_an_esp32c6_profile_of_a_format_1_1_release_offers_the_c6_usb_device(browser, firmware_kit_1_1):  # noqa: F811
+    context, _record, page = firmware_page(browser, firmware_kit_1_1, esptool={"newFirmware": "v1.9.0"})
+    choose(page, "breadboard1")
+    assert not page.is_visible("#firmwareNote")
+    page.click("#firmwareFlash")
+    wait_until(page, "document.querySelector('#firmwareStatus').textContent.startsWith('Done')", timeout=30)
+    assert page.evaluate("window.__fakeSerial.requestPortFilters") == [{"usbVendorId": 0x303a, "usbProductId": 0x1001}]
+    assert [item["address"] for item in esptool(page, "written")] == [0x0, 0x8000, 0x10000]
     context.close()
 
 

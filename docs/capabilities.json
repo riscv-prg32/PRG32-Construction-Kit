@@ -934,7 +934,7 @@
   },
   {
    "id": "DEP-05",
-   "title": "PRG32 firmware releases flashed from the browser",
+   "title": "PRG32 firmware releases flashed from the browser (ESP32-C6 and ESP32-P4)",
    "status": "implemented",
    "audit_score": null,
    "source": [
@@ -953,9 +953,13 @@
     "tests/test_firmware_browser.py::test_a_teacher_flashes_breadboard1_and_the_board_reports_the_new_version",
     "tests/test_firmware_browser.py::test_a_full_erase_must_be_confirmed_and_is_the_only_erase",
     "tests/test_firmware_browser.py::test_pcb1_shows_its_warning_and_needs_a_confirmation",
-    "tests/test_firmware_browser.py::test_the_real_esptool_js_loads_from_the_kit_under_the_csp"
+    "tests/test_firmware_browser.py::test_the_real_esptool_js_loads_from_the_kit_under_the_csp",
+    "tests/test_firmware.py::test_a_release_with_format_1_1_offers_its_esp32p4_profile",
+    "tests/test_firmware.py::test_an_esp32p4_bootloader_away_from_0x2000_is_refused",
+    "tests/test_firmware_browser.py::test_a_teacher_flashes_the_esp32p4_devkit_from_a_format_1_1_release",
+    "tests/test_firmware_browser.py::test_an_esp32c6_is_never_written_with_the_esp32p4_profile"
    ],
-   "note": "Release list, manifest and parts fetched, checked and cached by the server (GitHub or a mirror) and written by esptool-js over Web Serial, each part at its own offset and exactly as released. Recorded on hardware: 2026-11-07, desktop Chrome on macOS, port picked by a person: the real `v1.8.0` release, profile `breadboard1`, flashed onto a breadboard1 ESP32-C6. The board then answered HELLO with firmware `v1.8.0`. Read back with esptool: the bootloader, partition table and app equal the release files byte for byte, and NVS, phy_init, cart0-cart7, scores and the rest of the flash equal a backup taken before."
+   "note": "Release list, manifest and parts fetched, checked and cached by the server (GitHub or a mirror) and written by esptool-js over Web Serial, each part at its own offset and exactly as released. Recorded on hardware: 2026-11-07, desktop Chrome on macOS, port picked by a person: the real `v1.8.0` release, profile `breadboard1`, flashed onto a breadboard1 ESP32-C6. The board then answered HELLO with firmware `v1.8.0`. Read back with esptool: the bootloader, partition table and app equal the release files byte for byte, and NVS, phy_init, cart0-cart7, scores and the rest of the flash equal a backup taken before. Since 2026-12-07 the kit reads release format 1.1 (prg32-firmware-1.1.json, PRG32 v1.9.0 and later) before 1.0 and offers the ESP32-P4 DEV-KIT profile p4devkit1: per-profile chip and flash, the CH343 USB-UART bridge offered in the port chooser, the reported chip checked, the bootloader at 0x2000. The real v1.9.0 release was listed and all its parts verified by the server; no ESP32-P4 was written from the page (Chrome's port chooser needs a person)."
   },
   {
    "id": "EVAL-01",

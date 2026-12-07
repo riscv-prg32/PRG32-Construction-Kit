@@ -148,7 +148,9 @@
 
     const port = {
       device,
-      getInfo: () => ({ usbVendorId: 0x303a, usbProductId: 0x1001 }),
+      // The ESP32-C6's USB Serial/JTAG unless options.usb names another device (the ESP32-P4
+      // DEV-KIT's WCH CH343 bridge is { usbVendorId: 0x1a86, usbProductId: 0x55d3 }).
+      getInfo: () => (options.usb || { usbVendorId: 0x303a, usbProductId: 0x1001 }),
       readable: null,
       writable: null,
       async open() {

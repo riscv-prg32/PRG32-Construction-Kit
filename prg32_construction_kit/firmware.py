@@ -1,9 +1,16 @@
 """PRG32 firmware releases: list them, fetch, check, cache and serve them (docs/firmware.md).
 
-The PRG32 SDK publishes its resident ESP32-C6 firmware as GitHub releases. Each release has a
-manifest, ``prg32-firmware.json`` (format ``prg32-firmware-release-1.0``, PRG32
-docs/usage/firmware_releases.md), and three flash parts per pin profile: the bootloader, the
-partition table and the application.
+The PRG32 SDK publishes its resident firmware as GitHub releases (PRG32
+docs/usage/firmware_releases.md), with three flash parts per pin profile: the bootloader, the
+partition table and the application. A release has one or two manifests:
+
+- ``prg32-firmware-1.1.json`` (format ``prg32-firmware-release-1.1``, since ``v1.9.0``): every
+  profile of every chip, each with its own ``chip`` and ``flash``; the kit reads it first;
+- ``prg32-firmware.json`` (format ``prg32-firmware-release-1.0``): the ESP32-C6 profiles only,
+  the only manifest of releases up to ``v1.8.1``.
+
+The kit offers the profiles of the chips in ``SUPPORTED_CHIPS`` (the ESP32-C6 and the ESP32-P4);
+a 1.1 profile for another chip is left out.
 
 The Firmware page (``static/js/firmware_flash.js``) writes those parts to a board over Web
 Serial. GitHub's download servers send no CORS headers, so a page cannot read release files
@@ -20,18 +27,18 @@ Where releases come from (environment only, docs/admin_settings.md):
   ``PRG32_FIRMWARE_GITHUB_TOKEN``) sent to the GitHub API only, when 60 anonymous requests per
   hour are not enough;
 - a mirror, for classrooms without internet: ``PRG32_FIRMWARE_MIRROR`` names a folder (each
-  sub-folder, or the folder itself, holds a ``prg32-firmware.json`` and its parts) or the
-  ``http(s)://`` address of one ``prg32-firmware.json``; several are separated by commas. With a
-  mirror, GitHub is never contacted.
+  sub-folder, or the folder itself, holds a ``prg32-firmware-1.1.json`` or ``prg32-firmware.json``
+  and its parts) or the ``http(s)://`` address of one manifest; several are separated by commas.
+  With a mirror, GitHub is never contacted.
 
 Rules kept here, the same as the SDK's tools/prg32_flash_release.py:
 
-- only the format ``prg32-firmware-release-1.0`` for ``esp32c6`` is accepted;
+- only the formats ``prg32-firmware-release-1.0`` (``esp32c6``) and ``-1.1`` are accepted;
 - every part is checked against its size and SHA-256 before it is cached and before it is served;
-- a part is served only when the manifest names it; the bootloader, partition table and
-  application must sit at 0x0, 0x8000 and 0x10000 and end before NVS (0x9000) and the cartridge
-  slots (0x210000), so nothing the board keeps (Wi-Fi settings, calibration, cartridges, scores)
-  can be overwritten by a release;
+- a part is served only when the manifest names it; the bootloader (at 0x0 on the ESP32-C6, at
+  0x2000 on the ESP32-P4), partition table and application must sit at their offsets and end
+  before NVS (0x9000) and the cartridge slots (0x210000), so nothing the board keeps (Wi-Fi
+  settings, calibration, cartridges, scores, saves) can be overwritten by a release;
 - every network call has a timeout and a size limit; the cache on disk has a size limit and the
   release list is kept a few minutes so a classroom does not use up GitHub's request limit.
 """
@@ -62,15 +69,24 @@ bp = Blueprint("firmware", __name__)
 
 RELEASE_FORMAT = "prg32-firmware-release-1.0"
 MANIFEST_NAME = "prg32-firmware.json"
-CHIP = "esp32c6"
+RELEASE_FORMAT_1_1 = "prg32-firmware-release-1.1"
+MANIFEST_1_1_NAME = "prg32-firmware-1.1.json"
+MANIFEST_NAMES = (MANIFEST_1_1_NAME, MANIFEST_NAME)   # the first one a release has is read
+CHIP = "esp32c6"                                      # the chip of every format 1.0 manifest
+SUPPORTED_CHIPS = ("esp32c6", "esp32p4")
 
-# Where each part may be written (PRG32 profiles/partitions_prg32.csv). A part must start at its
-# offset and end before the next region, so NVS (0x9000), phy_init (0xf000), the cartridge slots
-# (0x210000) and scores (0x310000) are never written by a release.
+# Where each part may be written (PRG32 profiles/partitions_prg32.csv, the same table on both
+# chips). A part must start at its offset and end before the next region, so NVS (0x9000),
+# phy_init (0xf000), the cartridge slots (0x210000), scores (0x310000) and saves (0x330000) are
+# never written by a release. Only the bootloader moves: the ESP32-P4 ROM loads it from 0x2000.
 PART_PLACES = {
     "bootloader": (0x0, 0x8000),
     "partition-table": (0x8000, 0x9000),
     "app": (0x10000, 0x210000),
+}
+CHIP_PART_PLACES = {
+    "esp32c6": PART_PLACES,
+    "esp32p4": {**PART_PLACES, "bootloader": (0x2000, 0x8000)},
 }
 
 TAG_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$")
@@ -208,19 +224,28 @@ def _offset(value: Any) -> int:
 
 
 def validate_manifest(manifest: Any) -> dict[str, Any]:
-    """The manifest, checked against prg32-firmware-release-1.0 and the places above.
+    """The manifest, checked against prg32-firmware-release-1.0 or -1.1 and the places above.
 
-    Returns a copy with only the fields a page needs; raises FirmwareProblem otherwise.
+    Returns a copy with only the fields a page needs, in one shape for both formats: every
+    profile carries its ``chip`` and ``flash`` (a 1.0 manifest gives them once for all its
+    profiles), ``chips`` lists the chips offered, and a 1.1 profile for a chip the kit cannot
+    flash is left out. Raises FirmwareProblem otherwise.
     """
     def refuse(detail: str) -> FirmwareProblem:
         return FirmwareProblem(say("firmware", "This firmware release cannot be used: {detail}.", detail=detail),
                                "bad_manifest")
 
+    def flash_of(value: Any) -> dict[str, str]:
+        given = value if isinstance(value, dict) else {}
+        return {key: str(given.get(key) or default)[:8]
+                for key, default in (("flash_mode", "dio"), ("flash_size", "4MB"), ("flash_freq", "80m"))}
+
     if not isinstance(manifest, dict):
         raise refuse("the manifest is not a JSON object")
-    if manifest.get("format") != RELEASE_FORMAT:
-        raise refuse(f"its format is {str(manifest.get('format'))[:60]!r}, the kit reads {RELEASE_FORMAT}")
-    if manifest.get("chip") != CHIP:
+    form = manifest.get("format")
+    if form not in (RELEASE_FORMAT, RELEASE_FORMAT_1_1):
+        raise refuse(f"its format is {str(form)[:60]!r}, the kit reads {RELEASE_FORMAT} and {RELEASE_FORMAT_1_1}")
+    if form == RELEASE_FORMAT and manifest.get("chip") != CHIP:
         raise refuse(f"it is for {str(manifest.get('chip'))[:30]!r}, not {CHIP}")
     version = manifest.get("version")
     if not isinstance(version, str) or not TAG_PATTERN.match(version):
@@ -229,16 +254,20 @@ def validate_manifest(manifest: Any) -> dict[str, Any]:
     if not isinstance(profiles, list) or not profiles:
         raise refuse("it lists no pin profiles")
     abi = manifest.get("abi") if isinstance(manifest.get("abi"), dict) else {}
-    flash = manifest.get("flash") if isinstance(manifest.get("flash"), dict) else {}
     checked: list[dict[str, Any]] = []
-    seen_files: set[str] = set()
+    names: set[str] = set()
     for profile in profiles:
         name = profile.get("name") if isinstance(profile, dict) else None
-        if not isinstance(name, str) or not PROFILE_PATTERN.match(name) or name in {item["name"] for item in checked}:
+        if not isinstance(name, str) or not PROFILE_PATTERN.match(name) or name in names:
             raise refuse("a pin profile has no valid name")
+        names.add(name)
+        chip = CHIP if form == RELEASE_FORMAT else profile.get("chip")
+        if chip not in SUPPORTED_CHIPS:
+            continue                       # format 1.1: offer only the chips the kit can flash
+        places = CHIP_PART_PLACES[chip]
         parts = profile.get("parts") or []
         roles = [part.get("role") if isinstance(part, dict) else None for part in parts]
-        if sorted(roles, key=str) != sorted(PART_PLACES):
+        if sorted(roles, key=str) != sorted(places):
             raise refuse(f"profile {name} must have exactly a bootloader, a partition-table and an app part")
         good_parts = []
         for part in parts:
@@ -248,8 +277,8 @@ def validate_manifest(manifest: Any) -> dict[str, Any]:
             except ValueError:
                 raise refuse(f"part {role} of {name} has no valid offset") from None
             size = part.get("size")
-            start, end = PART_PLACES[role]
-            if not isinstance(file, str) or not FILE_PATTERN.match(file) or file == MANIFEST_NAME:
+            start, end = places[role]
+            if not isinstance(file, str) or not FILE_PATTERN.match(file) or file in MANIFEST_NAMES:
                 raise refuse(f"part {role} of {name} has no valid file name")
             if not isinstance(size, int) or isinstance(size, bool) or size <= 0:
                 raise refuse(f"part {role} of {name} has no valid size")
@@ -257,27 +286,34 @@ def validate_manifest(manifest: Any) -> dict[str, Any]:
                 raise refuse(f"part {role} of {name} would be written outside 0x{start:x}-0x{end:x}")
             if not isinstance(part.get("sha256"), str) or not SHA256_PATTERN.match(part["sha256"]):
                 raise refuse(f"part {role} of {name} has no SHA-256")
-            seen_files.add(file)
             good_parts.append({"role": role, "offset": f"0x{offset:x}", "file": file, "size": size,
                                "sha256": part["sha256"]})
         good_parts.sort(key=lambda item: int(item["offset"], 16))
-        entry = {"name": name, "description": str(profile.get("description") or "")[:300], "parts": good_parts}
+        entry = {"name": name, "chip": chip, "description": str(profile.get("description") or "")[:300],
+                 "flash": flash_of(manifest.get("flash") if form == RELEASE_FORMAT else profile.get("flash")),
+                 "parts": good_parts}
         if profile.get("warning"):
             entry["warning"] = str(profile["warning"])[:1000]
+        if profile.get("note"):
+            entry["note"] = str(profile["note"])[:1000]
         checked.append(entry)
-    return {
-        "format": RELEASE_FORMAT,
+    if not checked:
+        raise refuse(f"it has no profile for {' or '.join(SUPPORTED_CHIPS)}")
+    result = {
+        "format": form,
         "name": str(manifest.get("name") or "PRG32 resident firmware")[:120],
         "version": version,
         "commit": str(manifest.get("commit") or "")[:64],
         "esp_idf": str(manifest.get("esp_idf") or "")[:32],
-        "chip": CHIP,
+        "chips": [chip for chip in SUPPORTED_CHIPS if any(item["chip"] == chip for item in checked)],
         "abi": {"major": abi.get("major"), "minor": abi.get("minor"), "hash": str(abi.get("hash") or "")[:24]},
-        "flash": {key: str(flash.get(key) or default)[:8]
-                  for key, default in (("flash_mode", "dio"), ("flash_size", "4MB"), ("flash_freq", "80m"))},
         "preserves": [str(item)[:32] for item in manifest.get("preserves") or [] if isinstance(item, str)][:32],
         "profiles": checked,
     }
+    if form == RELEASE_FORMAT:              # kept for pages written for format 1.0
+        result["chip"] = CHIP
+        result["flash"] = flash_of(manifest.get("flash"))
+    return result
 
 
 def manifest_part(manifest: dict[str, Any], file: str) -> dict[str, Any] | None:
@@ -298,6 +334,8 @@ class Release:
     prerelease: bool
     # How to read the release's files: ("url", base ending in "/") or ("folder", path).
     where: tuple[str, str]
+    # The manifest the kit reads: prg32-firmware-1.1.json when the release has it.
+    manifest: str = MANIFEST_NAME
 
 
 def _github_releases() -> list[Release]:
@@ -314,29 +352,31 @@ def _github_releases() -> list[Release]:
             continue
         tag = item.get("tag_name")
         assets = {asset.get("name") for asset in item.get("assets") or [] if isinstance(asset, dict)}
-        if not isinstance(tag, str) or not TAG_PATTERN.match(tag) or MANIFEST_NAME not in assets:
+        manifests = [name for name in MANIFEST_NAMES if name in assets]
+        if not isinstance(tag, str) or not TAG_PATTERN.match(tag) or not manifests:
             continue
         base = f"{downloads}/{repo}/releases/download/{urllib.parse.quote(tag, safe='')}/"
         releases.append(Release(tag, str(item.get("name") or tag)[:120], str(item.get("published_at") or "")[:10],
-                                bool(item.get("prerelease")), ("url", base)))
+                                bool(item.get("prerelease")), ("url", base), manifests[0]))
     return releases
 
 
 def _mirror_releases() -> list[Release]:
-    """Releases in the mirror: folders holding a prg32-firmware.json, or manifest URLs."""
+    """Releases in the mirror: folders holding a manifest (1.1 read first), or manifest URLs."""
     releases = []
     for location in mirror_locations():
         if "://" in location:
             manifest = validate_manifest(_json(_http_get(location, MAX_MANIFEST_BYTES)))
-            releases.append(Release(manifest["version"], manifest["name"], "", False,
-                                    ("url", location.rsplit("/", 1)[0] + "/")))
+            base, _slash, name = location.rpartition("/")
+            releases.append(Release(manifest["version"], manifest["name"], "", False, ("url", base + "/"),
+                                    name if name in MANIFEST_NAMES else MANIFEST_NAME))
             continue
         folder = Path(location).expanduser()
         candidates = [folder] + sorted((item for item in folder.iterdir() if item.is_dir()), reverse=True) \
             if folder.is_dir() else []
         for candidate in candidates:
-            path = candidate / MANIFEST_NAME
-            if not path.is_file() or path.stat().st_size > MAX_MANIFEST_BYTES:
+            path = next((candidate / name for name in MANIFEST_NAMES if (candidate / name).is_file()), None)
+            if path is None or path.stat().st_size > MAX_MANIFEST_BYTES:
                 continue
             try:
                 manifest = validate_manifest(_json(path.read_bytes()))
@@ -344,7 +384,8 @@ def _mirror_releases() -> list[Release]:
                 current_app.logger.warning("firmware mirror: %s is not a usable release", path)
                 continue
             published = time.strftime("%Y-%m-%d", time.gmtime(path.stat().st_mtime))
-            releases.append(Release(manifest["version"], manifest["name"], published, False, ("folder", str(candidate))))
+            releases.append(Release(manifest["version"], manifest["name"], published, False, ("folder", str(candidate)),
+                                    path.name))
     # Newest first, by publication day then tag; one release per tag.
     unique: dict[str, Release] = {}
     for release in sorted(releases, key=lambda item: (item.published, _version_key(item.tag)), reverse=True):
@@ -449,11 +490,11 @@ def release_manifest(tag: str) -> dict[str, Any]:
     """The checked manifest of a release, from the cache or fetched once."""
     release = release_named(tag)
     folder = _release_cache(release)
-    cached = folder / MANIFEST_NAME
+    cached = folder / release.manifest
     if release.where[0] == "url" and cached.is_file():
         manifest = validate_manifest(_json(cached.read_bytes()))
     else:
-        data = _read_release_file(release, MANIFEST_NAME, MAX_MANIFEST_BYTES)
+        data = _read_release_file(release, release.manifest, MAX_MANIFEST_BYTES)
         manifest = validate_manifest(_json(data))
         if release.where[0] == "url":
             _write_atomically(cached, data)
@@ -504,6 +545,7 @@ def release_summary(release: Release) -> dict[str, Any]:
         entry["problem"] = message_body(problem.args[0])
         return entry
     entry.update({"version": manifest["version"], "commit": manifest["commit"], "abi": manifest["abi"],
+                  "format": manifest["format"], "chips": manifest["chips"],
                   "profiles": [profile["name"] for profile in manifest["profiles"]]})
     return entry
 
@@ -521,7 +563,7 @@ def firmware_page():
 
 @bp.get("/api/firmware/releases")
 def api_releases():
-    """Releases with a prg32-firmware.json, newest first, each with its ABI and pin profiles."""
+    """Releases with a manifest, newest first, each with its ABI, chips and pin profiles."""
     include_pre = request.args.get("prereleases") in ("1", "true", "yes")
     try:
         found, stale = releases(refresh=request.args.get("refresh") in ("1", "true", "yes"))
@@ -532,6 +574,8 @@ def api_releases():
         "source": source_kind(),
         "repository": str(_config("PRG32_FIRMWARE_REPO", "riscv-prg32/PRG32")) if source_kind() == "github" else "",
         "format": RELEASE_FORMAT,
+        "formats": [RELEASE_FORMAT, RELEASE_FORMAT_1_1],
+        "chips": list(SUPPORTED_CHIPS),
         "stale": stale,
         "releases": [release_summary(item) for item in listed],
     })

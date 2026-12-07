@@ -4,8 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
-  FirmwareError, PART_PLACES, findProfile, manifestProblems, orderedParts, overallProgress, parseOffset,
-  sameVersion, sha256Hex, verifiedImages, writeFlashOptions
+  CHIPS, FirmwareError, PART_PLACES, chipMatches, findProfile, manifestProblems, orderedParts, overallProgress,
+  parseOffset, profileChip, sameVersion, sha256Hex, usbFilters, verifiedImages, writeFlashOptions
 } from '../../static/js/prg32_firmware.js';
 
 function bytes(size, seed) {
@@ -115,4 +115,59 @@ test('offsets and versions are read the way the manifest and HELLO write them', 
   assert.ok(sameVersion('1.8.0', 'v1.8.0'));
   assert.ok(!sameVersion('v1.8.0-dirty', 'v1.8.0'));
   assert.ok(!sameVersion('', 'v1.8.0'));
+});
+
+// A format 1.1 manifest as the kit's server hands it to the page: every profile with its chip.
+function release11() {
+  const { manifest, downloads } = release();
+  const c6 = { ...manifest.profiles[0], chip: 'esp32c6', flash: manifest.flash };
+  const p4parts = [['bootloader', '0x2000', 2000, 11], ['partition-table', '0x8000', 3072, 12], ['app', '0x10000', 5000, 13]]
+    .map(([role, offset, size, seed]) => {
+      const data = bytes(size, seed);
+      const file = `prg32-firmware-v1.9.0-esp32p4-p4devkit1-${role}.bin`;
+      downloads.set(file, data);
+      return { role, offset, file, size, sha256: sha(data) };
+    });
+  const p4 = { name: 'p4devkit1', chip: 'esp32p4', note: 'Connect the USB-UART port.',
+    flash: { flash_mode: 'dio', flash_size: '16MB', flash_freq: '80m' }, parts: p4parts };
+  const { chip: _chip, flash: _flash, ...rest } = manifest;
+  return { manifest: { ...rest, format: 'prg32-firmware-release-1.1', version: 'v1.9.0', chips: ['esp32c6', 'esp32p4'],
+    profiles: [c6, p4] }, downloads };
+}
+
+test('a format 1.1 manifest with an ESP32-P4 profile has no problems', () => {
+  const { manifest } = release11();
+  assert.deepEqual(manifestProblems(manifest), []);
+  assert.equal(profileChip(manifest, findProfile(manifest, 'p4devkit1')), 'esp32p4');
+  assert.equal(profileChip(release().manifest, release().manifest.profiles[0]), 'esp32c6');
+});
+
+test('the ESP32-P4 bootloader must be at 0x2000, and an unknown chip is refused', () => {
+  let { manifest } = release11();
+  findProfile(manifest, 'p4devkit1').parts[0].offset = '0x0';
+  assert.ok(manifestProblems(manifest).some(problem => /bootloader of p4devkit1 would be written outside/.test(problem)));
+  ({ manifest } = release11());
+  findProfile(manifest, 'p4devkit1').chip = 'esp32s9';
+  assert.ok(manifestProblems(manifest).some(problem => /esp32s9/.test(problem)));
+  assert.equal(CHIPS.esp32p4.places.bootloader.start, 0x2000);
+  assert.equal(CHIPS.esp32p4.places.app.end, 0x210000);
+});
+
+test('the ESP32-P4 parts are written at their own offsets, exactly as released', async () => {
+  const { manifest, downloads } = release11();
+  const images = await verifiedImages(findProfile(manifest, 'p4devkit1'), downloads);
+  const options = writeFlashOptions(manifest, images, () => {});
+  assert.deepEqual(options.fileArray.map(item => item.address), [0x2000, 0x8000, 0x10000]);
+  assert.deepEqual([options.flashMode, options.flashFreq, options.flashSize, options.eraseAll], ['keep', 'keep', 'keep', false]);
+});
+
+test('each chip is offered its own USB device and checked by the name esptool-js reports', () => {
+  assert.deepEqual(usbFilters('esp32c6'), [{ usbVendorId: 0x303a, usbProductId: 0x1001 }]);
+  assert.deepEqual(usbFilters('esp32p4'), [{ usbVendorId: 0x1a86, usbProductId: 0x55d3 }]);
+  assert.equal(usbFilters().length, 2);
+  assert.ok(chipMatches('ESP32-C6 (QFN40) (revision v0.1)', 'esp32c6'));
+  assert.ok(chipMatches('ESP32-P4 (revision v1.3)', 'esp32p4'));
+  assert.ok(!chipMatches('ESP32-C61 (revision v1.0)', 'esp32c6'));
+  assert.ok(!chipMatches('ESP32-C6 (QFN40)', 'esp32p4'));
+  assert.ok(!chipMatches('ESP32-P4 (revision v1.3)', 'esp32s9'));
 });
