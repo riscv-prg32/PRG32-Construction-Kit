@@ -178,6 +178,48 @@ and the server answers `409` instead of compiling a different version. When
 every build slot stays busy for `PRG32_BUILD_QUEUE_TIMEOUT` seconds the server
 answers `503` with a `Retry-After` header; try again a little later.
 
+## Firmware releases
+
+The Firmware page ([firmware.md](firmware.md)) reads PRG32 firmware releases from the kit, never
+from GitHub (whose downloads carry no CORS headers). Every route needs a signed-in user (`read`
+scope for a token). Release formats: `prg32-firmware-release-1.1` (`prg32-firmware-1.1.json`,
+read first, since PRG32 `v1.9.0`) and `prg32-firmware-release-1.0` (`prg32-firmware.json`), in
+the PRG32 SDK's `docs/usage/firmware_releases.md`.
+
+```http
+GET /api/firmware/releases[?prereleases=1][&refresh=1]
+```
+
+`{"source": "github"|"mirror", "repository", "format", "formats", "chips", "stale", "releases": [...]}`:
+at most ten releases with a manifest, newest first, each
+`{"tag", "name", "published", "prerelease", "version", "commit", "abi": {"major", "minor", "hash"},
+"format", "chips": ["esp32c6", "esp32p4"], "profiles": ["breadboard1", ...], "problem"}`. `chips`
+at the top lists the chips the kit writes; a profile for another chip is left out. `problem` is a server message when the release's
+manifest cannot be used (then `abi` is `null`). `stale` is `true` when the source could not be
+reached and the last list is shown. `refresh=1` asks the source again instead of the list kept
+for `PRG32_FIRMWARE_LIST_SECONDS`.
+
+```http
+GET /api/firmware/releases/<tag>
+```
+
+`{"tag", "manifest", "files": "/api/firmware/releases/<tag>/files/"}`: the checked manifest,
+with only the fields a host needs and each profile's parts ordered by offset. It has one shape
+for both formats: `format`, `chips`, and every profile with its `chip`, `flash` and, when the
+release gives them, `warning` and `note`. A manifest read from format 1.0 also keeps its
+top-level `chip` and `flash`.
+
+```http
+GET /api/firmware/releases/<tag>/files/<file>.bin
+```
+
+One part the manifest names, as `application/octet-stream`, with its SHA-256 in
+`X-Content-SHA256`; served only after its size and SHA-256 match the manifest.
+
+Refusals carry `error`, `message_key`, `params` and `code`: `release_unknown` and `not_found`
+(404), `rate_limited` and `unreachable` (503: GitHub's request limit, or no connection),
+`bad_manifest`, `checksum_mismatch`, `too_large`, `upstream_error` (502).
+
 ## Discovery
 
 ```http

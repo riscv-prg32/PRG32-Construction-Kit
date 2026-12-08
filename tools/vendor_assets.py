@@ -69,7 +69,8 @@ PACKAGES = [
         "LICENSE": "LICENSE",
         "ThirdPartyNotices.txt": "ThirdPartyNotices.txt",
     }),
-    # Direct cartridge deployment to an ESP32-C6 over Web Serial. The bundle
+    # Espressif's flasher for the Firmware page (static/js/firmware_flash.js, docs/firmware.md):
+    # writes a PRG32 firmware release to an ESP32-C6 over Web Serial. The bundle
     # includes its pako dependency and is served locally for the strict CSP.
     ("esptool-js", "0.7.0", "Apache-2.0", {
         "bundle.js": "bundle.js",

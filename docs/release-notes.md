@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+### Firmware: a PRG32 firmware release onto a board, from the browser
+
+- **New Firmware page** (`/firmware`, linked from the Deploy page's USB card): choose a published
+  PRG32 firmware release (newest first, with its cartridge ABI) and the board's pin profile,
+  download and check it, and flash it over USB with esptool-js. Only the bootloader, partition
+  table and application are written: cartridges, Wi-Fi settings, calibration and scores stay
+  ([firmware.md](firmware.md)).
+- The kit's server fetches releases from GitHub (or a school mirror, for classrooms without
+  internet), checks every part's SHA-256 and keeps them in a bounded cache; the browser checks
+  them again before writing. The `pcb1` warning and a full erase each need a confirmation.
+- Checked on a breadboard1 board in Chrome: v1.8.0 written exactly as released, its cartridges,
+  Wi-Fi settings and scores unchanged.
+- **ESP32-P4 and release format 1.1:** the page reads `prg32-firmware-1.1.json` (PRG32 `v1.9.0`
+  and later) before `prg32-firmware.json`, so it offers the `p4devkit1` profile for the ESP32-P4
+  DEV-KIT too. Each profile shows its chip; the browser offers only that chip's USB device (the
+  DEV-KIT's CH343 USB-UART bridge for the ESP32-P4); the board must report the profile's chip;
+  the ESP32-P4 bootloader goes to `0x2000`; a profile's note is shown. A board of the wrong chip
+  is now reported as such, no longer as "the bootloader did not answer".
+
 ### USB deploy: clearer messages, no slot chosen for you
 
 - **A pulled cable is not a busy port:** the Deploy page used to say "The USB port is busy" both

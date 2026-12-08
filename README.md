@@ -33,6 +33,9 @@ as a PWA, with every library served by the kit itself. MIT License.
   - eight voices with their own ADSR envelopes, samples, a soundtrack grid and stereo, played
     by the PRG32 firmware's own audio engine ([audio_studio.md](docs/audio_studio.md),
     [audio_engine.md](docs/audio_engine.md)).
+- **Deploy and firmware**: a compiled cartridge onto a PRG32 console, PRG32-QT or QEMU, or over
+  USB from the browser ([deploy.md](docs/deploy.md)); and a published PRG32 firmware release onto
+  an ESP32-C6 over USB, keeping its cartridges and Wi-Fi settings ([firmware.md](docs/firmware.md)).
 - **GitHub**: commit, push and pull a project from the IDE's Git tab, for signed-in users
   ([github.md](docs/github.md)).
 - **Accounts and boundaries**:
@@ -58,6 +61,7 @@ as a PWA, with every library served by the kit itself. MIT License.
 | PRG32-QT (desktop) | verified through its web API; the Import menu has not been driven | [delivery.md](docs/delivery.md) |
 | PRG32 firmware in QEMU | verified, including sound over whole recordings | [audio_engine.md](docs/audio_engine.md) |
 | PRG32 console (ESP32-C6) | **not verified**: cartridges download, but no delivery or sound capture is recorded | [hardware_audio_check.md](docs/hardware_audio_check.md) |
+| Firmware releases flashed from the browser | verified on one breadboard1 board (v1.8.0, read back byte for byte, cartridges kept) | [firmware.md](docs/firmware.md) |
 | PRG32-iOS | **unsupported** | [ADR-0020](docs/adr/0020-delivery-targets-and-evidence.md) |
 | School sign-in | verified against a throwaway Keycloak; no real school tenant | [identity_live_testing.md](docs/identity_live_testing.md) |
 | Google Drive, OneDrive | **not run against real accounts** | [cloud_storage.md](docs/cloud_storage.md) |

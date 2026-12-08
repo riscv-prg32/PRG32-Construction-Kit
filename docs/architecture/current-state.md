@@ -159,6 +159,12 @@ capability IDs.
   pseudonymised by default and audited (docs/activity_and_statistics.md). [OPS-03]
 - Self-contained frontend: every library from `static/vendor/`, strict CSP,
   static-only service worker at `/` (ADR-0012).
+- Firmware (`docs/firmware.md`): PRG32 firmware releases (`prg32-firmware-release-1.0`) listed
+  from GitHub or a school mirror, their manifest and parts checked against SHA-256 and cached by
+  the server, and written over Web Serial by esptool-js, each part at its own offset and exactly
+  as released, so cartridges and Wi-Fi settings stay; the pcb1 warning and a full erase need a
+  confirmation. Flashed on a breadboard1 board from the page (2026-11-07): the parts read back
+  equal the release, every cartridge slot and NVS unchanged. [DEP-05]
 
 ### Partly implemented
 

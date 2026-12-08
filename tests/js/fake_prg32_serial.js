@@ -148,9 +148,15 @@
 
     const port = {
       device,
-      getInfo: () => ({ usbVendorId: 0x303a, usbProductId: 0x1001 }),
+      // The ESP32-C6's USB Serial/JTAG unless options.usb names another device (the ESP32-P4
+      // DEV-KIT's WCH CH343 bridge is { usbVendorId: 0x1a86, usbProductId: 0x55d3 }).
+      getInfo: () => (options.usb || { usbVendorId: 0x303a, usbProductId: 0x1001 }),
+      readable: null,
+      writable: null,
       async open() {
         if (device.busy) throw networkError('Failed to open serial port.');
+        // As in Chrome: a port this page already holds cannot be opened again until it is closed.
+        if (this.readable) throw Object.assign(new Error('The port is already open.'), { name: 'InvalidStateError' });
         device.opened += 1;
         this.readable = new ReadableStream({
           start(c) {
@@ -167,7 +173,7 @@
         });
       },
       async setSignals() { device.setSignalsCalls += 1; },
-      async close() { device.closed += 1; controller = null; }
+      async close() { device.closed += 1; controller = null; this.readable = null; this.writable = null; }
     };
     return port;
   }
