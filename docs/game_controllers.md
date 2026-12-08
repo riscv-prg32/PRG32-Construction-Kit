@@ -36,7 +36,14 @@ x = prg32.clamp(x + prg32.stick_x() // 32, 0, 312)
 A game that uses the stick also works without one: the direction buttons then give -127, 0 or 127.
 Pushing a stick also presses the direction buttons, so a game written for buttons needs no change.
 
+**Check a controller with the Controller Test example.** Open **Examples → Controller Test
+(Python)** and press Run. Each button's box turns green while you hold it and plays its own note
+when it goes down; the dot in the square follows the stick, with `stick_x()` and `stick_y()` under
+it, and *REAL STICK* is `has_stick()`. Press every button once: a box that never turns green is a
+button the kit does not read on that controller.
+
 ## For teachers
+
 
 - Nothing needs installing, and nothing about a controller is sent to the server or stored.
 - Browsers offer controllers only on `https://` pages and on `localhost`. On a plain `http://` school
@@ -47,6 +54,11 @@ Pushing a stick also presses the direction buttons, so a game written for button
   own controller ([multiplayer](multiplayer.md)).
 - A controller that the browser does not recognise as "standard" uses its first six buttons as
   A, B, C, D, L, R and its next four as SELECT. The kit has no screen for changing this.
+- Some USB pads report their cross as two axes that are only ever -1, 0 or 1. The cross then works
+  as the directions and as a stick at full tilt, and `has_stick()` is 1 although the pad has no
+  analog stick. Checked on a real THEGamepad (USB 1c59:0026) in Chrome on macOS: eight buttons
+  (A, B, C, D, L, R, SELECT, SELECT) and the cross as two axes;
+  `tests/test_controllers_browser.py` replays what it reported.
 
 ## Consoles
 

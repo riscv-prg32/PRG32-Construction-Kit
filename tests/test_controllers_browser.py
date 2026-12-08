@@ -144,3 +144,32 @@ def test_a_window_can_use_one_controller_of_its_own(browser, live_kit):  # noqa:
     assert page.input_value("#controllerChoice") == "1"
     assert "not connected" in page.eval_on_selector("#controllerChoice option:checked", "o => o.textContent")
     context.close()
+
+
+def retro_pad(axes=(0, 0), pressed=()):
+    """What Chrome on macOS reported for a real THEGamepad (USB 1c59:0026), recorded 2026-12-08:
+    no standard mapping, eight buttons, and a cross that is two digital axes (-1, 0 or 1)."""
+    buttons = ", ".join("{pressed: %s}" % ("true" if index in pressed else "false") for index in range(8))
+    return (f"window.__pads = [{{id: 'THEGamepad (Vendor: 1c59 Product: 0026)', index: 0, mapping: '', "
+            f"connected: true, axes: {list(axes)}, buttons: [{buttons}]}}]")
+
+
+def test_a_usb_controller_without_standard_mapping_drives_every_button(browser, live_kit):  # noqa: F811
+    context, page = open_cartridge(browser, live_kit, FAKE_PADS)
+    bits = page.evaluate("window.PRG32Controllers.BITS")
+    expected = ["A", "B", "C", "D", "L", "R", "SELECT", "SELECT"]
+    for index, name in enumerate(expected):
+        page.evaluate(retro_pad(pressed=(index,)))
+        mask = page.evaluate("window.PRG32Controllers.readPad(window.__pads[0]).mask")
+        assert mask == bits[name], (index, name)
+    # The cross: each end of each axis is a direction, on the screen of a real cartridge.
+    page.evaluate(retro_pad(axes=(1, 0), pressed=(2, 5)))
+    pushed = seen(page, "s.right && s.c && s.r && s.square && s.square[0] === 277")
+    assert pushed["right"] is True
+    for axes, name in (((-1, 0), "LEFT"), ((0, -1), "UP"), ((0, 1), "DOWN")):
+        page.evaluate(retro_pad(axes=axes))
+        wait_until(page, f"(window.PRG32Controllers.hub.poll().mask & {bits[name]}) !== 0")
+    page.evaluate(retro_pad())
+    released = seen(page, "!s.right && !s.c && !s.r && s.square && s.square[0] === 150")
+    assert released["square"] == [150, 90]
+    context.close()

@@ -10,7 +10,11 @@ from .db import count, create_resource
 GAMES_DIR = Path(__file__).resolve().parent.parent / "examples" / "games"
 # PRG32 Python examples (ADR-0026): one game.py each; slug -> (title, description).
 PYTHON_DIR = Path(__file__).resolve().parent.parent / "examples" / "python"
-PYTHON_EXAMPLES = {"brick_catch": ("Brick Catch (Python)", "Catch falling bricks with a paddle: a game written in PRG32 Python.")}
+PYTHON_EXAMPLES = {
+    "brick_catch": ("Brick Catch (Python)", "Catch falling bricks with a paddle: a game written in PRG32 Python."),
+    "controller_test": ("Controller Test (Python)",
+                        "Try every button, the analog stick and a sound per press: check a game controller."),
+}
 CLASSIC_GAMES = ("pong", "breakout", "space_invaders", "asteroids", "snake")
 # Star Catcher (docs/project_art.md): one game, four kinds of project, all using the same
 # Sprite Lab sprites, background and AudioStudio sound (examples/art/, tools/build_art_examples.py).

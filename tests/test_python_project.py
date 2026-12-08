@@ -319,6 +319,33 @@ def test_the_program_is_never_imported_or_run(tmp_path):
     assert not imported & {"importlib", "subprocess", "os", "runpy", "builtins"}
 
 
+
+CONTROLLER_TEST = ROOT / "examples" / "python" / "controller_test.py"
+
+
+def test_the_controller_test_example_tries_every_button_and_the_stick():
+    """examples/python/controller_test.py (docs/game_controllers.md) checks a whole controller."""
+    ir = ir_of(CONTROLLER_TEST.read_text())
+    held: set[str] = set()
+    pressed: set[str] = set()
+
+    def walk(statements):
+        for stmt in statements:
+            if stmt["op"] == "if_button":
+                held.add(stmt["button"])
+            if stmt["op"] == "if_button_once":
+                pressed.add(stmt["button"])
+            for key in ("then", "else", "body"):
+                walk(stmt.get(key, []))
+    for phase in ("init", "update", "draw"):
+        walk(ir[phase])
+    # START and SELECT are one PRG32 button, so the example tests SELECT for both.
+    every = {"LEFT", "RIGHT", "UP", "DOWN", "A", "B", "C", "D", "L", "R", "SELECT"}
+    assert held == every and pressed == every
+    c = ir_to_c(ir)
+    assert "prg32_input_axis_x()" in c and "prg32_input_axis_y()" in c
+    assert "has_stick" in json.dumps(ir)
+
 # --- source maps: Python line -> IR -> generated lines ---------------------------------------------
 
 @pytest.mark.parametrize("language", ["c", "asm"])
@@ -400,8 +427,9 @@ HOST_IS_GCC = HOST_CC is not None and "clang" not in subprocess.run(
 
 @pytest.mark.skipif(RISCV_GCC is None or not HOST_IS_GCC,
                     reason="needs a RISC-V GCC and host GCC with the PRG32 argument order")
-def test_python_c_and_assembly_make_the_same_firmware_calls(tmp_path):
-    ir = ir_of(EXAMPLE.read_text())
+@pytest.mark.parametrize("example", [EXAMPLE, CONTROLLER_TEST], ids=lambda path: path.stem)
+def test_python_c_and_assembly_make_the_same_firmware_calls(tmp_path, example):
+    ir = ir_of(example.read_text())
     c_log = run_c(ir_to_c(ir), ir["entry_prefix"], 60, tmp_path)
     asm_log = run_asm(ir_to_asm(ir), ir["entry_prefix"], 60, tmp_path, RISCV_GCC)
     assert len(c_log) > 60 and asm_log == c_log
