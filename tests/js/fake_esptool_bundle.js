@@ -68,7 +68,7 @@ export class ESPLoader {
     if (serial && settings().newFirmware) serial.port.device.hello.firmware = settings().newFirmware;
   }
 
-  async after(mode) {
-    record.after.push(mode);
+  async after(mode, _usbOtg, sequence) {
+    record.after.push(sequence ? mode + ' ' + sequence : mode);
   }
 }

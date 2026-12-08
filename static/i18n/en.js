@@ -1155,7 +1155,7 @@
 "js.firmware.release_info": "{name}, published {published}. Cartridge ABI {major}.{minor} ({hash}), commit {commit}.",
 "js.firmware.stale": "The release list could not be refreshed; this is the last one the kit saw.",
 "js.firmware.unusable": "cannot be used",
-"js.firmware.version": "This PRG32 runs firmware {version} (cartridge ABI {major}.{minor}).",
+"js.firmware.version": "This PRG32 runs firmware {version} (cartridge format {major}.{minor}).",
 "js.firmware.write_failed": "Writing stopped ({detail}). The board may not start until it is flashed again: try again, or hold BOOT and press RESET first.",
 "js.firmware.writing": "Writing {version} ({profile})\u2026",
 "js.firmware.wrong_chip": "This board is a {chip}, not an {expected}. Nothing was written.",

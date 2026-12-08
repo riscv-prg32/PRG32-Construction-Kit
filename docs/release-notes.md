@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### Checked on the ESP32-P4 in Chrome: four fixes
+### Checked on the ESP32-P4 in Chrome: five fixes
 
 - **Opening a Blocks project no longer saves it.** The IDE took the blocks it had just loaded
   for an edit, so every visit autosaved a new version. Only a real change counts now.
@@ -11,6 +11,10 @@
 - **Deploy over USB:** asking for performance results before a measured run said they had been
   retrieved; it now says that the PRG32 has none yet. The reasons a cartridge is refused (debug,
   ABI, size and the others) are given in the reader's language.
+- **Firmware page:** after writing, the board now restarts by itself. esptool-js's own restart
+  never held the chip in reset, so the ESP32-P4 DEV-KIT waited in the flasher until RESET was
+  pressed ([firmware.md](firmware.md)). **Read the firmware version** now calls the board's 1.1 the
+  *cartridge format*: next to the release's ABI 1.17 it looked like a mismatch.
 - `tools/usb_device_check.mjs` sets 115200 baud, as the browser does: the ESP32-P4 DEV-KIT never
   answered it before ([deploy.md](deploy.md)).
 

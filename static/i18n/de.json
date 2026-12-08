@@ -2171,7 +2171,7 @@
  "js.firmware.wrong_chip": "Dieses Board ist ein {chip}, kein {expected}. Nichts wurde geschrieben.",
  "js.firmware.erasing": "Lösche den ganzen Flash-Speicher…",
  "js.firmware.writing": "Schreibe {version} ({profile})…",
- "js.firmware.version": "Diese PRG32 läuft mit Firmware {version} (Cartridge-ABI {major}.{minor}).",
+ "js.firmware.version": "Diese PRG32 läuft mit Firmware {version} (Cartridge-Format {major}.{minor}).",
  "js.firmware.no_answer": "Die PRG32 hat nicht geantwortet ({detail}). Drücke einmal RESET und versuche es erneut; Firmware älter als Oktober 2026 kann ihre Version nicht über USB melden.",
  "server.firmware.only_http_and_https_addresses_can_c28e": "Für die Firmware können nur http- und https-Adressen verwendet werden.",
  "server.firmware.refused_the_request_probably_because_too_3cf8": "{host} hat die Anfrage abgelehnt, wahrscheinlich wegen zu vieler Anfragen. Versuche es später erneut oder bitte die Administration, GITHUB_TOKEN zu setzen.",

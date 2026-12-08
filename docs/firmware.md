@@ -46,8 +46,10 @@ unless you ask for a full erase.
 | Written. Press RESET once on the board | the chip can stay in its bootloader after the automatic restart: press **RESET**, then **Read the firmware version** |
 | … does not match the SHA-256 … | the file changed on the way; nothing was written. Press **Download and check** again |
 
-**Read the firmware version** asks a board for its version and cartridge ABI without writing
-anything (firmware from October 2026 or newer answers).
+**Read the firmware version** asks a board for its version and cartridge format without writing
+anything (firmware from October 2026 or newer answers). The cartridge format (1.1 on `v1.9.0`) is
+the layout of a cartridge file; it is not the ABI the release list shows (1.17), so the two numbers
+differ.
 
 **Full erase** (tick it, then confirm) erases the whole flash before writing. It **deletes the
 Wi-Fi settings, the joystick calibration, all eight cartridges and the scores**. Use it only
@@ -71,7 +73,10 @@ when a board does not start any more.
   0.7.0, served by the kit (`static/vendor/esptool-js/`, `tools/vendor_assets.py`), never from
   a CDN. esptool-js uses its own reset sequence to reach the ROM bootloader (the ESP32-C6 USB
   Serial/JTAG port, or the DTR/RTS auto-reset behind the DEV-KIT's USB-UART bridge); the page
-  never changes the DTR and RTS lines itself. esptool-js picks the flasher stub for the chip's
+  never changes the DTR and RTS lines itself. To restart the board after writing, it gives
+  esptool-js a whole reset pulse (`custom_reset` `D0|R1|W200|R0`: EN held low for 200 ms, the boot
+  strap released): esptool-js 0.7.0's `hard_reset` only releases RTS, which left the DEV-KIT in
+  the flasher until someone pressed RESET. esptool-js picks the flasher stub for the chip's
   revision: the DEV-KIT's ESP32-P4 v1.x uses its `esp32p4-rev1` stub. The chip it reports must
   be the profile's (`CHIPS` and `chipMatches` in `static/js/prg32_firmware.js`), or nothing is
   written. Each part goes to
@@ -165,3 +170,12 @@ profiles `breadboard1`, `breadboard2`, `pcb1`, `prg32-pad`, `p4devkit1`) and `v1
 `v1.8.0` through their `prg32-firmware.json`, and served all fifteen `v1.9.0` parts, each
 matching its SHA-256 (the `p4devkit1` bootloader at `0x2000`). No board was written: flashing an
 ESP32-P4 DEV-KIT from the page still needs a person at Chrome's port chooser. [DEP-05]
+
+Recorded on hardware, 2026-12-08, desktop Chrome on macOS (Italian interface), the port picked once
+by a person: the ESP32-P4 DEV-KIT on `v1.8.1-86-gef9cf39-dirty` was read without writing, then
+flashed with the real `v1.9.0` release, profile `p4devkit1`, without a full erase (three parts,
+each SHA-256 checked; the 1.61 MiB app written in 20 s at 460800 baud). With esptool-js's
+`hard_reset` the board stayed silent in the flasher and the page asked for RESET; after one press
+it answered `v1.9.0`. With the reset pulse above, the same flash ended with **Done. The PRG32 now
+runs firmware v1.9.0.** and no button pressed. The six cartridges `tools/check_build.py` builds then
+ran in `cart7` on `v1.9.0`, 8/8 checks each. The ESP32-C6's restart was not checked again that day. [DEP-05]

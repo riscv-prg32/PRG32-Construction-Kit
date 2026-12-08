@@ -2171,7 +2171,7 @@
  "js.firmware.wrong_chip": "Cette carte est un {chip}, pas un {expected}. Rien n'a été écrit.",
  "js.firmware.erasing": "Effacement de toute la mémoire flash…",
  "js.firmware.writing": "Écriture de {version} ({profile})…",
- "js.firmware.version": "Cette PRG32 exécute le micrologiciel {version} (ABI des cartouches {major}.{minor}).",
+ "js.firmware.version": "Cette PRG32 exécute le micrologiciel {version} (format des cartouches {major}.{minor}).",
  "js.firmware.no_answer": "La PRG32 n'a pas répondu ({detail}). Appuie une fois sur RESET et réessaie ; un micrologiciel antérieur à octobre 2026 ne peut pas donner sa version par USB.",
  "server.firmware.only_http_and_https_addresses_can_c28e": "Seules les adresses http et https peuvent servir pour le micrologiciel.",
  "server.firmware.refused_the_request_probably_because_too_3cf8": "{host} a refusé la requête, sans doute parce qu'il y en a eu trop. Réessaie plus tard, ou demande à l'administrateur de définir GITHUB_TOKEN.",

@@ -115,7 +115,7 @@ def test_a_teacher_flashes_breadboard1_and_the_board_reports_the_new_version(bro
     assert esptool(page, "options") == {"flashMode": "keep", "flashFreq": "keep", "flashSize": "keep",
                                         "eraseAll": False, "compress": True}
     assert esptool(page, "erased") == 0 and esptool(page, "mainModes") == ["default_reset"]
-    assert esptool(page, "after") == ["hard_reset"] and esptool(page, "baudrate") == 460800
+    assert esptool(page, "after") == ["custom_reset D0|R1|W200|R0"] and esptool(page, "baudrate") == 460800
     assert esptool(page, "progress")[-1] == 100 and page.get_attribute("#firmwareProgress", "aria-valuenow") == "100"
     device = "window.__fakeSerial.port.device"
     assert page.evaluate(f"{device}.requests") == [0x01]     # only HELLO went to the firmware
@@ -220,7 +220,7 @@ def test_the_current_firmware_version_can_be_read(browser, firmware_kit):  # noq
     context, _record, page = firmware_page(browser, firmware_kit, authorized=True)
     page.click("#firmwareCheck")
     wait_until(page, "document.querySelector('#firmwareStatus .text-success') !== null", timeout=30)
-    assert page.text_content("#firmwareStatus") == "This PRG32 runs firmware fake (cartridge ABI 1.1)."
+    assert page.text_content("#firmwareStatus") == "This PRG32 runs firmware fake (cartridge format 1.1)."
     assert page.evaluate("window.__fakeEsptool === undefined || window.__fakeEsptool.transports === 0")
     context.close()
 

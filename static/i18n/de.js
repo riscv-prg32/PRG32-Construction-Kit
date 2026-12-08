@@ -1155,7 +1155,7 @@
 "js.firmware.release_info": "{name}, ver\u00f6ffentlicht am {published}. Cartridge-ABI {major}.{minor} ({hash}), Commit {commit}.",
 "js.firmware.stale": "Die Versionsliste konnte nicht aktualisiert werden; das ist die letzte, die das Kit gesehen hat.",
 "js.firmware.unusable": "nicht verwendbar",
-"js.firmware.version": "Diese PRG32 l\u00e4uft mit Firmware {version} (Cartridge-ABI {major}.{minor}).",
+"js.firmware.version": "Diese PRG32 l\u00e4uft mit Firmware {version} (Cartridge-Format {major}.{minor}).",
 "js.firmware.write_failed": "Das Schreiben wurde abgebrochen ({detail}). Das Board startet vielleicht erst wieder, wenn es neu geflasht ist: Versuche es erneut oder halte BOOT gedr\u00fcckt und dr\u00fccke vorher RESET.",
 "js.firmware.writing": "Schreibe {version} ({profile})\u2026",
 "js.firmware.wrong_chip": "Dieses Board ist ein {chip}, kein {expected}. Nichts wurde geschrieben.",

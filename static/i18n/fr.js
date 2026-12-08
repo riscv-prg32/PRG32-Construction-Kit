@@ -1155,7 +1155,7 @@
 "js.firmware.release_info": "{name}, publi\u00e9e le {published}. ABI des cartouches {major}.{minor} ({hash}), commit {commit}.",
 "js.firmware.stale": "La liste des versions n'a pas pu \u00eatre actualis\u00e9e ; c'est la derni\u00e8re que le kit a vue.",
 "js.firmware.unusable": "inutilisable",
-"js.firmware.version": "Cette PRG32 ex\u00e9cute le micrologiciel {version} (ABI des cartouches {major}.{minor}).",
+"js.firmware.version": "Cette PRG32 ex\u00e9cute le micrologiciel {version} (format des cartouches {major}.{minor}).",
 "js.firmware.write_failed": "L'\u00e9criture s'est arr\u00eat\u00e9e ({detail}). La carte peut ne pas d\u00e9marrer avant d'\u00eatre flash\u00e9e \u00e0 nouveau : r\u00e9essaie, ou maintiens BOOT et appuie d'abord sur RESET.",
 "js.firmware.writing": "\u00c9criture de {version} ({profile})\u2026",
 "js.firmware.wrong_chip": "Cette carte est un {chip}, pas un {expected}. Rien n'a \u00e9t\u00e9 \u00e9crit.",

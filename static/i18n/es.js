@@ -1155,7 +1155,7 @@
 "js.firmware.release_info": "{name}, publicada el {published}. ABI de cartuchos {major}.{minor} ({hash}), commit {commit}.",
 "js.firmware.stale": "No se pudo actualizar la lista de versiones; esta es la \u00faltima que vio el kit.",
 "js.firmware.unusable": "no se puede usar",
-"js.firmware.version": "Esta PRG32 ejecuta el firmware {version} (ABI de cartuchos {major}.{minor}).",
+"js.firmware.version": "Esta PRG32 ejecuta el firmware {version} (formato de cartuchos {major}.{minor}).",
 "js.firmware.write_failed": "La grabaci\u00f3n se detuvo ({detail}). Puede que la placa no arranque hasta que se grabe de nuevo: vuelve a intentarlo, o mant\u00e9n pulsado BOOT y pulsa antes RESET.",
 "js.firmware.writing": "Grabando {version} ({profile})\u2026",
 "js.firmware.wrong_chip": "Esta placa es un {chip}, no un {expected}. No se grab\u00f3 nada.",

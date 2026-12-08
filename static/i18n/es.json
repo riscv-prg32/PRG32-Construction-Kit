@@ -2171,7 +2171,7 @@
  "js.firmware.wrong_chip": "Esta placa es un {chip}, no un {expected}. No se grabó nada.",
  "js.firmware.erasing": "Borrando toda la memoria flash…",
  "js.firmware.writing": "Grabando {version} ({profile})…",
- "js.firmware.version": "Esta PRG32 ejecuta el firmware {version} (ABI de cartuchos {major}.{minor}).",
+ "js.firmware.version": "Esta PRG32 ejecuta el firmware {version} (formato de cartuchos {major}.{minor}).",
  "js.firmware.no_answer": "La PRG32 no respondió ({detail}). Pulsa RESET una vez y vuelve a intentarlo; un firmware anterior a octubre de 2026 no puede indicar su versión por USB.",
  "server.firmware.only_http_and_https_addresses_can_c28e": "Para el firmware solo se pueden usar direcciones http y https.",
  "server.firmware.refused_the_request_probably_because_too_3cf8": "{host} rechazó la solicitud, probablemente porque se hicieron demasiadas. Vuelve a intentarlo más tarde o pide al administrador que configure GITHUB_TOKEN.",

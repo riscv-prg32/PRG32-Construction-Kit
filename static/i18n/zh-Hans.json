@@ -2171,7 +2171,7 @@
  "js.firmware.wrong_chip": "这块开发板是 {chip}，不是 {expected}。没有写入任何内容。",
  "js.firmware.erasing": "正在擦除整个闪存…",
  "js.firmware.writing": "正在写入 {version}（{profile}）…",
- "js.firmware.version": "这台 PRG32 运行固件 {version}（卡带 ABI {major}.{minor}）。",
+ "js.firmware.version": "这台 PRG32 运行固件 {version}（卡带格式 {major}.{minor}）。",
  "js.firmware.no_answer": "PRG32 没有响应（{detail}）。请按一次 RESET 后重试；2026 年 10 月之前的固件无法通过 USB 报告版本。",
  "server.firmware.only_http_and_https_addresses_can_c28e": "固件只能使用 http 和 https 地址。",
  "server.firmware.refused_the_request_probably_because_too_3cf8": "{host} 拒绝了请求，可能是因为请求过多。请稍后重试，或请管理员设置 GITHUB_TOKEN。",

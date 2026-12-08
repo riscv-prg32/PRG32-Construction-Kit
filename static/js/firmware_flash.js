@@ -43,6 +43,8 @@ const state = {
   busy: false
 };
 
+// esptool-js's reset words: D/R set DTR/RTS (1 on, 0 off), W waits that many milliseconds.
+const RESTART_SEQUENCE = 'D0|R1|W200|R0';
 // A board needs a moment after its reset before its firmware answers HELLO.
 const BOOT_WAIT_MS = 2500;
 const HELLO_ATTEMPTS = 3;
@@ -401,7 +403,11 @@ async function flashFirmware() {
     say(tr('js.firmware.writing', 'Writing {version} ({profile})…', { version: manifest.version, profile: profile.name }));
     await loader.writeFlash(writeFlashOptions(manifest, images, (index, written, total) => setProgress(overallProgress(images, index, written, total))));
     setProgress(100);
-    await loader.after('hard_reset');
+    // esptool-js 0.7.0's 'hard_reset' only releases RTS (it never asserts it first), so the
+    // chip stays in the flasher and needs a RESET by hand. Its custom sequence gives a whole
+    // pulse instead: DTR off (no boot strap), RTS on (EN low, the chip held in reset) for
+    // 200 ms, RTS off: the new firmware starts. Same lines, still set by esptool-js.
+    await loader.after('custom_reset', undefined, RESTART_SEQUENCE);
     // The reset may already have taken the port away; the next HELLO opens it again.
     try { await transport.disconnect(); } catch (_error) { /* the board restarted */ }
     transport = null;
@@ -435,7 +441,9 @@ async function readFirmwareVersion() {
     const hello = await readVersion(port);
     const runtime = hello.runtime || {};
     appendLog('HELLO: ' + JSON.stringify({ firmware: hello.firmware, target: hello.target, protocol: hello.protocol }));
-    say(tr('js.firmware.version', 'This PRG32 runs firmware {version} (cartridge ABI {major}.{minor}).', {
+    // cart_abi_major/minor are the cartridge binary format (PRG32_CART_ABI_*, 1.1 on v1.9.0), not the
+    // SDK ABI the release list shows (1.17): call it the format, or 1.1 next to 1.17 reads as a mismatch.
+    say(tr('js.firmware.version', 'This PRG32 runs firmware {version} (cartridge format {major}.{minor}).', {
       version: hello.firmware || '?', major: runtime.cart_abi_major ?? '?', minor: runtime.cart_abi_minor ?? '?'
     }), 'success');
   } catch (error) {

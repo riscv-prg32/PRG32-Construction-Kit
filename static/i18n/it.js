@@ -1155,7 +1155,7 @@
 "js.firmware.release_info": "{name}, pubblicata il {published}. ABI delle cartucce {major}.{minor} ({hash}), commit {commit}.",
 "js.firmware.stale": "Non \u00e8 stato possibile aggiornare l'elenco delle release; questo \u00e8 l'ultimo che il kit ha visto.",
 "js.firmware.unusable": "non utilizzabile",
-"js.firmware.version": "Questa PRG32 esegue il firmware {version} (ABI delle cartucce {major}.{minor}).",
+"js.firmware.version": "Questa PRG32 esegue il firmware {version} (formato delle cartucce {major}.{minor}).",
 "js.firmware.write_failed": "La scrittura si \u00e8 interrotta ({detail}). La scheda potrebbe non avviarsi finch\u00e9 non viene riscritta: riprova, oppure tieni premuto BOOT e premi prima RESET.",
 "js.firmware.writing": "Scrivo {version} ({profile})\u2026",
 "js.firmware.wrong_chip": "Questa scheda \u00e8 un {chip}, non un {expected}. Non \u00e8 stato scritto nulla.",
