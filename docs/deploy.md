@@ -149,6 +149,19 @@ cartridge with **performance**; **Retrieve performance results** returned 5 case
 slot was refused on its CRC; an upload stopped halfway with the cable in was erased by the
 firmware's timeout.
 
+Recorded 2026-12-08 on the physical ESP32-P4 DEV-KIT through its CH343 bridge (firmware
+`v1.8.1-86-gef9cf39-dirty`, PRG32 `main`): the six cartridges `tools/check_build.py` builds (Blocks,
+Advanced C, handwritten assembly and Python, as C and as assembly) were stored and run in `cart7`
+with this tool, 8/8 checks each, in 1.73-1.78 s. The tool now sets 115200 baud on the port as the
+browser does; before, it left the port's own rate and the P4 never answered. An ESP32-C6 plugged
+into its **UART** connector (a CP2102N bridge) did not answer, as expected: use **USB**. The same
+day in desktop Chrome (Italian interface, the port picked once by a person and then reused), the
+Deploy page ran Hello Blocks in `cart7` on the P4, stored it with **store**, refused **debug**
+before writing, and ran the evaluation cartridge with **performance**; **Retrieve performance
+results** returned 5 cases, 300 frames, 786 fps. Asked before any measured run, the page now says
+that the PRG32 has no results yet instead of reporting success, and it gives the refusals in the
+reader's language.
+
 Register each target once, at the bottom of the Deploy page (administrators only):
 
 - **PRG32 console**: its Wi-Fi address, usually `http://192.168.4.1`. The computer that runs

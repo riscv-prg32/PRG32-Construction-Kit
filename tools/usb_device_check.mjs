@@ -15,6 +15,7 @@
 // is given; choose one nobody needs.
 import fs from 'node:fs';
 import tty from 'node:tty';
+import { spawnSync } from 'node:child_process';
 import { ReadableStream, WritableStream } from 'node:stream/web';
 import {
   ProtocolSession, cartridgeInfo, cartridgeProblems, CLIENT_VERSION
@@ -26,8 +27,13 @@ class NodeSerialPort {
     this.fd = null;
   }
 
-  async open() {
+  async open({ baudRate = 115200 } = {}) {
     this.fd = fs.openSync(this.path, fs.constants.O_RDWR | fs.constants.O_NOCTTY);
+    // The browser opens the port at 115200 baud. The ESP32-C6's native USB ignores the rate,
+    // but the ESP32-P4 DEV-KIT's CH343 bridge is a real UART: set it on this open file, as
+    // Web Serial does, or the bytes arrive garbled and the PRG32 never answers.
+    const stty = spawnSync('stty', [String(baudRate), 'cs8', '-cstopb', '-parenb', 'clocal'], { stdio: [this.fd, 'ignore', 'pipe'] });
+    if (stty.status !== 0) throw new Error(`could not set ${baudRate} baud on ${this.path}: ${stty.stderr}`);
     this.input = new tty.ReadStream(this.fd);
     this.input.setRawMode(true);
     const input = this.input;

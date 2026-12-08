@@ -26,6 +26,7 @@
   let project = null;
   let mode = 'blocks';
   let dirty = false;
+  let blocksSaved = null;  // the Blocks program as last loaded or saved (JSON text)
   let monaco = null;
   let blocklyReady = false;
   let simulator = null;
@@ -282,8 +283,14 @@
           blocklyReady = true;
           PRG32Blocks.init('blocklyDiv');
           PRG32Blocks.load(project.blocks_json || {});
+          // Blockly reports the blocks it just loaded after this listener is added: a change is
+          // only a program that differs from the one last loaded or saved, so opening a project
+          // never saves a new version of it.
+          blocksSaved = JSON.stringify(PRG32Blocks.save());
           PRG32Blocks.getWorkspace().addChangeListener(event => {
-            if (!event.isUiEvent && event.type !== 'finished_loading') { setDirty(true); refreshPreview(); }
+            if (event.isUiEvent || event.type === 'finished_loading') return;
+            if (JSON.stringify(PRG32Blocks.save()) === blocksSaved && !dirty) return;
+            setDirty(true); refreshPreview();
           });
           $('#blocklyDiv').data('focus', () => $('#blocklyDiv').trigger('focus'));
           refreshPreview();
@@ -485,6 +492,7 @@
       options.autosave ? { autosave: true } : {});
     saving = Kit.api(api, { method: 'PUT', body }).then(saved => {
       project = saved;
+      if (mode === 'blocks' && changes === started) blocksSaved = JSON.stringify(body.blocks_json);
       if (changes === started) setDirty(false); else scheduleAutosave();
       const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       $('#statusSaved').text(dirty ? tr('js.ide.unsaved_changes', 'Unsaved changes') : (options.autosave ? tr('js.ide.autosaved', 'Autosaved {time}', { time: time }) : tr('js.ide.saved', 'Saved')));

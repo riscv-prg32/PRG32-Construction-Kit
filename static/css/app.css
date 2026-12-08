@@ -423,6 +423,9 @@ body.dbg-mode-advanced .dbg-beginner { display: none !important; }
 /* The simulator pane: the PRG32 screen, its controls and the on-screen buttons. */
 .ide-sim { grid-area: sim; display: flex; flex-direction: column; gap: .5rem; min-width: 0; min-height: 0; overflow: auto;
            background: var(--bs-tertiary-bg); padding-bottom: .5rem; }
+/* A short pane scrolls: its parts keep their height, so a status that wraps to two lines
+   never slides under the on-screen buttons. */
+.ide-sim > * { flex: none; }
 .ide-sim-toolbar { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; padding: .5rem .5rem 0; }
 .ide-sim-screen { background: #000; padding: .5rem; }
 .ide-sim-screen canvas { display: block; width: 100%; height: auto; aspect-ratio: 320 / 200; image-rendering: pixelated; }

@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Checked on the ESP32-P4 in Chrome: four fixes
+
+- **Opening a Blocks project no longer saves it.** The IDE took the blocks it had just loaded
+  for an edit, so every visit autosaved a new version. Only a real change counts now.
+- **The run status stays above the on-screen buttons.** On a laptop screen its second line slid
+  under the D-pad; the simulator pane now scrolls instead.
+- **Deploy over USB:** asking for performance results before a measured run said they had been
+  retrieved; it now says that the PRG32 has none yet. The reasons a cartridge is refused (debug,
+  ABI, size and the others) are given in the reader's language.
+- `tools/usb_device_check.mjs` sets 115200 baud, as the browser does: the ESP32-P4 DEV-KIT never
+  answered it before ([deploy.md](deploy.md)).
+
 ### PRG32 ABI 1.17: aligned with PRG32 `main`, cartridges to the ESP32-P4 over USB
 
 - **Aligned with PRG32 `main` `79428bb`** (ABI 1.17, `0xfe1f7da3`, the firmware of release

@@ -192,6 +192,42 @@ def test_small_screens_show_the_files_on_demand(browser, live_kit):  # noqa: F81
     context.close()
 
 
+def test_a_wrapped_run_status_stays_above_the_on_screen_buttons(browser, live_kit):  # noqa: F811
+    # On a laptop screen the simulator pane is shorter than its parts. It must scroll, not squeeze
+    # the status line to one line so that its second line slides under the D-pad.
+    context = browser.new_context(viewport={"width": 1496, "height": 754})
+    page, _ = open_ide(context, live_kit)
+    layout = page.evaluate("""() => {
+        const status = document.getElementById('playerStatus');
+        status.innerHTML = ['Fotogramma 210', 'Tempo di gioco 6.9 s', 'Tempo reale 6.9 s',
+                            '17.237 istruzioni', 'Velocit\u00e0 1\u00d7'].map(t => '<span>' + t + '</span>').join('');
+        const sim = document.getElementById('ideSim');
+        const name = document.getElementById('cartridgeName').getBoundingClientRect();
+        const lines = new Set(Array.from(status.children).map(e => Math.round(e.getBoundingClientRect().top)));
+        return {statusBottom: status.getBoundingClientRect().bottom,
+                lastLineBottom: Math.max(...Array.from(status.children).map(e => e.getBoundingClientRect().bottom)),
+                padTop: document.querySelector('.ide-dpad').getBoundingClientRect().top,
+                lines: lines.size, nameHeight: name.height, scrolls: sim.scrollHeight > sim.clientHeight}; }""")
+    assert layout["lines"] >= 2, layout  # the case that went wrong: a status on two lines
+    assert layout["lastLineBottom"] <= layout["statusBottom"] + 1, layout
+    assert layout["statusBottom"] <= layout["padTop"], layout
+    assert layout["nameHeight"] > 0, layout
+    context.close()
+
+
+def test_opening_a_blocks_project_does_not_save_it(browser, live_kit):  # noqa: F811
+    # Blockly reports the blocks it loads after the IDE starts listening: they are not an edit.
+    context = browser.new_context()
+    page, project_id = open_ide(context, live_kit)  # Pong, a Blocks project
+    before = project_json(page, project_id)["version"]
+    page.wait_for_timeout(500)
+    assert page.evaluate("PRG32Ide.dirty") is False
+    assert project_json(page, project_id)["version"] == before
+    page.evaluate("PRG32Blocks.getWorkspace().getTopBlocks()[0].moveBy(40, 0)")
+    wait_until(page, "PRG32Ide.dirty === true")
+    context.close()
+
+
 def suggestions(page) -> list[str]:
     """The labels in Monaco's suggestion list that is open now."""
     wait_until(page, "!!document.querySelector('.monaco-editor .suggest-widget.visible .monaco-list-row')")

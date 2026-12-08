@@ -17,6 +17,26 @@ const $result = $('#usbPerformanceResult');
 const $progress = $('#usbDeployProgress');
 let busy = false;
 
+// prg32_usb_protocol.js is shared byte for byte with the Cartridge Store, so its refusals are
+// in English: say them in the reader's language here (an unknown one stays as it is).
+const PROBLEMS = [
+  [/^This file is not a PRG32 cartridge\.$/, () => tr('js.deploy.usb_problem_not_cartridge', 'This file is not a PRG32 cartridge.')],
+  [/^The cartridge is larger than a 128 KiB slot\.$/, () => tr('js.deploy.usb_problem_too_large', 'The cartridge is larger than a 128 KiB slot.')],
+  [/^The device does not speak the PRG32 USB protocol (\S+)\.$/, m => tr('js.deploy.usb_problem_protocol', 'The device does not speak the PRG32 USB protocol {protocol}.', { protocol: m[1] })],
+  [/^The cartridge needs ABI (\d+) but this PRG32 runs ABI (\d+)\.$/, m => tr('js.deploy.usb_problem_abi', 'The cartridge needs ABI {needs} but this PRG32 runs ABI {runs}.', { needs: m[1], runs: m[2] })],
+  [/^The cartridge takes (\d+) bytes; this PRG32 accepts at most (\d+)\.$/, m => tr('js.deploy.usb_problem_size', 'The cartridge takes {size} bytes; this PRG32 accepts at most {max}.', { size: m[1], max: m[2] })],
+  [/^This PRG32 cannot instruction-debug cartridges; use PRG32-QT for debugging\.$/, () => tr('js.deploy.usb_problem_debug', 'This PRG32 cannot instruction-debug cartridges; use PRG32-QT for debugging.')],
+  [/^This PRG32 does not offer performance runs over USB\.$/, () => tr('js.deploy.usb_problem_performance', 'This PRG32 does not offer performance runs over USB.')]
+];
+
+function translateProblem(problem) {
+  for (const [pattern, say] of PROBLEMS) {
+    const match = pattern.exec(problem);
+    if (match) return say(match);
+  }
+  return problem;
+}
+
 function selectedCartridge() {
   const option = document.querySelector('#deployCartridge option:checked');
   return option && option.value ? { id: option.value, architecture: option.dataset.architecture || '', sha256: option.dataset.sha256 || '' } : null;
@@ -135,7 +155,7 @@ async function deployUsb() {
     // ABI, size, prg32-io-1.0 and capabilities.debug_supported are checked
     // here, before UPLOAD_BEGIN, so a refusal never erases the slot.
     const problems = cartridgeProblems(prepared.info, capabilities, command);
-    if (problems.length) throw new Error(problems.join(' ') + ' ' + tr('js.deploy.usb_nothing_written', 'Nothing was written.'));
+    if (problems.length) throw new Error(problems.map(translateProblem).join(' ') + ' ' + tr('js.deploy.usb_nothing_written', 'Nothing was written.'));
     appendLog('PRG32 cartridge: ' + prepared.info.name + ' (' + prepared.info.size + ' bytes, ABI ' + prepared.info.abiMajor + '.' + prepared.info.abiMinor + ')');
     appendLog('Destination: ' + slot + '; command: ' + command + '; chunk: ' + session.chunkSize() + ' bytes');
     $status.text(tr('js.deploy.usb_writing', 'Writing and verifying {slot}…', { slot }));
@@ -168,10 +188,17 @@ async function retrievePerformance() {
     phase = 'open';
     const capabilities = await session.hello();
     logDevice(capabilities);
-    if (!(capabilities.capabilities || []).includes('performance')) throw new Error('This device does not offer performance results over USB.');
+    if (!(capabilities.capabilities || []).includes('performance')) throw new Error(tr('js.deploy.usb_problem_performance', 'This PRG32 does not offer performance runs over USB.'));
     const text = await session.performance();
-    $result.removeClass('d-none').text(JSON.stringify(JSON.parse(text), null, 2));
-    $status.empty().append($('<span class="text-success">').text(tr('js.deploy.usb_performance_done', 'Performance results retrieved over USB.')));
+    const answer = JSON.parse(text);
+    $result.removeClass('d-none').text(JSON.stringify(answer, null, 2));
+    // The PRG32 answers {"ok": false, "error": "no performance test results"} until a cartridge
+    // that measures itself has finished a run started with "performance": that is not a success.
+    if (answer && answer.ok === true) {
+      $status.empty().append($('<span class="text-success">').text(tr('js.deploy.usb_performance_done', 'Performance results retrieved over USB.')));
+    } else {
+      $status.empty().append($('<span class="text-warning-emphasis">').text(tr('js.deploy.usb_performance_none', 'The PRG32 has no performance results yet. Deploy a cartridge that measures itself with "Run performance evaluation" and wait until it has finished.')));
+    }
   } catch (error) {
     showError(error, phase);
   } finally {
