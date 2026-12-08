@@ -80,4 +80,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/.well-known/prg32-construction-kit.json' % os.environ.get('PRG32_KIT_PORT', '5090'), timeout=4)"
 # Several workers and threads serve many students at once. Long builds wait for a
 # build slot (PRG32_MAX_PARALLEL_BUILDS), so the request timeout is generous.
-CMD ["sh", "-c", "exec gunicorn --preload --workers ${PRG32_KIT_WORKERS:-2} --threads ${PRG32_KIT_THREADS:-16} --timeout 600 --bind 0.0.0.0:${PRG32_KIT_PORT:-5090} app:app"]
+CMD ["sh", "-c", "exec gunicorn --no-control-socket --preload --workers ${PRG32_KIT_WORKERS:-2} --threads ${PRG32_KIT_THREADS:-16} --timeout 600 --bind 0.0.0.0:${PRG32_KIT_PORT:-5090} app:app"]

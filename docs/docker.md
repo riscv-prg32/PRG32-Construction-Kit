@@ -33,6 +33,8 @@ The image runs gunicorn (`PRG32_KIT_WORKERS`, default 2, with
 `PRG32_KIT_THREADS`, default 16, threads each) so many students can build
 at once. `PRG32_MAX_PARALLEL_BUILDS` limits how many compilers run together;
 see `concurrent_builds.md`.
+It starts gunicorn with `--no-control-socket`: recent gunicorn releases would
+otherwise open an admin socket in the home folder, which the kit never uses.
 
 SQLite is the convenient single-container default. For a multi-user production
 deployment, run PostgreSQL as a separate managed service or Compose service,

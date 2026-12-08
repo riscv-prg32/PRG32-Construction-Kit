@@ -19,7 +19,7 @@ EnvironmentFile=/opt/prg32/PRG32-Construction-Kit/.env
 Environment=PRG32_KIT_DATA=/var/lib/prg32-kit
 # The RISC-V compiler must be on PATH for the build command.
 Environment=PATH=/opt/riscv32-esp-elf/bin:/opt/prg32/PRG32-Construction-Kit/.venv/bin:/usr/bin:/bin
-ExecStart=/opt/prg32/PRG32-Construction-Kit/.venv/bin/gunicorn --preload --workers 2 --threads 16 --timeout 600 --bind 0.0.0.0:5090 app:app
+ExecStart=/opt/prg32/PRG32-Construction-Kit/.venv/bin/gunicorn --no-control-socket --preload --workers 2 --threads 16 --timeout 600 --bind 0.0.0.0:5090 app:app
 Restart=on-failure
 
 [Install]

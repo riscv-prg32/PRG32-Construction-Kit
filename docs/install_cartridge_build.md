@@ -198,6 +198,8 @@ The PRG32 tools are used on macOS and Linux. On Windows, pick one:
 `examples/deploy/prg32-kit.service` runs the kit with gunicorn. It expects the
 kit in `/opt/prg32/PRG32-Construction-Kit`, its `.venv` as above, and the
 compiler unpacked in `/opt/riscv32-esp-elf`. Edit the paths if yours differ.
+Keep `--no-control-socket` on the gunicorn line, as in the Docker image: the kit
+never uses gunicorn's admin socket, so it is not opened.
 
 ## Many students, many windows
 
