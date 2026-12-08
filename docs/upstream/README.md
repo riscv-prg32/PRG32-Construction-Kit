@@ -5,9 +5,7 @@ something one of them should change, it is written here. If the kit could prove 
 it is a patch, built and tested against a copy of that repository.
 
 **Where the proposals stand (2026-12-08).** The kit follows PRG32 `main` `79428bb` (ABI 1.17) and
-PRG32-QT `99c4803` (`static/wasm/BUILD.json`). PRG32-QT's ABI 1.17 is on its `development` branch
-until riscv-prg32/PRG32-QT#10 is merged: its `main` (`21edf56`) is ABI 1.16 and refuses ABI 1.17
-cartridges.
+PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/wasm/BUILD.json`).
 
 | Proposal | Pull request | State |
 |---|---|---|

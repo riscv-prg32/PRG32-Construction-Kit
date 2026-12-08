@@ -5,8 +5,8 @@
 ### PRG32 ABI 1.17: aligned with PRG32 `main`, cartridges to the ESP32-P4 over USB
 
 - **Aligned with PRG32 `main` `79428bb`** (ABI 1.17, `0xfe1f7da3`, the firmware of release
-  `v1.9.0`). The browser core is built from its audio engine and from PRG32-QT `99c4803` (ABI 1.17;
-  PRG32-QT's `main` reaches it with riscv-prg32/PRG32-QT#10). Cartridges compiled by the kit carry
+  `v1.9.0`). The browser core is built from its audio engine and from PRG32-QT `main` `8d1871c` (ABI 1.17,
+  riscv-prg32/PRG32-QT#10). Cartridges compiled by the kit carry
   ABI 1.17, and code completion in the C and assembly editors knows the 182 ABI calls.
 - **A fix for consoles on current firmware:** a board on `v1.9.0` reports ABI hash `0xfe1f7da3`,
   and the kit refused to deploy its own ABI 1.8 cartridges to it, although that firmware runs

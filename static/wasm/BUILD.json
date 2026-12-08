@@ -2,7 +2,7 @@
   "schema": "prg32-kit-wasm-build-1",
   "core": {
     "repository": "https://github.com/riscv-prg32/PRG32-QT",
-    "revision": "99c4803adb368fd8a6a3e1f37096a53505109381",
+    "revision": "8d1871c3b2aec8efcbd5ef58796ee4a87f031f42",
     "version": "0.4.1",
     "license": "MIT"
   },
