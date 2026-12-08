@@ -141,6 +141,31 @@ def test_a_run_without_a_result_is_kept_as_failed_and_left_out_of_the_statistics
     assert any("Run 3 gave no result" in line["text"] for line in item["log"])
 
 
+
+def test_runs_with_the_same_run_id_are_each_collected(client, monkeypatch, device):
+    """PRG32-QT's ESP32-C6 Accurate mode: a run's clock starts with the cartridge, so every run has
+    the same run_id. Each run is still collected, once the target has shown the last result gone."""
+    built = evaluation_cartridge(client, monkeypatch)
+    device.same_run_ids, device.performance_mode = True, "accurate"
+    item = evaluate(client, register(client, device, kind="prg32qt", name="PRG32-QT"), built["esp32c6"]).get_json()
+    item = client.get(f"/api/evaluations/{item['id']}").get_json()
+    assert [run["status"] for run in item["result"]["runs"]] == ["ok", "ok", "ok", "ok"]
+    assert {run["run_id"] for run in item["result"]["runs"]} == {"perf-1-1"}
+    assert {run["performance_mode"] for run in item["result"]["runs"]} == {"accurate"}
+    assert item["statistics"]["cases"]["clear-fill"]["values"] == [10020.0, 10030.0, 10040.0]
+
+
+def test_a_result_from_before_the_launch_is_never_taken_for_the_new_run(client, monkeypatch, device):
+    """A console that keeps its last result until the next run ends, and repeats the run_id: the
+    broker waits (and gives up) rather than counting the old result twice."""
+    built = evaluation_cartridge(client, monkeypatch)
+    target = register(client, device)
+    evaluate(client, target, built["esp32c6"])                      # leaves a result behind
+    monkeypatch.setattr(device, "performance", lambda: {"ok": True, "run_id": "perf-old", "screen_summaries": []})
+    item = evaluate(client, target, built["esp32c6"]).get_json()
+    item = client.get(f"/api/evaluations/{item['id']}").get_json()
+    assert all(run["status"] == "failed" for run in item["result"]["runs"])
+
 def test_inputs_are_bounded_and_only_the_protocol_cartridge_is_evaluated(client, monkeypatch, device):
     built = evaluation_cartridge(client, monkeypatch)
     target = register(client, device)

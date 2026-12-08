@@ -286,12 +286,21 @@ class HttpTarget:
         return answer if isinstance(answer, dict) else None
 
     def collect_performance(self, previous_run: str | None, wait: Callable[[float], None], timeout: float) -> dict[str, Any]:
-        """The result of the run just started: asked for every POLL_SECONDS until it has a new run_id."""
+        """The result of the run just started, asked for every POLL_SECONDS.
+
+        A result is the new run's when its run_id is new, or when the target has shown, since the
+        launch, that it has no result (still running, or none yet). The second rule is needed for
+        PRG32-QT's ESP32-C6 Accurate mode: its clock starts again with the cartridge, so every run
+        of the same cartridge has the same run_id. A result read before the launch took effect is
+        never taken for the new one."""
         deadline = time.monotonic() + timeout
+        cleared = False                   # the target has shown that the last result is gone
         while time.monotonic() < deadline:
             wait(POLL_SECONDS)
             answer = self.performance()
-            if answer and answer.get("ok") and answer.get("run_id") and answer["run_id"] != previous_run:
+            if answer is not None and not answer.get("ok"):
+                cleared = True
+            if answer and answer.get("ok") and answer.get("run_id") and (cleared or answer["run_id"] != previous_run):
                 return answer
         raise DeployProblem("no_result", say("deploy", "The target gave no result within {seconds} seconds.",
                                              seconds=int(timeout)), final="failed")

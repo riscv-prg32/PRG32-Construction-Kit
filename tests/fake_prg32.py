@@ -44,6 +44,10 @@ class FakePrg32:
         self.runs = 0                      # selects so far: each starts one run of the suite
         self.silent_runs: set[int] = set()
         self.finished_run = 0              # the last run whose result /api/performance.json gives
+        # Like PRG32-QT 8d1871c in its ESP32-C6 Accurate mode: starting a cartridge clears the last
+        # result, and every run of the same cartridge has the same run_id (its clock starts again).
+        self.same_run_ids = False
+        self.performance_mode: str | None = None
         fake = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -102,6 +106,8 @@ class FakePrg32:
                         return
                     fake.loaded, fake.started = slot, time.monotonic()
                     fake.runs += 1
+                    if fake.same_run_ids:
+                        fake.finished_run = 0
                     self._send(200, json.dumps({"ok": True, "slot": slot}).encode())
                 else:
                     self._send(404, b"not found")
@@ -156,9 +162,13 @@ class FakePrg32:
                   "frame_us_max": self.frame_us(run, index) + 1000, "missed_deadlines": 0, "update_us_mean": 20,
                   "draw_us_mean": 300 + index, "present_us_mean": self.frame_us(run, index) - 320 - index, "heap_min": 1000}
                  for index, name in enumerate(self.CASES)]
-        return {"ok": True, "schema_version": 2, "run_id": f"perf-{run}", "target": "fake", "display_backend": "fake",
-                "result_count": len(cases), "duration_us": 9_000_000, "screen_summaries": cases,
-                "memory": {"baseline_free_bytes": 1}, "samples": []}
+        answer = {"ok": True, "schema_version": 2, "run_id": "perf-1-1" if self.same_run_ids else f"perf-{run}",
+                  "target": "fake", "display_backend": "fake",
+                  "result_count": len(cases), "duration_us": 9_000_000, "screen_summaries": cases,
+                  "memory": {"baseline_free_bytes": 1}, "samples": []}
+        if self.performance_mode:
+            answer["performance_mode"] = self.performance_mode
+        return answer
 
     def bmp(self) -> bytes:
         """A 4x2 24-bit BMP, yellow when a cartridge runs."""

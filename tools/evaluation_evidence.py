@@ -2,6 +2,7 @@
 
     python3 tools/evaluation_evidence.py --qemu-firmware data/qemu-firmware --slot cart0 --out docs/evidence/evaluate/DATE-qemu
     python3 tools/evaluation_evidence.py --prg32qt http://127.0.0.1:8080 --slot cart3 --out docs/evidence/evaluate/DATE-prg32qt
+    python3 tools/evaluation_evidence.py --prg32qt http://127.0.0.1:8080 --architecture esp32c6 --slot cart3 --out ...
     python3 tools/evaluation_evidence.py --console http://192.168.4.1 --slot cart7 --out docs/evidence/evaluate/DATE-console
 
 A fresh kit (its own temporary data folder) builds the protocol's cartridge from
@@ -40,6 +41,16 @@ def host() -> dict:
             "processor": platform.processor(), "python": platform.python_version(), "cpus": os.cpu_count()}
 
 
+def uncommitted(path: Path) -> bool:
+    """True when the kit's tracked files differ from kit_commit: the record's commit is then not the code that ran."""
+    import subprocess
+    try:
+        return bool(subprocess.run(["git", "-C", str(path), "status", "--porcelain", "--untracked-files=no"],
+                                   capture_output=True, text=True, check=True).stdout.strip())
+    except (OSError, subprocess.CalledProcessError):
+        return True
+
+
 def compare(directories: list[Path], out: Path) -> int:
     from prg32_construction_kit import evaluation
 
@@ -67,6 +78,9 @@ def main(argv: list[str] | None = None) -> int:
     where.add_argument("--qemu-firmware", type=Path)
     where.add_argument("--compare", type=Path, nargs="+")
     parser.add_argument("--slot")
+    parser.add_argument("--architecture", choices=("esp32c6", "qemu"),
+                        help="which of the built cartridges to run (default: esp32c6 on a console, qemu otherwise); "
+                             "PRG32-QT runs both, so --architecture esp32c6 gives it the console's very cartridge")
     parser.add_argument("--repetitions", type=int, default=5)
     parser.add_argument("--warm-up", type=int, default=1)
     parser.add_argument("--notes", default="")
@@ -112,7 +126,10 @@ def main(argv: list[str] | None = None) -> int:
         cartridges = {entry["metadata"]["architecture"]: entry for entry in packaged.get("cartridge_artifacts", [])}
         if not check("the toolchain built the protocol's cartridge", bool(cartridges), packaged.get("build", {}).get("log", "")[-500:]):
             return 1
-        cartridge = cartridges["esp32c6" if kind == "prg32" else "qemu"]
+        architecture = args.architecture or ("esp32c6" if kind == "prg32" else "qemu")
+        if not check(f"the target runs {architecture} cartridges", architecture in deploy.ARCHITECTURES[kind], kind):
+            return 1
+        cartridge = cartridges[architecture]
         probe = client.post(f"/api/deploy/targets/{target['id']}/probe", json={"artifact_id": cartridge["id"]}).get_json()
         seen = next((slot for slot in probe.get("slots", []) if slot["slot"] == args.slot), None)
         if not check(f"the target has {args.slot} and accepts the cartridge",
@@ -145,7 +162,8 @@ def main(argv: list[str] | None = None) -> int:
     record = {
         "tool": "tools/evaluation_evidence.py",
         "date": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
-        "kit_commit": commit(ROOT), "prg32_sdk_commit": commit(sdk), "protocol": "prg32-evaluation-protocol-1",
+        "kit_commit": commit(ROOT), "kit_uncommitted_changes": uncommitted(ROOT),
+        "prg32_sdk_commit": commit(sdk), "protocol": "prg32-evaluation-protocol-1",
         "target_kind": kind, "evidence": deploy.EVIDENCE[kind], "physical_device": kind == "prg32",
         "address": args.console or args.prg32qt or "qemu", "slot": args.slot,
         "repetitions": args.repetitions, "warm_up": args.warm_up, "host": host() if kind != "prg32" else None,

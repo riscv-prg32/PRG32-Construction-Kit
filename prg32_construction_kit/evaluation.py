@@ -285,6 +285,9 @@ def run_evaluation(evaluation_id: str, target: dict[str, Any], data: bytes, expe
             result["runs"].append({"repetition": number, "role": role, "status": "ok", "run_id": answer.get("run_id"),
                                    "duration_us": answer.get("duration_us"), "target": answer.get("target"),
                                    "display_backend": answer.get("display_backend"), "memory": answer.get("memory"),
+                                   # PRG32-QT says how it keeps time: "accurate" (a model of the ESP32-C6
+                                   # in virtual time), "optimal" or "unlimited" (the host's clock).
+                                   "performance_mode": answer.get("performance_mode"),
                                    "cases": len(answer.get("screen_summaries") or [])})
             save()
         measured = [run for run in result["runs"] if run["role"] == "measured" and run["status"] == "ok"]

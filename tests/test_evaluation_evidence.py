@@ -30,6 +30,7 @@ def test_the_recorded_evaluations_passed_and_their_files_are_the_listed_ones(rec
     for name, digest in record["files"].items():
         assert hashlib.sha256((record_path.parent / name).read_bytes()).hexdigest() == digest, name
     assert record["physical_device"] is (record["target_kind"] == "prg32")
+    assert record.get("kit_uncommitted_changes", False) is False         # kit_commit is the code that ran
     if record["target_kind"] != "prg32":
         assert record["evidence"].startswith("emulator") and record["host"]
     if (ROOT / ".git").exists():
