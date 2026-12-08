@@ -24,7 +24,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
-ABI_HASH = 0x71B93E23
+ABI_HASH = 0xFE1F7DA3   # PRG32 ABI 1.17 (firmware v1.9.0), project_format.SDK_ABI
 
 
 class FakePrg32:
@@ -126,7 +126,7 @@ class FakePrg32:
         running = self.loaded is not None and self.fail != "never_runs"
         cart = self.slot_info(self.loaded) if running else {"name": "", "loaded": False, "code_size": 0}
         answer = {"name": "PRG32", "firmware_version": self.firmware_version, "cart_magic": "PRG2",
-                  "cart_abi_major": self.abi_major, "cart_abi_minor": 6, "cart_abi_hash": self.abi_hash,
+                  "cart_abi_major": self.abi_major, "cart_abi_minor": 17, "cart_abi_hash": self.abi_hash,
                   "cart_abi_features": self.features, "cart_load_addr": 0x40800000,
                   "cart_max_size": self.cart_max_size, "cart_ram_size": self.cart_ram_size,
                   "cart_loaded": running, "qemu": False, "cart": cart,

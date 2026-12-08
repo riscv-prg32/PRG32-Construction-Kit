@@ -242,7 +242,7 @@
     "tests/test_audio_conformance.py::test_the_native_build_renders_the_same_samples",
     "tests/test_audio_conformance.py::test_the_run_is_deterministic_and_matches_the_record",
     "tests/test_audio_browser.py::test_the_player_plays_the_engines_stereo_frames",
-    "tests/test_audio_conformance.py::test_the_qemu_firmware_evidence_still_holds",
+    "tests/test_audio_conformance.py::test_the_first_qemu_recordings_are_intact",
     "tests/test_prg32qt_firmware_audio.py::test_prg32qt_renders_the_conformance_fixture_like_the_browser",
     "tests/test_hardware_audio_check.py::test_an_exact_i2s_capture_passes_the_strict_checks",
     "tests/test_audio_conformance.py::test_qemu_firmware_equals_the_browser_core_over_the_whole_recording",

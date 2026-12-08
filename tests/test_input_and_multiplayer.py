@@ -165,7 +165,9 @@ def test_controllers_follow_the_firmware_rules():
     assert out["rest"] == 0 and out["full"] == [127, -127]
     assert out["mask"] is True and out["stick"] is True
     assert out["hysteresis"] == [False, True, True, False]
-    assert out["noPad"] == {"mask": 0, "x": 0, "y": 0, "stick": False}
+    assert out["noPad"] == {"mask": 0, "x": 0, "y": 0, "tiltX": 0, "tiltY": 0, "stick": False}
+    # The browser core gets the tilt before the deadzone (PRG32-QT takes it out, ADR-0030).
+    assert out["screen"]["tiltX"] == 127 and out["screen"]["tiltY"] == -127
     assert out["screen"]["x"] == 127 and out["screen"]["y"] == -127 and out["screen"]["stick"] is True
 
 
