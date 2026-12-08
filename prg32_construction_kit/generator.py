@@ -888,6 +888,54 @@ def c_comment_block(text: str, indent: str = "", width: int = _C_WRAP) -> list[s
     return [f"{indent}/* {body[0]}", *(f"{indent} * {line}" for line in body[1:-1]), f"{indent} * {body[-1]} */"]
 
 
+def _top_level_arguments(text: str) -> list[str] | None:
+    """The arguments of ``text`` split at the commas outside brackets, or None if the brackets do not match."""
+    parts, depth, start = [], 0, 0
+    for index, char in enumerate(text):
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth < 0:
+                return None
+        elif char == "," and depth == 0:
+            parts.append(text[start:index].strip())
+            start = index + 1
+    parts.append(text[start:].strip())
+    return parts if depth == 0 else None
+
+
+_CALL_LINE = re.compile(r"^(\s*)(\w+)\((.*)\);$")
+
+
+def random_arguments_in_order(code: list[str], indent: str, explain: bool) -> list[str]:
+    """A call whose arguments use random() two or more times gets them worked out first, left to right.
+
+    C does not say in which order a call's arguments are worked out: one compiler picks the
+    numbers for column then row, another row then column, so the same game could place a random
+    tile differently. Giving each such argument its own line fixes the order for every compiler
+    (and the generated assembly does the same, left to right)."""
+    if len(code) != 1:
+        return code
+    found = _CALL_LINE.match(code[0])
+    arguments = _top_level_arguments(found.group(3)) if found else None
+    if not arguments or sum("prg32_kit_random(" in argument for argument in arguments) < 2:
+        return code
+    inner = indent + "    "
+    lines, names = [f"{indent}{{"], []
+    for number, argument in enumerate(arguments, start=1):
+        if "prg32_kit_random(" in argument:
+            name = f"prg32_kit_arg{number}"
+            lines.extend(annotate_c([(f"{inner}int {name} = {argument};",
+                                      f"argument {number}, worked out before the next one" if explain else "")]))
+            names.append(name)
+        else:
+            names.append(argument)
+    lines.append(f"{inner}{found.group(2)}({', '.join(names)});")
+    lines.append(f"{indent}}}")
+    return lines
+
+
 def annotate_c(rows: list[Any], column: int = C_COMMENT_COLUMN) -> list[str]:
     """Lay out (code, explanation) pairs: the explanation goes after the code, or above a long line.
 
@@ -1370,12 +1418,13 @@ class _Emitter:
                 sentence = narrate(describe_statement(stmt, self.show), self.python)
                 if sentence:
                     lines.extend(c_comment_block(sentence, indent))
-            code = self.statement(stmt, indent, depth)
+            code = random_arguments_in_order(self.statement(stmt, indent, depth), indent, self.explain)
             op = stmt.get("op")
             if self.explain and code and op in C_SYNTAX_NOTES and op not in self.explained:
                 # The first time a C construct appears, a note beside it explains the syntax.
                 self.explained.add(op)
-                code = annotate_c([(code[0], C_SYNTAX_NOTES[op])]) + code[1:]
+                at = next(index for index, line in enumerate(code) if line.strip() != "{")
+                code = code[:at] + annotate_c([(code[at], C_SYNTAX_NOTES[op])]) + code[at + 1:]
             lines.extend(code)
             if mark:
                 lines.append(MAP_END + mark)

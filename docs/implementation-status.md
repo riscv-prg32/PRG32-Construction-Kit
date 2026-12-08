@@ -90,9 +90,10 @@ evidence-checked view is `capabilities.md` (from `capabilities.json`). A gate is
 
 Skipped and why:
 
-- 9 × `tests/test_asm_generator.py` differential tests: need a host GCC with
-  the PRG32 argument order; the macOS machine has Apple clang only. They run
-  in CI (Ubuntu).
+- 9 × `tests/test_asm_generator.py` differential tests: need a host GCC (CI's
+  Ubuntu has one; on macOS put a Homebrew `gcc` first in `PATH` as `cc`). Since
+  2026-12-08 the generated C fixes the order of `random` arguments, so any
+  host GCC gives the same calls as the assembly.
 - Real-build tests (`tests/test_concurrency.py`,
   `tests/test_handwritten_assembly.py`) and the SDK ABI check
   (`tests/test_project_format.py`) skip when the PRG32 SDK or toolchain is

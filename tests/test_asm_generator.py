@@ -196,16 +196,27 @@ def test_division_uses_the_riscv_instructions():
     assert "call  prg32_kit_div" not in source and "prg32_kit_div:" not in source and "prg32_kit_mod:" not in source
 
 
-def test_call_arguments_with_side_effects_follow_prg32_gcc_order():
-    """Two random arguments must consume random values in the same order as generated C."""
+def test_random_arguments_are_worked_out_left_to_right_in_c_and_assembly():
+    """C leaves a call's argument order to the compiler, so two random() arguments get their own
+    lines in the generated C (left to right), and the assembly takes the same order."""
     blocks = program(draw=[stmt("prg32_playfield_put", LAYER="0", TX="random(0, 63)",
                                 TY="random(0, 31)", ID="1")])
     _, source = blocks_to_asm(blocks, {"title": "Argument Order"})
     block = source[source.index('Block "put tile'):]
-    row = block.index("a0 = random(0, 31)")
     column = block.index("a0 = random(0, 63)")
+    row = block.index("a0 = random(0, 31)")
     call = block.index("call  prg32_playfield_put")
-    assert row < column < call
+    assert column < row < call
+    c = ir_to_c(blocks_to_ir(blocks, {"title": "Argument Order"}))
+    first = c.index("int prg32_kit_arg2 = prg32_kit_random(0, 63);")
+    second = c.index("int prg32_kit_arg3 = prg32_kit_random(0, 31);")
+    assert first < second < c.index("prg32_playfield_put(0, prg32_kit_arg2, prg32_kit_arg3, 1);")
+
+
+def test_a_single_random_argument_stays_inside_the_call():
+    blocks = program(draw=[stmt("prg32_playfield_put", LAYER="0", TX="random(0, 63)", TY="5", ID="1")])
+    c = ir_to_c(blocks_to_ir(blocks, {"title": "One Random"}))
+    assert "prg32_playfield_put(0, prg32_kit_random(0, 63), 5, 1);" in c and "prg32_kit_arg" not in c
 
 
 @needs_riscv

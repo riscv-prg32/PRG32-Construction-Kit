@@ -45,6 +45,11 @@ game state, and the three lifecycle functions that the firmware calls
   under a comment with its size and colours, as `<name>_draw(x, y)`, `<name>_load()` and
   `<name>_draw()` ([project_art.md](project_art.md)). The assembly has the same functions with
   the same names, in part 2 (data) and part 4 (helpers).
+- When two or more inputs of one block use `random`, the C picks those numbers first, one per
+  line (`int prg32_kit_arg2 = prg32_kit_random(0, 63);`), left to right, then makes the call
+  with them. C lets each compiler choose the order in which it works out a call's inputs, so
+  without those lines the same game could put a random tile in a different place on a
+  different computer. The assembly works the inputs out in the same left-to-right order.
 - Every kit helper (`prg32_kit_...`) starts with a short documentation block:
   what it does, its inputs, its result and the method (for example Bresenham's
   line algorithm or the midpoint circle algorithm).
