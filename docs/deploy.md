@@ -165,6 +165,13 @@ results** returned 5 cases, 300 frames, 786 fps. Asked before any measured run, 
 that the PRG32 has no results yet instead of reporting success, and it gives the refusals in the
 reader's language.
 
+Recorded 2026-12-08 over Wi-Fi on the physical ESP32-C6 `pcb1` console (firmware
+`v1.8.1-86-gef9cf39-dirty`, on the local network): `tools/deploy_evidence.py --console` took the
+kit's own Deploy route, refused every wrong request before sending, then stored Pong in `cart7`;
+the console reported it running and its screenshot shows the game
+(`docs/evidence/deploy/2026-12-08-console`). `tools/delivery_check.py` stored and started the six
+cartridges of the USB check the same way (`docs/evidence/delivery/2026-12-08-console-wifi`).
+
 Register each target once, at the bottom of the Deploy page (administrators only):
 
 - **PRG32 console**: its Wi-Fi address, usually `http://192.168.4.1`. The computer that runs

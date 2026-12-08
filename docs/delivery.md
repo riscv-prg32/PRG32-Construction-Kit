@@ -86,6 +86,13 @@ python3 tools/delivery_check.py device --url http://192.168.4.1 --slot cart7 --t
   cartridge running. The same five were delivered again with the integrity checks
   (`docs/evidence/delivery/2026-10-21-prg32qt-checked/`): each time, PRG32-QT reported the
   selected cartridge (name, code size, frames advancing) before and after its screenshot.
+- **PRG32 console (ESP32-C6 `pcb1`, Wi-Fi):** recorded on 2026-12-08 in
+  `docs/evidence/delivery/2026-12-08-console-wifi/`. The console (firmware
+  `v1.8.1-86-gef9cf39-dirty`, joined to the local network) stored and started six kit cartridges
+  in `cart7`: Blocks, Python and Advanced C as C, Blocks and Python as generated assembly, and
+  handwritten assembly. Each time it reported the cartridge running before and after its
+  screenshot, and every screenshot shows the game. The kit's own Deploy route did the same with
+  Pong (`docs/evidence/deploy/2026-12-08-console`).
 - **PRG32-QT desktop Import menu:** not recorded yet. It needs a person, or computer use, to
   choose **Import PRG32 cartridge** for each file.
 - **PRG32 console:** no delivery has been recorded yet. It needs a console on the

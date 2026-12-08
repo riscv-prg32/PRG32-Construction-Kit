@@ -1,0 +1,215 @@
+{
+  "address": "http://192.168.1.167",
+  "cartridge": {
+    "architecture": "esp32c6",
+    "bytes": 5516,
+    "file": "deploy-check-esp32c6.prg32",
+    "sha256": "512297f3f9c51d28f5186af620d52a0da1be57a5e6ab9068e41f1339dcb58f93"
+  },
+  "checks": [
+    {
+      "check": "an administrator registers the target",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the target answers who it is",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the cartridge's ABI is the target's",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the target has cart7 and the cartridge fits in it",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "refused: no slot named",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "refused: the slot holds something else than what was seen",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "refused: a cartridge for another architecture",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "refused: the cartridge file changed after its build",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "refused: a stale build",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "after the refusals the slot is as it was",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the deployment ran to the end",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the target received the kit's cartridge (same SHA-256)",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "a screenshot came back from the target",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "cart7 now holds the cartridge",
+      "detail": "",
+      "ok": true
+    }
+  ],
+  "date": "2026-12-08T15:06:39+00:00",
+  "deployment": {
+    "log": [
+      {
+        "at": "2026-12-08T15:06:35+00:00",
+        "message_key": "server.deploy.asking_who_it_is_dc33",
+        "params": {
+          "target": "PRG32 console"
+        },
+        "text": "Asking PRG32 console who it is"
+      },
+      {
+        "at": "2026-12-08T15:06:35+00:00",
+        "message_key": "server.deploy.sending_bytes_to_509f",
+        "params": {
+          "bytes": 5516,
+          "slot": "cart7"
+        },
+        "text": "Sending 5516 bytes to cart7"
+      },
+      {
+        "at": "2026-12-08T15:06:36+00:00",
+        "message_key": "server.deploy.starting_0e40",
+        "params": {
+          "slot": "cart7"
+        },
+        "text": "Starting cart7"
+      },
+      {
+        "at": "2026-12-08T15:06:36+00:00",
+        "message_key": "server.deploy.waiting_for_the_target_to_show_b88e",
+        "params": {},
+        "text": "Waiting for the target to show the cartridge running"
+      },
+      {
+        "at": "2026-12-08T15:06:37+00:00",
+        "message_key": "server.deploy.taking_a_screenshot_0707",
+        "params": {},
+        "text": "Taking a screenshot"
+      },
+      {
+        "at": "2026-12-08T15:06:39+00:00",
+        "message_key": "server.deploy.running_on_d999",
+        "params": {
+          "evidence": "physical device",
+          "target": "PRG32 console"
+        },
+        "text": "Running on PRG32 console (physical device)"
+      }
+    ],
+    "result": {
+      "cartridge": {
+        "abi_hash": 4263476643,
+        "abi_major": 1,
+        "abi_minor": 0,
+        "bytes": 5516,
+        "code_size": 5416,
+        "header_size": 100,
+        "import_model": 1,
+        "mem_size": 5548,
+        "name": "deploy-check",
+        "required_features": 257,
+        "sha256": "512297f3f9c51d28f5186af620d52a0da1be57a5e6ab9068e41f1339dcb58f93"
+      },
+      "evidence": "physical device",
+      "launch": {
+        "answer": "{\"ok\":true,\"slot\":\"cart7\"}",
+        "status": 200
+      },
+      "physical_device": true,
+      "running": {
+        "frames": 1830,
+        "running": true
+      },
+      "screenshot": {
+        "bytes": 680,
+        "sha256": "97667cb0e92264761523b6d0bf58821e47c6a936927f9e20850d2b09b1048648"
+      },
+      "sent": true,
+      "target": {
+        "abi": {
+          "features": 8388607,
+          "hash": 4263476643,
+          "major": 1,
+          "minor": 1
+        },
+        "fingerprint": "fec1a521043bfb85",
+        "identity": {
+          "firmware_version": "v1.8.1-86-gef9cf39-dirty",
+          "host": "console",
+          "name": "PRG32",
+          "qemu": false
+        },
+        "limits": {
+          "cart_max_size": 131072,
+          "cart_ram_size": 131072
+        }
+      },
+      "upload": {
+        "answer": "{\"ok\":true,\"slot\":\"cart7\",\"stored\":true,\"loaded\":true,\"name\":\"deploy-check\",\"code_size\":5416,\"mem_size\":5548,\"audio_size\":0,\"audio\":false,\"generation\":6}",
+        "status": 200
+      }
+    },
+    "status": "launched"
+  },
+  "evidence": "physical device",
+  "kit_commit": "ee330840fb70d15790bab97e1be75b0504b6ec0b",
+  "notes": "",
+  "passed": true,
+  "physical_device": true,
+  "prg32_sdk_commit": "79428bb52853ee7a5296c8b1eea1cf2517a73e3b",
+  "screenshot_sha256": "97667cb0e92264761523b6d0bf58821e47c6a936927f9e20850d2b09b1048648",
+  "slot": "cart7",
+  "target": {
+    "abi": {
+      "features": 8388607,
+      "hash": 4263476643,
+      "major": 1,
+      "minor": 1
+    },
+    "fingerprint": "fec1a521043bfb85",
+    "identity": {
+      "firmware_version": "v1.8.1-86-gef9cf39-dirty",
+      "host": "console",
+      "name": "PRG32",
+      "qemu": false
+    },
+    "limits": {
+      "cart_max_size": 131072,
+      "cart_ram_size": 131072
+    }
+  },
+  "target_kind": "prg32",
+  "tool": "tools/deploy_evidence.py"
+}

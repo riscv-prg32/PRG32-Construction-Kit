@@ -207,8 +207,12 @@ capability IDs.
   checks identity, ABI and limits, the build's hash and staleness, and that the named slot is
   as the student saw it. Progress, log, retry, cancel and a screenshot follow, and every answer
   says whether it is physical-device evidence. Recorded runs on QEMU (firmware from SDK
-  679dfb5) and canonical PRG32-QT f6d80ad; the console adapter is tested against a stand-in
-  only, so there is no physical-device record. [DEP-04]
+  679dfb5), canonical PRG32-QT f6d80ad and, on 2026-12-08, a physical ESP32-C6 `pcb1`
+  console over its Wi-Fi (`docs/evidence/deploy/2026-12-08-console`). [DEP-04]
+- Hardware delivery: on 2026-12-08 six kit cartridges (each way of writing a game) were stored,
+  started and screenshotted on a physical ESP32-C6 `pcb1` console over its Wi-Fi
+  (`docs/evidence/delivery/2026-12-08-console-wifi`). Not yet: the Deploy page clicked by a
+  person against a console. [DEP-01]
 - Evaluate (`docs/evaluate.md`): one versioned performance protocol
   (`contracts/prg32-evaluation-protocol-1.json`) for a console, PRG32-QT and QEMU. The same
   hashed cartridge is restarted for warm-up and measured runs, and every broker summary is a
@@ -224,8 +228,7 @@ capability IDs.
 
 ### Not implemented
 
-- Verified hardware delivery (a recording tool exists, no run recorded) and
-  PRG32-iOS handoff (deferred, ADR-0020). [DEP-01] [DEP-03]
+- PRG32-iOS handoff (deferred, ADR-0020). [DEP-03]
 
 ## Risks
 

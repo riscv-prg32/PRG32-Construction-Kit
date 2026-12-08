@@ -76,4 +76,4 @@ The browser runs PRG32-QT's own core (`docs/wasm_runtime.md`).
 | Browser (kit Player) | **Run**, or open a `.prg32` on `/player` | Automated: golden and kit-cartridge tests |
 | PRG32-QT | Download `.prg32`, **Import PRG32 cartridge**; or its web API on port 8080; or the Store (`delivery.md`) | Runtime headless (`runtime_check.md`); end-user import not yet recorded |
 | PRG32-iOS | Not supported by the kit for now (ADR-0020) | Deferred |
-| PRG32 console (ESP32-C6) | `python3 -m prg32 esp32c6 upload` over the console's Wi-Fi, or the Cartridge Store (`delivery.md`) | Not yet recorded (`tools/delivery_check.py`) |
+| PRG32 console (ESP32-C6) | `python3 -m prg32 esp32c6 upload` over the console's Wi-Fi, or the Cartridge Store (`delivery.md`) | Recorded 2026-12-08 over Wi-Fi on a `pcb1` (`docs/evidence/delivery/2026-12-08-console-wifi`) |
