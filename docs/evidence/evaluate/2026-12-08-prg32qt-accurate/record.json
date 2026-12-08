@@ -1,0 +1,118 @@
+{
+  "address": "http://127.0.0.1:8080",
+  "cartridge_sha256": "1a3a99763e1336926d8aba3de2e5be10d623fdf1d540fdefd17131c8d60a7bd2",
+  "checks": [
+    {
+      "check": "the target is there",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the toolchain built the protocol's cartridge",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the target runs esp32c6 cartridges",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the target has cart3 and accepts the cartridge",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the evaluation completed",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "every run gave a result",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "each measured run has a value for each case and metric",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the dataset names the cartridge that ran",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the chart is made again from the saved dataset, byte for byte",
+      "detail": "",
+      "ok": true
+    }
+  ],
+  "date": "2026-12-08T21:34:11+00:00",
+  "evidence": "emulator (PRG32-QT)",
+  "files": {
+    "dataset.csv": "df7958b27d09e381f880a6c08565b756b94587f716ea99d22f90acf4338a928c",
+    "dataset.json": "79335450ac85d8defba9c46c009ddf9c2d1187f436b88c83dc02a1599a3e692b",
+    "draw_us_mean.pdf": "db968cd8f14c2a4e0b7ce87af6fa72c7926c8e5f10d2fe9188533e84a78495be",
+    "draw_us_mean.svg": "79de12f897700e82a307df553ac3524ae48dada4a50fd225654a62958d58978b",
+    "fps_mean.pdf": "7a2f8d4be6c0615a5c2ef94628444a9738bbdb77bf264461c11fe547d57f46d5",
+    "fps_mean.svg": "8c228391e4342defd15f42a0ea07289606e0a98a1277012ef0f4513812526a5a",
+    "frame_us_max.pdf": "b3e705dd44198366d0f4d92a785b0967a7ff706b905b62a786e7d14076885587",
+    "frame_us_max.svg": "66ed262f97a37b9c2d6172893284ea781fca7d976b8a9ef005616f759f312833",
+    "frame_us_mean.pdf": "cad29664b2da00f47d7c95084c7bc1d7c044ec7b7bf2d6c5efc632e28e7bf0ea",
+    "frame_us_mean.svg": "6dbb0df25b06e7d9c4b5af6b5b7eb9dbaf970fd12fcced85fa4b9392aee265a3",
+    "frame_us_min.pdf": "50a71d5a138dd96fb8aa397b0bbb3f9d679981b1133e9a852099a0ef6e3b1a5c",
+    "frame_us_min.svg": "70d67e587d0e9bf26e49cb10ce5d734b65a5919d89cd104b65bd76f0361522b9",
+    "frame_us_p50.pdf": "9d86f93c2ddb1ec6bc69a24f1a8e79a3d1f66af1decec1435beb8cd98fc6d666",
+    "frame_us_p50.svg": "7b328bcc0bffdc448137b0da1f01da21fd56cca24e91586b9178251adf9e7ce9",
+    "frame_us_p95.pdf": "5432c6bc8fb97df694048ba0d43f475bc909179fc8804764262a895825c7c983",
+    "frame_us_p95.svg": "8a60bc16bfaf53440fe59602275a8c327a27d64685a345933f93fcdbd256edf4",
+    "frame_us_p99.pdf": "a221f531b9f4d165279a95a62449b0920ea9c35ed43a8a250754af5af20c2fac",
+    "frame_us_p99.svg": "c053e5156e5956a6539ccf22275836d06ebe505ee8f717b4d58f4ee26c94b88c",
+    "missed_deadlines.pdf": "191c34769455bab58412fbaa7e7718d2da06bc41eb0ce6c8026c2ec6cb7b8fc6",
+    "missed_deadlines.svg": "4f070daebe8c58ab21ead8727104097e89059c87b0f773b38de96dabb4d8049d",
+    "present_us_mean.pdf": "d9e7a0f8db227ab97b94efbca6a5c773701fbf77b37e443029c9a2a5cd0a5a30",
+    "present_us_mean.svg": "37a43e7bea34286aff57a51c886033ae6a56e37dc7851288ca65d249e3329a82",
+    "update_us_mean.pdf": "543e8ffd9f00100b5f6e650b2b8aff3695e4f427f04de2e82d7646607edb1512",
+    "update_us_mean.svg": "b00358c1fbd2299c6b255868d7238d68254194c43babcc964454ebce1468129f"
+  },
+  "host": {
+    "cpus": 16,
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.12.10",
+    "release": "25.6.0",
+    "system": "Darwin"
+  },
+  "kit_commit": "2cbbe4662bd4b216af70f403c2146e600c35e776",
+  "kit_uncommitted_changes": false,
+  "notes": "",
+  "passed": true,
+  "physical_device": false,
+  "prg32_sdk_commit": "79428bb52853ee7a5296c8b1eea1cf2517a73e3b",
+  "protocol": "prg32-evaluation-protocol-1",
+  "repetitions": 5,
+  "slot": "cart3",
+  "target": {
+    "abi": {
+      "features": 7339997,
+      "hash": 4263476643,
+      "major": 1,
+      "minor": 17
+    },
+    "fingerprint": "43883a971602eb82",
+    "identity": {
+      "firmware_version": "qt-0.4.1-dev.35+g8d1871c",
+      "host": "qt",
+      "name": "PRG32",
+      "qemu": false
+    },
+    "limits": {
+      "cart_max_size": 67108864,
+      "cart_ram_size": 67108864
+    }
+  },
+  "target_kind": "prg32qt",
+  "tool": "tools/evaluation_evidence.py",
+  "warm_up": 1
+}

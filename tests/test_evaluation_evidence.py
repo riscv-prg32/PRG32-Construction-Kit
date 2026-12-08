@@ -61,6 +61,18 @@ def test_the_comparison_holds_one_cartridge_on_several_targets():
         document = json.loads(path.read_text())
         assert document["left_out"] == [] and len(document["compared"]) >= 2
         assert len({item["cartridge_sha256"] for item in document["compared"]}) == 1
-        assert len({item["target_kind"] for item in document["compared"]}) == len(document["compared"])
         datasets = [json.loads((ROOT / source / "dataset.json").read_text()) for source in document["sources"]]
+        # Several targets, each told apart on the chart (PRG32-QT twice, in two performance modes, is fine).
+        assert len({evaluation.series_name(item["about"]) for item in datasets}) == len(datasets)
         assert (path.parent / "frame_us_mean.svg").read_bytes() == evaluation.chart_bytes(datasets, "frame_us_mean", "svg")
+
+
+def test_legend_entries_of_a_comparison_never_overlap():
+    import re
+
+    for path in sorted(FOLDER.glob("*-comparison/frame_us_mean.svg")):
+        entries = [(float(x), float(y), label) for x, y, label in
+                   re.findall(r'<text x="([0-9.]+)" y="([0-9.]+)" font-size="10" text-anchor="start"[^>]*>([^<]+)', path.read_text())]
+        for (x1, y1, label), (x2, y2, _) in zip(entries, entries[1:]):
+            if y1 == y2:      # same row: the next entry starts after this label (at most 5.5 px a letter)
+                assert x2 - x1 >= len(label) * 5.5, (path.parent.name, label)

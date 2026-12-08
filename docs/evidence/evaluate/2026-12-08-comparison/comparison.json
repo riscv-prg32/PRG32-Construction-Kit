@@ -15,11 +15,20 @@
       "evidence": "emulator (PRG32-QT)",
       "cartridge_sha256": "1a3a99763e1336926d8aba3de2e5be10d623fdf1d540fdefd17131c8d60a7bd2",
       "firmware_version": "qt-0.4.1-dev.35+g8d1871c"
+    },
+    {
+      "evaluation_id": "eval_59693e4b9e00",
+      "target_kind": "prg32qt",
+      "target_name": "PRG32-QT",
+      "evidence": "emulator (PRG32-QT)",
+      "cartridge_sha256": "1a3a99763e1336926d8aba3de2e5be10d623fdf1d540fdefd17131c8d60a7bd2",
+      "firmware_version": "qt-0.4.1-dev.35+g8d1871c"
     }
   ],
   "left_out": [],
   "sources": [
     "docs/evidence/evaluate/2026-12-08-console",
-    "docs/evidence/evaluate/2026-12-08-prg32qt"
+    "docs/evidence/evaluate/2026-12-08-prg32qt",
+    "docs/evidence/evaluate/2026-12-08-prg32qt-accurate"
   ]
 }

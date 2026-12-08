@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-labelledby="chart-title chart-desc" font-family="Helvetica, Arial, sans-serif">
 <title id="chart-title">PRG32 evaluation: Missed frame deadlines</title>
-<desc id="chart-desc">PRG32 evaluation: Missed frame deadlines, in frames, for the cases clear-fill, text-overlay, sprite-storm, scrolling, mixed-gameplay. PRG32 console (physical device): clear-fill mean 0.0 (95% CI 0.0 to 0.0), n=5; text-overlay mean 0.0 (95% CI 0.0 to 0.0), n=5; sprite-storm mean 0.0 (95% CI 0.0 to 0.0), n=5; scrolling mean 0.0 (95% CI 0.0 to 0.0), n=5; mixed-gameplay mean 0.0 (95% CI 0.0 to 0.0), n=5. PRG32-QT (emulator (PRG32-QT)): clear-fill mean 0.0 (95% CI 0.0 to 0.0), n=5; text-overlay mean 0.0 (95% CI 0.0 to 0.0), n=5; sprite-storm mean 0.0 (95% CI 0.0 to 0.0), n=5; scrolling mean 0.0 (95% CI 0.0 to 0.0), n=5; mixed-gameplay mean 0.0 (95% CI 0.0 to 0.0), n=5.</desc>
-<metadata>{&quot;cartridge_sha256&quot;:&quot;1a3a99763e1336926d8aba3de2e5be10d623fdf1d540fdefd17131c8d60a7bd2&quot;,&quot;evaluations&quot;:[{&quot;evaluation_id&quot;:&quot;eval_d6445497ca01&quot;,&quot;evidence&quot;:&quot;physical device&quot;,&quot;finished_at&quot;:&quot;2026-12-08T17:15:35+00:00&quot;,&quot;firmware_version&quot;:&quot;v1.8.1-86-gef9cf39-dirty&quot;,&quot;kit_version&quot;:&quot;0.1.0&quot;,&quot;target_kind&quot;:&quot;prg32&quot;,&quot;target_name&quot;:&quot;PRG32 console&quot;},{&quot;evaluation_id&quot;:&quot;eval_d4a75af0fb6a&quot;,&quot;evidence&quot;:&quot;emulator (PRG32-QT)&quot;,&quot;finished_at&quot;:&quot;2026-12-08T17:32:07+00:00&quot;,&quot;firmware_version&quot;:&quot;qt-0.4.1-dev.35+g8d1871c&quot;,&quot;kit_version&quot;:&quot;0.1.0&quot;,&quot;target_kind&quot;:&quot;prg32qt&quot;,&quot;target_name&quot;:&quot;PRG32-QT&quot;}],&quot;left_out&quot;:[],&quot;made_by&quot;:&quot;prg32_construction_kit/charts.py&quot;,&quot;metric&quot;:&quot;missed_deadlines&quot;,&quot;protocol&quot;:&quot;prg32-evaluation-protocol-1&quot;,&quot;unit&quot;:&quot;frames&quot;}</metadata>
+<desc id="chart-desc">PRG32 evaluation: Missed frame deadlines, in frames, for the cases clear-fill, text-overlay, sprite-storm, scrolling, mixed-gameplay. PRG32 console (physical device): clear-fill mean 0.0 (95% CI 0.0 to 0.0), n=5; text-overlay mean 0.0 (95% CI 0.0 to 0.0), n=5; sprite-storm mean 0.0 (95% CI 0.0 to 0.0), n=5; scrolling mean 0.0 (95% CI 0.0 to 0.0), n=5; mixed-gameplay mean 0.0 (95% CI 0.0 to 0.0), n=5. PRG32-QT (optimal mode) (emulator (PRG32-QT)): clear-fill mean 0.0 (95% CI 0.0 to 0.0), n=5; text-overlay mean 0.0 (95% CI 0.0 to 0.0), n=5; sprite-storm mean 0.0 (95% CI 0.0 to 0.0), n=5; scrolling mean 0.0 (95% CI 0.0 to 0.0), n=5; mixed-gameplay mean 0.0 (95% CI 0.0 to 0.0), n=5. PRG32-QT (accurate mode) (emulator (PRG32-QT)): clear-fill mean 0.0 (95% CI 0.0 to 0.0), n=5; text-overlay mean 0.0 (95% CI 0.0 to 0.0), n=5; sprite-storm mean 0.0 (95% CI 0.0 to 0.0), n=5; scrolling mean 0.0 (95% CI 0.0 to 0.0), n=5; mixed-gameplay mean 0.0 (95% CI 0.0 to 0.0), n=5.</desc>
+<metadata>{&quot;cartridge_sha256&quot;:&quot;1a3a99763e1336926d8aba3de2e5be10d623fdf1d540fdefd17131c8d60a7bd2&quot;,&quot;evaluations&quot;:[{&quot;evaluation_id&quot;:&quot;eval_d6445497ca01&quot;,&quot;evidence&quot;:&quot;physical device&quot;,&quot;finished_at&quot;:&quot;2026-12-08T17:15:35+00:00&quot;,&quot;firmware_version&quot;:&quot;v1.8.1-86-gef9cf39-dirty&quot;,&quot;kit_version&quot;:&quot;0.1.0&quot;,&quot;target_kind&quot;:&quot;prg32&quot;,&quot;target_name&quot;:&quot;PRG32 console&quot;},{&quot;evaluation_id&quot;:&quot;eval_d4a75af0fb6a&quot;,&quot;evidence&quot;:&quot;emulator (PRG32-QT)&quot;,&quot;finished_at&quot;:&quot;2026-12-08T17:32:07+00:00&quot;,&quot;firmware_version&quot;:&quot;qt-0.4.1-dev.35+g8d1871c&quot;,&quot;kit_version&quot;:&quot;0.1.0&quot;,&quot;target_kind&quot;:&quot;prg32qt&quot;,&quot;target_name&quot;:&quot;PRG32-QT&quot;},{&quot;evaluation_id&quot;:&quot;eval_59693e4b9e00&quot;,&quot;evidence&quot;:&quot;emulator (PRG32-QT)&quot;,&quot;finished_at&quot;:&quot;2026-12-08T21:34:11+00:00&quot;,&quot;firmware_version&quot;:&quot;qt-0.4.1-dev.35+g8d1871c&quot;,&quot;kit_version&quot;:&quot;0.1.0&quot;,&quot;target_kind&quot;:&quot;prg32qt&quot;,&quot;target_name&quot;:&quot;PRG32-QT&quot;}],&quot;left_out&quot;:[],&quot;made_by&quot;:&quot;prg32_construction_kit/charts.py&quot;,&quot;metric&quot;:&quot;missed_deadlines&quot;,&quot;protocol&quot;:&quot;prg32-evaluation-protocol-1&quot;,&quot;unit&quot;:&quot;frames&quot;}</metadata>
 <rect x="0" y="0" width="760" height="460" fill="#ffffff"/>
 <text x="80" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#000000">PRG32 evaluation: Missed frame deadlines</text>
 <text x="80" y="44" font-size="11" text-anchor="start" font-weight="normal" fill="#333333">Missed frame deadlines (frames); bar: mean, line: 95% CI, dots: each measured run</text>
@@ -21,106 +21,153 @@
 <line x1="80" y1="340" x2="740" y2="340" stroke="#000000" stroke-width="1"/>
 <text x="18" y="202" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000" transform="rotate(-90 18 202)">Missed frame deadlines (frames)</text>
 <text x="146" y="358" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">clear-fill</text>
-<rect x="102.8" y="340" width="38.4" height="0" fill="#7fb8d8" stroke="#0072B2"/>
-<line x1="122" y1="340" x2="122" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="117" y1="340" x2="127" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="117" y1="340" x2="127" y2="340" stroke="#000000" stroke-width="1.4"/>
-<circle cx="116.24" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="119.12" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="122" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="124.88" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="127.76" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<rect x="150.8" y="340" width="38.4" height="0" fill="#f2cf7f" stroke="#E69F00"/>
-<line x1="170" y1="340" x2="170" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="165" y1="340" x2="175" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="165" y1="340" x2="175" y2="340" stroke="#000000" stroke-width="1.4"/>
-<rect x="161.24" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="164.12" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="167" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="169.88" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="172.76" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="96.72" y="340" width="28.16" height="0" fill="#7fb8d8" stroke="#0072B2"/>
+<line x1="110.8" y1="340" x2="110.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="105.8" y1="340" x2="115.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="105.8" y1="340" x2="115.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<circle cx="106.58" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="108.69" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="110.8" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="112.91" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="115.02" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<rect x="131.92" y="340" width="28.16" height="0" fill="#f2cf7f" stroke="#E69F00"/>
+<line x1="146" y1="340" x2="146" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="141" y1="340" x2="151" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="141" y1="340" x2="151" y2="340" stroke="#000000" stroke-width="1.4"/>
+<rect x="138.78" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="140.89" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="143" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="145.11" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="147.22" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="167.12" y="340" width="28.16" height="0" fill="#7fceb9" stroke="#009E73"/>
+<line x1="181.2" y1="340" x2="181.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="176.2" y1="340" x2="186.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="176.2" y1="340" x2="186.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<polygon points="176.98,337 179.98,343 173.98,343" fill="#009E73" stroke="#000000"/>
+<polygon points="179.09,337 182.09,343 176.09,343" fill="#009E73" stroke="#000000"/>
+<polygon points="181.2,337 184.2,343 178.2,343" fill="#009E73" stroke="#000000"/>
+<polygon points="183.31,337 186.31,343 180.31,343" fill="#009E73" stroke="#000000"/>
+<polygon points="185.42,337 188.42,343 182.42,343" fill="#009E73" stroke="#000000"/>
 <text x="278" y="358" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">text-overlay</text>
-<rect x="234.8" y="340" width="38.4" height="0" fill="#7fb8d8" stroke="#0072B2"/>
-<line x1="254" y1="340" x2="254" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="249" y1="340" x2="259" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="249" y1="340" x2="259" y2="340" stroke="#000000" stroke-width="1.4"/>
-<circle cx="248.24" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="251.12" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="254" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="256.88" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="259.76" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<rect x="282.8" y="340" width="38.4" height="0" fill="#f2cf7f" stroke="#E69F00"/>
-<line x1="302" y1="340" x2="302" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="297" y1="340" x2="307" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="297" y1="340" x2="307" y2="340" stroke="#000000" stroke-width="1.4"/>
-<rect x="293.24" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="296.12" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="299" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="301.88" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="304.76" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="228.72" y="340" width="28.16" height="0" fill="#7fb8d8" stroke="#0072B2"/>
+<line x1="242.8" y1="340" x2="242.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="237.8" y1="340" x2="247.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="237.8" y1="340" x2="247.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<circle cx="238.58" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="240.69" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="242.8" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="244.91" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="247.02" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<rect x="263.92" y="340" width="28.16" height="0" fill="#f2cf7f" stroke="#E69F00"/>
+<line x1="278" y1="340" x2="278" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="273" y1="340" x2="283" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="273" y1="340" x2="283" y2="340" stroke="#000000" stroke-width="1.4"/>
+<rect x="270.78" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="272.89" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="275" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="277.11" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="279.22" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="299.12" y="340" width="28.16" height="0" fill="#7fceb9" stroke="#009E73"/>
+<line x1="313.2" y1="340" x2="313.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="308.2" y1="340" x2="318.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="308.2" y1="340" x2="318.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<polygon points="308.98,337 311.98,343 305.98,343" fill="#009E73" stroke="#000000"/>
+<polygon points="311.09,337 314.09,343 308.09,343" fill="#009E73" stroke="#000000"/>
+<polygon points="313.2,337 316.2,343 310.2,343" fill="#009E73" stroke="#000000"/>
+<polygon points="315.31,337 318.31,343 312.31,343" fill="#009E73" stroke="#000000"/>
+<polygon points="317.42,337 320.42,343 314.42,343" fill="#009E73" stroke="#000000"/>
 <text x="410" y="358" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">sprite-storm</text>
-<rect x="366.8" y="340" width="38.4" height="0" fill="#7fb8d8" stroke="#0072B2"/>
-<line x1="386" y1="340" x2="386" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="381" y1="340" x2="391" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="381" y1="340" x2="391" y2="340" stroke="#000000" stroke-width="1.4"/>
-<circle cx="380.24" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="383.12" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="386" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="388.88" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="391.76" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<rect x="414.8" y="340" width="38.4" height="0" fill="#f2cf7f" stroke="#E69F00"/>
-<line x1="434" y1="340" x2="434" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="429" y1="340" x2="439" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="429" y1="340" x2="439" y2="340" stroke="#000000" stroke-width="1.4"/>
-<rect x="425.24" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="428.12" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="431" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="433.88" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="436.76" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="360.72" y="340" width="28.16" height="0" fill="#7fb8d8" stroke="#0072B2"/>
+<line x1="374.8" y1="340" x2="374.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="369.8" y1="340" x2="379.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="369.8" y1="340" x2="379.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<circle cx="370.58" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="372.69" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="374.8" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="376.91" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="379.02" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<rect x="395.92" y="340" width="28.16" height="0" fill="#f2cf7f" stroke="#E69F00"/>
+<line x1="410" y1="340" x2="410" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="405" y1="340" x2="415" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="405" y1="340" x2="415" y2="340" stroke="#000000" stroke-width="1.4"/>
+<rect x="402.78" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="404.89" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="407" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="409.11" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="411.22" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="431.12" y="340" width="28.16" height="0" fill="#7fceb9" stroke="#009E73"/>
+<line x1="445.2" y1="340" x2="445.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="440.2" y1="340" x2="450.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="440.2" y1="340" x2="450.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<polygon points="440.98,337 443.98,343 437.98,343" fill="#009E73" stroke="#000000"/>
+<polygon points="443.09,337 446.09,343 440.09,343" fill="#009E73" stroke="#000000"/>
+<polygon points="445.2,337 448.2,343 442.2,343" fill="#009E73" stroke="#000000"/>
+<polygon points="447.31,337 450.31,343 444.31,343" fill="#009E73" stroke="#000000"/>
+<polygon points="449.42,337 452.42,343 446.42,343" fill="#009E73" stroke="#000000"/>
 <text x="542" y="358" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">scrolling</text>
-<rect x="498.8" y="340" width="38.4" height="0" fill="#7fb8d8" stroke="#0072B2"/>
-<line x1="518" y1="340" x2="518" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="513" y1="340" x2="523" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="513" y1="340" x2="523" y2="340" stroke="#000000" stroke-width="1.4"/>
-<circle cx="512.24" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="515.12" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="518" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="520.88" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="523.76" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<rect x="546.8" y="340" width="38.4" height="0" fill="#f2cf7f" stroke="#E69F00"/>
-<line x1="566" y1="340" x2="566" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="561" y1="340" x2="571" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="561" y1="340" x2="571" y2="340" stroke="#000000" stroke-width="1.4"/>
-<rect x="557.24" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="560.12" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="563" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="565.88" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="568.76" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="492.72" y="340" width="28.16" height="0" fill="#7fb8d8" stroke="#0072B2"/>
+<line x1="506.8" y1="340" x2="506.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="501.8" y1="340" x2="511.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="501.8" y1="340" x2="511.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<circle cx="502.58" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="504.69" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="506.8" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="508.91" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="511.02" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<rect x="527.92" y="340" width="28.16" height="0" fill="#f2cf7f" stroke="#E69F00"/>
+<line x1="542" y1="340" x2="542" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="537" y1="340" x2="547" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="537" y1="340" x2="547" y2="340" stroke="#000000" stroke-width="1.4"/>
+<rect x="534.78" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="536.89" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="539" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="541.11" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="543.22" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="563.12" y="340" width="28.16" height="0" fill="#7fceb9" stroke="#009E73"/>
+<line x1="577.2" y1="340" x2="577.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="572.2" y1="340" x2="582.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="572.2" y1="340" x2="582.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<polygon points="572.98,337 575.98,343 569.98,343" fill="#009E73" stroke="#000000"/>
+<polygon points="575.09,337 578.09,343 572.09,343" fill="#009E73" stroke="#000000"/>
+<polygon points="577.2,337 580.2,343 574.2,343" fill="#009E73" stroke="#000000"/>
+<polygon points="579.31,337 582.31,343 576.31,343" fill="#009E73" stroke="#000000"/>
+<polygon points="581.42,337 584.42,343 578.42,343" fill="#009E73" stroke="#000000"/>
 <text x="674" y="358" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">mixed-gameplay</text>
-<rect x="630.8" y="340" width="38.4" height="0" fill="#7fb8d8" stroke="#0072B2"/>
-<line x1="650" y1="340" x2="650" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="645" y1="340" x2="655" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="645" y1="340" x2="655" y2="340" stroke="#000000" stroke-width="1.4"/>
-<circle cx="644.24" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="647.12" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="650" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="652.88" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<circle cx="655.76" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
-<rect x="678.8" y="340" width="38.4" height="0" fill="#f2cf7f" stroke="#E69F00"/>
-<line x1="698" y1="340" x2="698" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="693" y1="340" x2="703" y2="340" stroke="#000000" stroke-width="1.4"/>
-<line x1="693" y1="340" x2="703" y2="340" stroke="#000000" stroke-width="1.4"/>
-<rect x="689.24" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="692.12" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="695" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="697.88" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
-<rect x="700.76" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="624.72" y="340" width="28.16" height="0" fill="#7fb8d8" stroke="#0072B2"/>
+<line x1="638.8" y1="340" x2="638.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="633.8" y1="340" x2="643.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="633.8" y1="340" x2="643.8" y2="340" stroke="#000000" stroke-width="1.4"/>
+<circle cx="634.58" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="636.69" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="638.8" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="640.91" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="643.02" cy="340" r="3" fill="#0072B2" stroke="#000000"/>
+<rect x="659.92" y="340" width="28.16" height="0" fill="#f2cf7f" stroke="#E69F00"/>
+<line x1="674" y1="340" x2="674" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="669" y1="340" x2="679" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="669" y1="340" x2="679" y2="340" stroke="#000000" stroke-width="1.4"/>
+<rect x="666.78" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="668.89" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="671" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="673.11" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="675.22" y="337" width="6" height="6" fill="#E69F00" stroke="#000000"/>
+<rect x="695.12" y="340" width="28.16" height="0" fill="#7fceb9" stroke="#009E73"/>
+<line x1="709.2" y1="340" x2="709.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="704.2" y1="340" x2="714.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<line x1="704.2" y1="340" x2="714.2" y2="340" stroke="#000000" stroke-width="1.4"/>
+<polygon points="704.98,337 707.98,343 701.98,343" fill="#009E73" stroke="#000000"/>
+<polygon points="707.09,337 710.09,343 704.09,343" fill="#009E73" stroke="#000000"/>
+<polygon points="709.2,337 712.2,343 706.2,343" fill="#009E73" stroke="#000000"/>
+<polygon points="711.31,337 714.31,343 708.31,343" fill="#009E73" stroke="#000000"/>
+<polygon points="713.42,337 716.42,343 710.42,343" fill="#009E73" stroke="#000000"/>
 <circle cx="85" cy="376" r="4" fill="#0072B2" stroke="#000000"/>
 <text x="94" y="380" font-size="10" text-anchor="start" font-weight="normal" fill="#000000">PRG32 console (physical device)</text>
-<rect x="301" y="372" width="8" height="8" fill="#E69F00" stroke="#000000"/>
-<text x="314" y="380" font-size="10" text-anchor="start" font-weight="normal" fill="#000000">PRG32-QT (emulator (PRG32-QT))</text>
+<rect x="356" y="372" width="8" height="8" fill="#E69F00" stroke="#000000"/>
+<text x="369" y="380" font-size="10" text-anchor="start" font-weight="normal" fill="#000000">PRG32-QT (optimal mode) (emulator (PRG32-QT))</text>
+<polygon points="85,388 89,396 81,396" fill="#009E73" stroke="#000000"/>
+<text x="94" y="396" font-size="10" text-anchor="start" font-weight="normal" fill="#000000">PRG32-QT (accurate mode) (emulator (PRG32-QT))</text>
 <text x="80" y="411" font-size="9" text-anchor="start" font-weight="normal" fill="#333333">Protocol prg32-evaluation-protocol-1; cartridge SHA-256 1a3a99763e133692.</text>
-<text x="80" y="424" font-size="9" text-anchor="start" font-weight="normal" fill="#333333">Measured runs per target: PRG32 console: n=5, PRG32-QT: n=5; warm-up runs excluded.</text>
+<text x="80" y="424" font-size="9" text-anchor="start" font-weight="normal" fill="#333333">Measured runs per target: PRG32 console: n=5, PRG32-QT (optimal mode): n=5, PRG32-QT (accurate mode): n=5; warm-up runs excluded.</text>
 <text x="80" y="437" font-size="9" text-anchor="start" font-weight="normal" fill="#333333">Error bars: two-sided 95% Student t interval of the mean of the runs. Every measured run is a point.</text>
 <text x="80" y="450" font-size="9" text-anchor="start" font-weight="normal" fill="#333333">Emulator times (PRG32-QT, QEMU) depend on the host computer: they are not PRG32 console times.</text>
 </svg>

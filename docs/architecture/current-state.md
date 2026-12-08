@@ -221,7 +221,8 @@ capability IDs.
   the same cartridge and protocol. Recorded on QEMU and PRG32-QT (2026-10-26), and on
   2026-12-08 on a physical ESP32-C6 `pcb1` console over its Wi-Fi, compared with PRG32-QT
   `8d1871c` running the console's very cartridge (`docs/evidence/evaluate/2026-12-08-*`).
-  PRG32-QT's Accurate mode (an ESP32-C6 model) is not recorded yet. The broker keeps
+  PRG32-QT's Accurate mode (an ESP32-C6 model in virtual time) is recorded too: 2.1-2.6 ms
+  per frame in every case, deterministic, not a console's time case by case. The broker keeps
   per-case summaries, not every frame.
   [EVAL-01]
 - Buzzer removal on the kit side: refused by the validators, obsolete-only in

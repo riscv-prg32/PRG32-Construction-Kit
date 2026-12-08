@@ -115,12 +115,28 @@ chart. PRG32-QT runs both: `--architecture esp32c6` gives it the console's very 
 | --- | --- | --- | --- |
 | 2026-12-08 | **PRG32 console** (ESP32-C6 `pcb1`, over its Wi-Fi; firmware `v1.8.1-86-gef9cf39-dirty`): physical-device evidence | `esp32c6`, `1a3a9976…` | [record](evidence/evaluate/2026-12-08-console/record.json) |
 | 2026-12-08 | PRG32-QT `8d1871c`, mode *Optimal* (host clock): emulator | the same | [record](evidence/evaluate/2026-12-08-prg32qt/record.json) |
-| 2026-12-08 | console and PRG32-QT compared (same cartridge, same protocol) | | [comparison](evidence/evaluate/2026-12-08-comparison/comparison.json) |
+| 2026-12-08 | PRG32-QT `8d1871c`, mode *Accurate* (ESP32-C6 model, virtual time): emulator | the same | [record](evidence/evaluate/2026-12-08-prg32qt-accurate/record.json) |
+| 2026-12-08 | console and PRG32-QT in both modes compared (same cartridge, same protocol) | | [comparison](evidence/evaluate/2026-12-08-comparison/comparison.json) |
 | 2026-10-26 | QEMU (SDK `679dfb5`) and PRG32-QT `f6d80ad`: emulators | `qemu`, `3b117163…` | [QEMU](evidence/evaluate/2026-10-26-qemu/record.json), [PRG32-QT](evidence/evaluate/2026-10-26-prg32qt/record.json), [comparison](evidence/evaluate/2026-10-26-comparison/comparison.json) |
 
 On the console a frame of these cases takes about 0.9 to 1.3 ms, and the text case about 9.5 ms.
-PRG32-QT in *Optimal* mode takes 20 to 90 µs on the reference Mac: it times the Mac, not a
-console. Its *Accurate* mode, a model of the ESP32-C6, has not been recorded yet.
+PRG32-QT in *Optimal* mode takes 20 to 130 µs on the reference Mac: it times the Mac, not a
+console. In *Accurate* mode every case takes 2.1 to 2.6 ms, the same in every run (the model
+is deterministic). That is closer to a console than the Mac's own time, but it is not a
+console's time case by case: Accurate gives about twice the console's time for the drawing
+cases and less than a quarter of it for the text case (2.1 ms against 9.5 ms). Use a console
+when the numbers matter; use Accurate to compare two versions of a game on the same footing.
+
+| Case (frame time, mean of 5 runs) | Console | PRG32-QT Accurate | PRG32-QT Optimal |
+| --- | ---: | ---: | ---: |
+| clear-fill | 936 µs | 2581 µs | 20 µs |
+| text-overlay | 9547 µs | 2074 µs | 125 µs |
+| sprite-storm | 1039 µs | 2223 µs | 37 µs |
+| scrolling | 1147 µs | 2215 µs | 55 µs |
+| mixed-gameplay | 1288 µs | 2184 µs | 49 µs |
+
+On a chart that compares evaluations, PRG32-QT's name carries the mode its runs recorded, so
+the two modes can be told apart.
 
 > **PRG32-QT on macOS keeps its settings and cartridge slots in the user's own Library**
 > (`~/Library/Preferences`, `~/Library/Application Support/riscv-prg32/PRG32/`), whatever `HOME`

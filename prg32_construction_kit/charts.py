@@ -240,12 +240,17 @@ def bar_chart(series: list[dict[str, Any]], cases: list[str], metric: dict[str, 
                 spread = (position - (len(data["values"]) - 1) / 2) * min(3.0, width * 0.3 / max(1, len(data["values"])))
                 canvas.mark(shape, x + spread, TOP + plot_h - measured / top * plot_h, 6, colour)
     legend_y = TOP + plot_h + 40
-    for number, item in enumerate(series):
+    labels = [f"{item['name']} ({item['evidence']})" for item in series]
+    # Each entry gets a slot 220 px wide, wider when a label needs it (about 5.5 px a letter at
+    # size 10), and as many slots fit on a row as the plot is wide: long names never overlap.
+    slot = max([220] + [14 + round(len(label) * 5.5) + 8 for label in labels])
+    per_row = max(1, (WIDTH - LEFT - RIGHT) // slot)
+    for number, label in enumerate(labels):
         colour, shape = OKABE_ITO[number % len(OKABE_ITO)], SHAPES[number % len(SHAPES)]
-        x = LEFT + (number % 3) * 220
-        y = legend_y + (number // 3) * 16
+        x = LEFT + (number % per_row) * slot
+        y = legend_y + (number // per_row) * 16
         canvas.mark(shape, x + 5, y - 4, 8, colour)
-        canvas.text(x + 14, y, f"{item['name']} ({item['evidence']})", size=10)
+        canvas.text(x + 14, y, label, size=10)
     for line, text in enumerate(caption):         # the last line 10 px above the bottom edge
         canvas.text(LEFT, HEIGHT - 10 - 13 * (len(caption) - 1 - line), text, size=9, fill="#333333")
     return canvas

@@ -167,12 +167,20 @@ def comparable(datasets: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], li
     return keep, left_out
 
 
+def series_name(about: dict[str, Any]) -> str:
+    """The target's name on a chart, with PRG32-QT's performance mode when its runs recorded one
+    (the same emulator in Optimal and Accurate mode gives very different times)."""
+    modes = {run.get("performance_mode") for run in about.get("runs", [])} - {None}
+    return f"{about['target_name']} ({modes.pop()} mode)" if len(modes) == 1 else about["target_name"]
+
+
 def chart(datasets: list[dict[str, Any]], metric_name: str) -> tuple[charts.Canvas, str, str, dict[str, Any]]:
     """The bar chart of ``metric_name`` for comparable datasets, with its title, description and provenance."""
     metric = metric_named(metric_name) or metric_named("frame_us_mean")
     keep, left_out = comparable(datasets)
     cases = [item["name"] for item in keep[0]["protocol"]["cases"]] if keep else []
-    series = [{"name": dataset["about"]["target_name"], "evidence": dataset["about"]["evidence"],
+    # A chart of one evaluation keeps the plain name; several are told apart by PRG32-QT's mode.
+    series = [{"name": series_name(dataset["about"]) if len(keep) > 1 else dataset["about"]["target_name"], "evidence": dataset["about"]["evidence"],
                "cases": summary(dataset, metric["name"])} for dataset in keep]
     sha = keep[0]["about"]["cartridge_sha256"] if keep else ""
     counts = ", ".join(f"{item['name']}: n={max([case['n'] for case in item['cases'].values()] or [0])}" for item in series)

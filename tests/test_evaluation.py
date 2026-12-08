@@ -288,3 +288,14 @@ def test_evaluations_are_their_owner_s_and_erasure_removes_them(app, client, mon
     from prg32_construction_kit.auth import required_scope
 
     assert required_scope("POST", "/api/evaluations") == "build"
+
+
+def test_a_chart_names_prg32qt_s_performance_mode_so_two_modes_can_be_told_apart():
+    from prg32_construction_kit import evaluation
+
+    accurate = {"target_name": "PRG32-QT", "runs": [{"performance_mode": "accurate"}, {"performance_mode": "accurate"}]}
+    console = {"target_name": "PRG32 console", "runs": [{"run_id": "a"}]}
+    mixed = {"target_name": "PRG32-QT", "runs": [{"performance_mode": "accurate"}, {"performance_mode": "optimal"}]}
+    assert evaluation.series_name(accurate) == "PRG32-QT (accurate mode)"
+    assert evaluation.series_name(console) == "PRG32 console"
+    assert evaluation.series_name(mixed) == "PRG32-QT"
