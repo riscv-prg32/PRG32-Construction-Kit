@@ -1,0 +1,118 @@
+{
+  "address": "http://127.0.0.1:8080",
+  "cartridge_sha256": "1a3a99763e1336926d8aba3de2e5be10d623fdf1d540fdefd17131c8d60a7bd2",
+  "checks": [
+    {
+      "check": "the target is there",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the toolchain built the protocol's cartridge",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the target runs esp32c6 cartridges",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the target has cart3 and accepts the cartridge",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the evaluation completed",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "every run gave a result",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "each measured run has a value for each case and metric",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the dataset names the cartridge that ran",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the chart is made again from the saved dataset, byte for byte",
+      "detail": "",
+      "ok": true
+    }
+  ],
+  "date": "2026-12-08T17:32:07+00:00",
+  "evidence": "emulator (PRG32-QT)",
+  "files": {
+    "dataset.csv": "6d40b2ca737324d3a82379c3aabcc08679fc2497b2ee34ea49191efce2b66c4f",
+    "dataset.json": "65241aca1122c8ab6134be38f932545153eca87247cb5dfce56bc4bf325f56de",
+    "draw_us_mean.pdf": "eaba9358758ea5e9a9f9eaa7a865552f067d70fa91a5ab1bfb55ed124d461b08",
+    "draw_us_mean.svg": "91341dcaf9d3948bd98e2508cbe5190becc10f087da52d57fb0243be40cb5802",
+    "fps_mean.pdf": "4855bd4ec146c32e99ae946cd55e787514cf1784580db3d3150645f6be68877b",
+    "fps_mean.svg": "26dabff556af6684dd707a2aae3f5c50d21e5152332395cbfc4293e602ffbef2",
+    "frame_us_max.pdf": "0911d1031fddd4199cd7349644cbc656d817063e3a8bb54651168a1204b8d30e",
+    "frame_us_max.svg": "6d556e7c36997e98d04297a4598f1e6f9fb0263d5ac27c9c06f0dc67164ab88e",
+    "frame_us_mean.pdf": "1f8f807415cfad2a9e496fd0b06ea356470b35cbceb8cf83033b7d8692879329",
+    "frame_us_mean.svg": "4010f0ec360e0bc0c68014451801f51f846a4fd8989f3fa45a85901dd9a5d0c7",
+    "frame_us_min.pdf": "8ed5a54dbec64a36df14318fbdbd470607f78bd758903aa51be737f161ff2f4b",
+    "frame_us_min.svg": "16a1ea92b890c74bd65a15ba9b9846c35d3f7cb71d3ec31c674415c08f6a4657",
+    "frame_us_p50.pdf": "550d321d072ed2a1d042d766fe29babb43b8f0bad83d4cbb3cb32a7c3ffec86f",
+    "frame_us_p50.svg": "67846ef232f5a57261fc26dc73442cdea6c52738cf1a639f0bb40d8ee67bdab5",
+    "frame_us_p95.pdf": "4ed0129dd23b6d63572d74f43ad7f5f513bb2c83f02458001b72ac2ad50182ae",
+    "frame_us_p95.svg": "37eb4b14a556578288a0b1fbb5d61ce6112e01afb5959e72ee97558649e7f39b",
+    "frame_us_p99.pdf": "5a564fd0da8adb9ee1d6796050b69e671dcdf90176a37a621219c739c221bf1f",
+    "frame_us_p99.svg": "425bf6755b2b61594ed94fa38fc1509427890a51e737b1cdca9c2a99e1b654f5",
+    "missed_deadlines.pdf": "d20a5439f2d5f1cd6759b0a44b672ae4c6ae30c07b7b6991fd14cb7540468f88",
+    "missed_deadlines.svg": "8b9b9558bf0aed30b492371349bf2dd39afad8a364ac0b0bf0c1eb6fd14b9998",
+    "present_us_mean.pdf": "888086b210e9ec1a63d76e10f4561fc8cce0a882f1646a86a138e992e0a8ef50",
+    "present_us_mean.svg": "7a52c389494b36e1ab201edb3108778b9f108104a1b8d62f404aa2e0906334ab",
+    "update_us_mean.pdf": "c7236c7cce244803d765bb0a045021647f5c67a5ffb4b6071007dc2449419139",
+    "update_us_mean.svg": "64faf4c25e1fdf489c54557e08237585cc671ca2836296bf2fbdd59bf0926981"
+  },
+  "host": {
+    "cpus": 16,
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.12.10",
+    "release": "25.6.0",
+    "system": "Darwin"
+  },
+  "kit_commit": "ec5d7ad203379aa4aa2335c4dd94e11170fd26d3",
+  "kit_uncommitted_changes": false,
+  "notes": "Canonical PRG32-QT 8d1871c (main) built from a clean clone (cmake, Homebrew Qt 6) and run offscreen on the reference Mac; its web API on port 8080. Performance mode 'optimal' (paced at 30 FPS, host clock), read from the user's PRG32-QT preferences: on macOS Qt keeps settings and cartridge slots in the user's real Library, so HOME does not isolate them; this run wrote that account's cart3. The console's own esp32c6 cartridge (same SHA-256 as 2026-12-08-console).",
+  "passed": true,
+  "physical_device": false,
+  "prg32_sdk_commit": "79428bb52853ee7a5296c8b1eea1cf2517a73e3b",
+  "protocol": "prg32-evaluation-protocol-1",
+  "repetitions": 5,
+  "slot": "cart3",
+  "target": {
+    "abi": {
+      "features": 7339997,
+      "hash": 4263476643,
+      "major": 1,
+      "minor": 17
+    },
+    "fingerprint": "43883a971602eb82",
+    "identity": {
+      "firmware_version": "qt-0.4.1-dev.35+g8d1871c",
+      "host": "qt",
+      "name": "PRG32",
+      "qemu": false
+    },
+    "limits": {
+      "cart_max_size": 67108864,
+      "cart_ram_size": 67108864
+    }
+  },
+  "target_kind": "prg32qt",
+  "tool": "tools/evaluation_evidence.py",
+  "warm_up": 1
+}

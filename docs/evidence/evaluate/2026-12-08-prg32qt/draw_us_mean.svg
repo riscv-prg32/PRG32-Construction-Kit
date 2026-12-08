@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-labelledby="chart-title chart-desc" font-family="Helvetica, Arial, sans-serif">
+<title id="chart-title">PRG32 evaluation: Draw time, mean</title>
+<desc id="chart-desc">PRG32 evaluation: Draw time, mean, in us, for the cases clear-fill, text-overlay, sprite-storm, scrolling, mixed-gameplay. PRG32-QT (emulator (PRG32-QT)): clear-fill mean 17.2 (95% CI 12.1 to 22.3), n=5; text-overlay mean 121.8 (95% CI 86.8 to 156.8), n=5; sprite-storm mean 34.2 (95% CI 29.1 to 39.3), n=5; scrolling mean 51.6 (95% CI 40.5 to 62.7), n=5; mixed-gameplay mean 46.0 (95% CI 35.5 to 56.5), n=5.</desc>
+<metadata>{&quot;cartridge_sha256&quot;:&quot;1a3a99763e1336926d8aba3de2e5be10d623fdf1d540fdefd17131c8d60a7bd2&quot;,&quot;evaluations&quot;:[{&quot;evaluation_id&quot;:&quot;eval_d4a75af0fb6a&quot;,&quot;evidence&quot;:&quot;emulator (PRG32-QT)&quot;,&quot;finished_at&quot;:&quot;2026-12-08T17:32:07+00:00&quot;,&quot;firmware_version&quot;:&quot;qt-0.4.1-dev.35+g8d1871c&quot;,&quot;kit_version&quot;:&quot;0.1.0&quot;,&quot;target_kind&quot;:&quot;prg32qt&quot;,&quot;target_name&quot;:&quot;PRG32-QT&quot;}],&quot;left_out&quot;:[],&quot;made_by&quot;:&quot;prg32_construction_kit/charts.py&quot;,&quot;metric&quot;:&quot;draw_us_mean&quot;,&quot;protocol&quot;:&quot;prg32-evaluation-protocol-1&quot;,&quot;unit&quot;:&quot;us&quot;}</metadata>
+<rect x="0" y="0" width="760" height="460" fill="#ffffff"/>
+<text x="80" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#000000">PRG32 evaluation: Draw time, mean</text>
+<text x="80" y="44" font-size="11" text-anchor="start" font-weight="normal" fill="#333333">Draw time, mean (us); bar: mean, line: 95% CI, dots: each measured run</text>
+<line x1="80" y1="340" x2="740" y2="340" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="344" font-size="10" text-anchor="end" font-weight="normal" fill="#000000">0</text>
+<line x1="80" y1="271" x2="740" y2="271" stroke="#dddddd" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="74" y="275" font-size="10" text-anchor="end" font-weight="normal" fill="#000000">50</text>
+<line x1="80" y1="202" x2="740" y2="202" stroke="#dddddd" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="74" y="206" font-size="10" text-anchor="end" font-weight="normal" fill="#000000">100</text>
+<line x1="80" y1="133" x2="740" y2="133" stroke="#dddddd" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="74" y="137" font-size="10" text-anchor="end" font-weight="normal" fill="#000000">150</text>
+<line x1="80" y1="64" x2="740" y2="64" stroke="#dddddd" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="74" y="68" font-size="10" text-anchor="end" font-weight="normal" fill="#000000">200</text>
+<line x1="80" y1="64" x2="80" y2="340" stroke="#000000" stroke-width="1"/>
+<line x1="80" y1="340" x2="740" y2="340" stroke="#000000" stroke-width="1"/>
+<text x="18" y="202" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000" transform="rotate(-90 18 202)">Draw time, mean (us)</text>
+<text x="146" y="358" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">clear-fill</text>
+<rect x="126.8" y="316.26" width="38.4" height="23.74" fill="#7fb8d8" stroke="#0072B2"/>
+<line x1="146" y1="323.27" x2="146" y2="309.26" stroke="#000000" stroke-width="1.4"/>
+<line x1="141" y1="323.27" x2="151" y2="323.27" stroke="#000000" stroke-width="1.4"/>
+<line x1="141" y1="309.26" x2="151" y2="309.26" stroke="#000000" stroke-width="1.4"/>
+<circle cx="140.24" cy="324.82" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="143.12" cy="312.4" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="146" cy="312.4" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="148.88" cy="319.3" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="151.76" cy="312.4" r="3" fill="#0072B2" stroke="#000000"/>
+<text x="278" y="358" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">text-overlay</text>
+<rect x="258.8" y="171.92" width="38.4" height="168.08" fill="#7fb8d8" stroke="#0072B2"/>
+<line x1="278" y1="220.2" x2="278" y2="123.63" stroke="#000000" stroke-width="1.4"/>
+<line x1="273" y1="220.2" x2="283" y2="220.2" stroke="#000000" stroke-width="1.4"/>
+<line x1="273" y1="123.63" x2="283" y2="123.63" stroke="#000000" stroke-width="1.4"/>
+<circle cx="272.24" cy="193.72" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="275.12" cy="163.36" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="278" cy="146.8" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="280.88" cy="226.84" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="283.76" cy="128.86" r="3" fill="#0072B2" stroke="#000000"/>
+<text x="410" y="358" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">sprite-storm</text>
+<rect x="390.8" y="292.8" width="38.4" height="47.2" fill="#7fb8d8" stroke="#0072B2"/>
+<line x1="410" y1="299.81" x2="410" y2="285.8" stroke="#000000" stroke-width="1.4"/>
+<line x1="405" y1="299.81" x2="415" y2="299.81" stroke="#000000" stroke-width="1.4"/>
+<line x1="405" y1="285.8" x2="415" y2="285.8" stroke="#000000" stroke-width="1.4"/>
+<circle cx="404.24" cy="291.7" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="407.12" cy="288.94" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="410" cy="290.32" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="412.88" cy="302.74" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="415.76" cy="290.32" r="3" fill="#0072B2" stroke="#000000"/>
+<text x="542" y="358" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">scrolling</text>
+<rect x="522.8" y="268.79" width="38.4" height="71.21" fill="#7fb8d8" stroke="#0072B2"/>
+<line x1="542" y1="284.1" x2="542" y2="253.49" stroke="#000000" stroke-width="1.4"/>
+<line x1="537" y1="284.1" x2="547" y2="284.1" stroke="#000000" stroke-width="1.4"/>
+<line x1="537" y1="253.49" x2="547" y2="253.49" stroke="#000000" stroke-width="1.4"/>
+<circle cx="536.24" cy="261.34" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="539.12" cy="264.1" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="542" cy="255.82" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="544.88" cy="286.18" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="547.76" cy="276.52" r="3" fill="#0072B2" stroke="#000000"/>
+<text x="674" y="358" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">mixed-gameplay</text>
+<rect x="654.8" y="276.52" width="38.4" height="63.48" fill="#7fb8d8" stroke="#0072B2"/>
+<line x1="674" y1="291.01" x2="674" y2="262.03" stroke="#000000" stroke-width="1.4"/>
+<line x1="669" y1="291.01" x2="679" y2="291.01" stroke="#000000" stroke-width="1.4"/>
+<line x1="669" y1="262.03" x2="679" y2="262.03" stroke="#000000" stroke-width="1.4"/>
+<circle cx="668.24" cy="276.52" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="671.12" cy="265.48" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="674" cy="269.62" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="676.88" cy="295.84" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="679.76" cy="275.14" r="3" fill="#0072B2" stroke="#000000"/>
+<circle cx="85" cy="376" r="4" fill="#0072B2" stroke="#000000"/>
+<text x="94" y="380" font-size="10" text-anchor="start" font-weight="normal" fill="#000000">PRG32-QT (emulator (PRG32-QT))</text>
+<text x="80" y="411" font-size="9" text-anchor="start" font-weight="normal" fill="#333333">Protocol prg32-evaluation-protocol-1; cartridge SHA-256 1a3a99763e133692.</text>
+<text x="80" y="424" font-size="9" text-anchor="start" font-weight="normal" fill="#333333">Measured runs per target: PRG32-QT: n=5; warm-up runs excluded.</text>
+<text x="80" y="437" font-size="9" text-anchor="start" font-weight="normal" fill="#333333">Error bars: two-sided 95% Student t interval of the mean of the runs. Every measured run is a point.</text>
+<text x="80" y="450" font-size="9" text-anchor="start" font-weight="normal" fill="#333333">Emulator times (PRG32-QT, QEMU) depend on the host computer: they are not PRG32 console times.</text>
+</svg>

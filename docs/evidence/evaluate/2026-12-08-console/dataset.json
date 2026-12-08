@@ -1,0 +1,3165 @@
+{
+ "about": {
+  "cartridge_bytes": 5244,
+  "cartridge_sha256": "1a3a99763e1336926d8aba3de2e5be10d623fdf1d540fdefd17131c8d60a7bd2",
+  "evaluation_id": "eval_d6445497ca01",
+  "evidence": "physical device",
+  "finished_at": "2026-12-08T17:15:35+00:00",
+  "firmware_version": "v1.8.1-86-gef9cf39-dirty",
+  "host": "console",
+  "kit_version": "0.1.0",
+  "physical_device": true,
+  "protocol_version": 1,
+  "repetitions": 5,
+  "runs": [
+   {
+    "cases": 5,
+    "display_backend": "ili9341",
+    "duration_us": 15297855,
+    "memory": {
+     "after_free_bytes": 113488,
+     "after_largest_block": 83968,
+     "baseline_free_bytes": 113488,
+     "baseline_largest_block": 83968,
+     "peak_free_bytes": 109736,
+     "peak_largest_block": 81920
+    },
+    "repetition": 1,
+    "role": "warm-up",
+    "run_id": "perf-1728654254-1",
+    "status": "ok",
+    "target": "esp32c6"
+   },
+   {
+    "cases": 5,
+    "display_backend": "ili9341",
+    "duration_us": 15328781,
+    "memory": {
+     "after_free_bytes": 113464,
+     "after_largest_block": 83968,
+     "baseline_free_bytes": 113488,
+     "baseline_largest_block": 83968,
+     "peak_free_bytes": 109696,
+     "peak_largest_block": 81920
+    },
+    "repetition": 2,
+    "role": "measured",
+    "run_id": "perf-1744953604-2",
+    "status": "ok",
+    "target": "esp32c6"
+   },
+   {
+    "cases": 5,
+    "display_backend": "ili9341",
+    "duration_us": 15263232,
+    "memory": {
+     "after_free_bytes": 113504,
+     "after_largest_block": 83968,
+     "baseline_free_bytes": 113472,
+     "baseline_largest_block": 83968,
+     "peak_free_bytes": 109736,
+     "peak_largest_block": 81920
+    },
+    "repetition": 3,
+    "role": "measured",
+    "run_id": "perf-1761358875-3",
+    "status": "ok",
+    "target": "esp32c6"
+   },
+   {
+    "cases": 5,
+    "display_backend": "ili9341",
+    "duration_us": 15291663,
+    "memory": {
+     "after_free_bytes": 113508,
+     "after_largest_block": 83968,
+     "baseline_free_bytes": 113508,
+     "baseline_largest_block": 83968,
+     "peak_free_bytes": 109736,
+     "peak_largest_block": 81920
+    },
+    "repetition": 4,
+    "role": "measured",
+    "run_id": "perf-1777750808-4",
+    "status": "ok",
+    "target": "esp32c6"
+   },
+   {
+    "cases": 5,
+    "display_backend": "ili9341",
+    "duration_us": 15245389,
+    "memory": {
+     "after_free_bytes": 113496,
+     "after_largest_block": 83968,
+     "baseline_free_bytes": 113500,
+     "baseline_largest_block": 83968,
+     "peak_free_bytes": 109740,
+     "peak_largest_block": 81920
+    },
+    "repetition": 5,
+    "role": "measured",
+    "run_id": "perf-1794167060-5",
+    "status": "ok",
+    "target": "esp32c6"
+   },
+   {
+    "cases": 5,
+    "display_backend": "ili9341",
+    "duration_us": 15349475,
+    "memory": {
+     "after_free_bytes": 113504,
+     "after_largest_block": 83968,
+     "baseline_free_bytes": 113508,
+     "baseline_largest_block": 83968,
+     "peak_free_bytes": 109748,
+     "peak_largest_block": 81920
+    },
+    "repetition": 6,
+    "role": "measured",
+    "run_id": "perf-1810532615-6",
+    "status": "ok",
+    "target": "esp32c6"
+   }
+  ],
+  "started_at": "2026-12-08T17:13:57+00:00",
+  "target": {
+   "abi": {
+    "features": 8388607,
+    "hash": 4263476643,
+    "major": 1,
+    "minor": 1
+   },
+   "fingerprint": "fec1a521043bfb85",
+   "identity": {
+    "firmware_version": "v1.8.1-86-gef9cf39-dirty",
+    "host": "console",
+    "name": "PRG32",
+    "qemu": false
+   },
+   "limits": {
+    "cart_max_size": 131072,
+    "cart_ram_size": 131072
+   }
+  },
+  "target_kind": "prg32",
+  "target_name": "PRG32 console",
+  "warm_up": 1
+ },
+ "format": "prg32-evaluation-dataset-1",
+ "protocol": {
+  "cases": [
+   {
+    "frames": 60,
+    "goal": "clearing the screen and filling large rectangles",
+    "name": "clear-fill"
+   },
+   {
+    "frames": 60,
+    "goal": "drawing lines of 8x8 text",
+    "name": "text-overlay"
+   },
+   {
+    "frames": 60,
+    "goal": "many moving sprite-sized rectangles",
+    "name": "sprite-storm"
+   },
+   {
+    "frames": 60,
+    "goal": "scrolling pixels and stripes",
+    "name": "scrolling"
+   },
+   {
+    "frames": 60,
+    "goal": "text, sprites and scrolling together",
+    "name": "mixed-gameplay"
+   }
+  ],
+  "caveat": "Times measured on an emulator (PRG32-QT, QEMU) depend on the host computer and on the emulator; they are not the times of a PRG32 console, and a faster or slower emulator run says nothing about the console. Only a prg32 target is a physical device.",
+  "granularity": "PRG32 performance broker ABI 1 keeps one summary per case (mean, percentiles over its frames), not every frame: one run gives one value per case and metric. The statistics are over runs.",
+  "repetition": "the slot is selected again (POST /api/games/select): the cartridge starts from init and runs the suite once",
+  "required_features": [
+   "metrics"
+  ],
+  "retrieval": "GET /api/performance.json, every 2 seconds, until a result with a new run_id",
+  "same_bytes": "The kit builds this source; the cartridge's SHA-256 is recorded with every run. Runs are compared only when their cartridges have the same SHA-256.",
+  "source": "examples/evaluation/prg32_evaluation.c",
+  "source_mode": "c",
+  "source_sha256": "180a81bc68e4c35863dcf94b27a37eb7254495424311889991abd8d7c98afb17",
+  "suite": "prg32-evaluation-1",
+  "timing_source": "the console's microsecond timer (esp_timer), read by the cartridge with prg32_perf_now_us()",
+  "title": "PRG32 Evaluation",
+  "version": 1
+ },
+ "rows": [
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 910.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p50",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 845.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p95",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1200.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p99",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1570.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_min",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 769.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_max",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1570.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "update_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "draw_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 428.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "present_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 472.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "fps_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "Hz",
+   "value": 1098.9
+  },
+  {
+   "case": "clear-fill",
+   "metric": "missed_deadlines",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 9671.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p50",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 9373.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p95",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 11392.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p99",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 17773.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_min",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 9081.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_max",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 17773.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "update_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "draw_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 9174.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "present_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 486.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "fps_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "Hz",
+   "value": 103.4
+  },
+  {
+   "case": "text-overlay",
+   "metric": "missed_deadlines",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1047.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p50",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 984.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p95",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1306.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p99",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1724.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_min",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 902.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_max",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1724.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "update_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "draw_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 576.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "present_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 461.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "fps_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "Hz",
+   "value": 955.1
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "missed_deadlines",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1171.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p50",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1083.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p95",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1406.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p99",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 3404.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_min",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 975.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_max",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 3404.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "update_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "draw_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 680.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "present_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 482.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "fps_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "Hz",
+   "value": 853.97
+  },
+  {
+   "case": "scrolling",
+   "metric": "missed_deadlines",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1293.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p50",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1214.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p95",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1558.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p99",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 2721.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_min",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1123.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_max",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 2721.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "update_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "draw_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 828.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "present_us_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "us",
+   "value": 456.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "fps_mean",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "Hz",
+   "value": 773.39
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "missed_deadlines",
+   "repetition": 1,
+   "role": "warm-up",
+   "run_id": "perf-1728654254-1",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 952.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p50",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 888.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p95",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1287.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p99",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 2259.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_min",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 744.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_max",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 2259.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "update_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "draw_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 471.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "present_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 468.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "fps_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "Hz",
+   "value": 1050.42
+  },
+  {
+   "case": "clear-fill",
+   "metric": "missed_deadlines",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 9774.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p50",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 9397.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p95",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 11673.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p99",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 21449.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_min",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 9093.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_max",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 21449.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "update_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "draw_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 9229.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "present_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 535.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "fps_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "Hz",
+   "value": 102.31
+  },
+  {
+   "case": "text-overlay",
+   "metric": "missed_deadlines",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1068.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p50",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1009.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p95",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1342.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p99",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1944.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_min",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 901.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_max",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1944.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "update_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "draw_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 575.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "present_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 483.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "fps_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "Hz",
+   "value": 936.32
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "missed_deadlines",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1140.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p50",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1090.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p95",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1390.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p99",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1655.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_min",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 971.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_max",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1655.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "update_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "draw_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 670.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "present_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 460.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "fps_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "Hz",
+   "value": 877.19
+  },
+  {
+   "case": "scrolling",
+   "metric": "missed_deadlines",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1300.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p50",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1234.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p95",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1552.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p99",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1846.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_min",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1131.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_max",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1846.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "update_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "draw_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 811.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "present_us_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "us",
+   "value": 479.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "fps_mean",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "Hz",
+   "value": 769.23
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "missed_deadlines",
+   "repetition": 2,
+   "role": "measured",
+   "run_id": "perf-1744953604-2",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 941.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p50",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 864.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p95",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1181.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p99",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 2170.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_min",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 775.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_max",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 2170.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "update_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "draw_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 446.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "present_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 486.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "fps_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "Hz",
+   "value": 1062.69
+  },
+  {
+   "case": "clear-fill",
+   "metric": "missed_deadlines",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 9489.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p50",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 9333.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p95",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 11225.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p99",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 12159.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_min",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 9081.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_max",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 12159.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "update_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "draw_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 8960.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "present_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 520.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "fps_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "Hz",
+   "value": 105.38
+  },
+  {
+   "case": "text-overlay",
+   "metric": "missed_deadlines",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1037.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p50",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 965.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p95",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1327.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p99",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1698.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_min",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 902.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_max",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1698.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "update_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "draw_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 576.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "present_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 452.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "fps_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "Hz",
+   "value": 964.32
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "missed_deadlines",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1120.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p50",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1071.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p95",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1321.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p99",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1689.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_min",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 976.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_max",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1689.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "update_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "draw_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 649.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "present_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 458.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "fps_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "Hz",
+   "value": 892.85
+  },
+  {
+   "case": "scrolling",
+   "metric": "missed_deadlines",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1275.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p50",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1209.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p95",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1545.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p99",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 2038.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_min",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1119.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_max",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 2038.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "update_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "draw_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 803.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "present_us_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "us",
+   "value": 461.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "fps_mean",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "Hz",
+   "value": 784.31
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "missed_deadlines",
+   "repetition": 3,
+   "role": "measured",
+   "run_id": "perf-1761358875-3",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 962.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p50",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 867.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p95",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1210.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p99",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 2836.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_min",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 776.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_max",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 2836.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "update_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "draw_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 450.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "present_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 502.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "fps_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "Hz",
+   "value": 1039.5
+  },
+  {
+   "case": "clear-fill",
+   "metric": "missed_deadlines",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 9526.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p50",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 9324.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p95",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 9775.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p99",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 17375.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_min",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 9081.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_max",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 17375.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "update_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "draw_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 9040.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "present_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 476.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "fps_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "Hz",
+   "value": 104.97
+  },
+  {
+   "case": "text-overlay",
+   "metric": "missed_deadlines",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1027.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p50",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 967.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p95",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1315.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p99",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 2258.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_min",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 887.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_max",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 2258.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "update_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "draw_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 564.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "present_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 453.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "fps_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "Hz",
+   "value": 973.7
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "missed_deadlines",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1177.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p50",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1092.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p95",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1500.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p99",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 2664.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_min",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 975.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_max",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 2664.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "update_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "draw_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 686.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "present_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 480.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "fps_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "Hz",
+   "value": 849.61
+  },
+  {
+   "case": "scrolling",
+   "metric": "missed_deadlines",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1258.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p50",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1228.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p95",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1473.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p99",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1563.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_min",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1118.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_max",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1563.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "update_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "draw_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 798.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "present_us_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "us",
+   "value": 450.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "fps_mean",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "Hz",
+   "value": 794.91
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "missed_deadlines",
+   "repetition": 4,
+   "role": "measured",
+   "run_id": "perf-1777750808-4",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 905.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p50",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 853.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p95",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1111.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p99",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1749.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_min",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 772.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_max",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1749.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "update_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "draw_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 438.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "present_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 458.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "fps_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "Hz",
+   "value": 1104.97
+  },
+  {
+   "case": "clear-fill",
+   "metric": "missed_deadlines",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 9434.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p50",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 9372.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p95",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 10010.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p99",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 11416.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_min",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 9029.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_max",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 11416.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "update_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "draw_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 8945.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "present_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 480.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "fps_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "Hz",
+   "value": 105.99
+  },
+  {
+   "case": "text-overlay",
+   "metric": "missed_deadlines",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1020.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p50",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 985.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p95",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1275.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p99",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1442.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_min",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 894.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_max",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1442.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "update_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "draw_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 561.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "present_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 450.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "fps_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "Hz",
+   "value": 980.39
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "missed_deadlines",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1124.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p50",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1084.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p95",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1364.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p99",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1528.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_min",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 976.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_max",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1528.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "update_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "draw_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 655.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "present_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 459.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "fps_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "Hz",
+   "value": 889.67
+  },
+  {
+   "case": "scrolling",
+   "metric": "missed_deadlines",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1327.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p50",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1227.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p95",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1586.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p99",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 2494.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_min",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1137.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_max",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 2494.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "update_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "draw_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 835.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "present_us_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "us",
+   "value": 481.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "fps_mean",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "Hz",
+   "value": 753.57
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "missed_deadlines",
+   "repetition": 5,
+   "role": "measured",
+   "run_id": "perf-1794167060-5",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 918.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p50",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 858.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p95",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1194.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_p99",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1547.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_min",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 774.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "frame_us_max",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1547.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "update_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "draw_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 446.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "present_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 462.0
+  },
+  {
+   "case": "clear-fill",
+   "metric": "fps_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "Hz",
+   "value": 1089.32
+  },
+  {
+   "case": "clear-fill",
+   "metric": "missed_deadlines",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 9510.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p50",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 9367.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p95",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 10756.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_p99",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 12795.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_min",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 9078.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "frame_us_max",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 12795.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "update_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "draw_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 8997.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "present_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 503.0
+  },
+  {
+   "case": "text-overlay",
+   "metric": "fps_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "Hz",
+   "value": 105.15
+  },
+  {
+   "case": "text-overlay",
+   "metric": "missed_deadlines",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1042.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p50",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 997.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p95",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1363.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_p99",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1544.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_min",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 843.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "frame_us_max",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1544.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "update_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "draw_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 574.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "present_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 458.0
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "fps_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "Hz",
+   "value": 959.69
+  },
+  {
+   "case": "sprite-storm",
+   "metric": "missed_deadlines",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1175.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p50",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1087.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p95",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1487.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_p99",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 2284.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_min",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 978.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "frame_us_max",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 2284.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "update_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "draw_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 686.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "present_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 478.0
+  },
+  {
+   "case": "scrolling",
+   "metric": "fps_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "Hz",
+   "value": 851.06
+  },
+  {
+   "case": "scrolling",
+   "metric": "missed_deadlines",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "frames",
+   "value": 0.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1280.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p50",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1224.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p95",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1566.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_p99",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1648.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_min",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1125.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "frame_us_max",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1648.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "update_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 1.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "draw_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 805.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "present_us_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "us",
+   "value": 465.0
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "fps_mean",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "Hz",
+   "value": 781.25
+  },
+  {
+   "case": "mixed-gameplay",
+   "metric": "missed_deadlines",
+   "repetition": 6,
+   "role": "measured",
+   "run_id": "perf-1810532615-6",
+   "unit": "frames",
+   "value": 0.0
+  }
+ ]
+}

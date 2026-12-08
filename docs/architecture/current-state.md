@@ -218,8 +218,11 @@ capability IDs.
   hashed cartridge is restarted for warm-up and measured runs, and every broker summary is a
   dataset row with its unit. Statistics come from the dataset only (95% Student t interval),
   with CSV, JSON and deterministic, accessible SVG and PDF charts, and comparison only with
-  the same cartridge and protocol. Recorded on QEMU and PRG32-QT; no console, so no
-  physical-device timings. The broker keeps per-case summaries, not every frame.
+  the same cartridge and protocol. Recorded on QEMU and PRG32-QT (2026-10-26), and on
+  2026-12-08 on a physical ESP32-C6 `pcb1` console over its Wi-Fi, compared with PRG32-QT
+  `8d1871c` running the console's very cartridge (`docs/evidence/evaluate/2026-12-08-*`).
+  PRG32-QT's Accurate mode (an ESP32-C6 model) is not recorded yet. The broker keeps
+  per-case summaries, not every frame.
   [EVAL-01]
 - Buzzer removal on the kit side: refused by the validators, obsolete-only in
   the editor, silent for old cartridges, guarded by a repository-wide test; the

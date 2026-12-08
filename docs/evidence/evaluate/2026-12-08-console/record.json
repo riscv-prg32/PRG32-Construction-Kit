@@ -1,0 +1,105 @@
+{
+  "address": "http://192.168.1.167",
+  "cartridge_sha256": "1a3a99763e1336926d8aba3de2e5be10d623fdf1d540fdefd17131c8d60a7bd2",
+  "checks": [
+    {
+      "check": "the target is there",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the toolchain built the protocol's cartridge",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the target has cart7 and accepts the cartridge",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the evaluation completed",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "every run gave a result",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "each measured run has a value for each case and metric",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the dataset names the cartridge that ran",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "the chart is made again from the saved dataset, byte for byte",
+      "detail": "",
+      "ok": true
+    }
+  ],
+  "date": "2026-12-08T17:15:36+00:00",
+  "evidence": "physical device",
+  "files": {
+    "dataset.csv": "23f9d40236a860bc46f8523e24445819d8661d662fbe3e69b200b14b62ecedf5",
+    "dataset.json": "d10c08b9a144f851a1de5aa11b0ac6636436f53ecb1b4793cc0cd01a7fff8f7c",
+    "draw_us_mean.pdf": "57fdaea950e2e1a4298dc9b1a40ca9023da0c58b234e193cefddc84d84ce3284",
+    "draw_us_mean.svg": "79981dbfcefe9f30d132cf08ccf9375e3eebcef3639df930b44eaa48b5672739",
+    "fps_mean.pdf": "68faea5b75a55ac2e13771defb3e7939b7b839932990200400c623c59d9ef1b6",
+    "fps_mean.svg": "ae602185347bf19d6661be067b219063900f4e36e7121d6f40b38562134ff6ae",
+    "frame_us_max.pdf": "fe859a84c8336f1c3920171a2703208d61f0f116c42f925c01e9e78be4eba7c4",
+    "frame_us_max.svg": "fd370d1fed0f66045760a7b3ecdab1e068658f660b84009361efdd2f0bd7a6bf",
+    "frame_us_mean.pdf": "e87bed9aecfb662d2a53d26844925d9775ef10fe02cee66fef48a0be2117d087",
+    "frame_us_mean.svg": "cd6e4b8af9c4016069de646f54d235d9d33d0d6ab1c6f59f7cfb0f917c7b7780",
+    "frame_us_min.pdf": "1074660550b07c6fdaff51ffebc852cf57d4b3778624a70296c00d22a5bf6eb1",
+    "frame_us_min.svg": "65ba998aa5456cba4b111bd0012f02b1e1f8676e5153fa56bce0a6339a221932",
+    "frame_us_p50.pdf": "e64b91660ba91cc5d37cd1cacc507fe842ce017846d4a981d9e1cbd04e27764f",
+    "frame_us_p50.svg": "f051e97b98497d2bfd8b8aef8b6d9b7b848b2b449dc4d2e4cd76281c821351f8",
+    "frame_us_p95.pdf": "616e46293617885cc2287dc37929ec81f360b68bc3bd7744dace5672bf4b2d4e",
+    "frame_us_p95.svg": "71c4d02ea5d5211cfbed833a2c5796bf611e560128a438c2d5378f489a6504e0",
+    "frame_us_p99.pdf": "b079cf2b0e6a042cd4c1e0c320bcf03d80f677a58d3b68e28da471599263ee88",
+    "frame_us_p99.svg": "a1d33adc8a1d993b4ba41f2039022dc723671493ea3b7cc9167858b9094242ac",
+    "missed_deadlines.pdf": "f736c75eb7dd07b0692cde14c31726802672b8d735fec6dcf1e707fce43fd8cd",
+    "missed_deadlines.svg": "a768ca93991f1ff50d611af3e3ac7b1aef1419dd944755c5f57c3a6f2737b61b",
+    "present_us_mean.pdf": "cd7d9cfe9059f0ddb6be3c1aaa39d2a3fc79a77bc4508fd852252a710051566c",
+    "present_us_mean.svg": "1fbed42bd202852fa038340e60a1a844413ddb0120129e3d420e43ff50f281f9",
+    "update_us_mean.pdf": "940c349509051143244ac6a493d47decff1e69c22a158405fd81ab9779d67fa9",
+    "update_us_mean.svg": "35c099072ed5784459b62f146a7afc926d2e43fed8084abdcecf68da23e114bf"
+  },
+  "host": null,
+  "kit_commit": "61fd07fab49e3c112d6d4aa2785c4fa07eebbf7c",
+  "notes": "ESP32-C6 pcb1 console over its Wi-Fi",
+  "passed": true,
+  "physical_device": true,
+  "prg32_sdk_commit": "79428bb52853ee7a5296c8b1eea1cf2517a73e3b",
+  "protocol": "prg32-evaluation-protocol-1",
+  "repetitions": 5,
+  "slot": "cart7",
+  "target": {
+    "abi": {
+      "features": 8388607,
+      "hash": 4263476643,
+      "major": 1,
+      "minor": 1
+    },
+    "fingerprint": "fec1a521043bfb85",
+    "identity": {
+      "firmware_version": "v1.8.1-86-gef9cf39-dirty",
+      "host": "console",
+      "name": "PRG32",
+      "qemu": false
+    },
+    "limits": {
+      "cart_max_size": 131072,
+      "cart_ram_size": 131072
+    }
+  },
+  "target_kind": "prg32",
+  "tool": "tools/evaluation_evidence.py",
+  "warm_up": 1
+}

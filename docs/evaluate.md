@@ -68,7 +68,12 @@ version 1 of the protocol. It holds:
   stopped during the suite: a run still going at that moment is refused, and the next one waits
   longer;
 - each target's timing source: the console's microsecond timer, PRG32-QT's clock (the host's
-  time), QEMU's emulated timer (which follows the host's clock);
+  time), QEMU's emulated timer (which follows the host's clock). From PRG32-QT `8d1871c` the
+  clock depends on its **performance mode** (its Settings): *Accurate*, the default, is a
+  deterministic model of the ESP32-C6 in virtual time; *Optimal* (paced at 30 FPS) and
+  *Unlimited* use the host's clock. Each run records the mode PRG32-QT reported
+  (`performance_mode` in the run's details), so a reader can tell modelled times from host
+  times;
 - the metrics and their units, and the statistics.
 
 Anything that would change a number needs a new protocol version. Version 1 of the PRG32
@@ -99,10 +104,25 @@ colour-vision deficiencies, and each target also has its own point shape.
 the dataset, the charts and a record (kit and SDK commits, the host computer for emulators):
 
 ```bash
-python3 tools/evaluation_evidence.py --prg32qt http://127.0.0.1:8080 --slot cart3 --out docs/evidence/evaluate/DATE-prg32qt
+python3 tools/evaluation_evidence.py --console http://<console address> --slot cart7 --out docs/evidence/evaluate/DATE-console
+python3 tools/evaluation_evidence.py --prg32qt http://127.0.0.1:8080 --architecture esp32c6 --slot cart3 --out docs/evidence/evaluate/DATE-prg32qt
 ```
 
-Recorded on 2026-10-26: [QEMU](evidence/evaluate/2026-10-26-qemu/record.json),
-[PRG32-QT](evidence/evaluate/2026-10-26-prg32qt/record.json) and their
-[comparison](evidence/evaluate/2026-10-26-comparison/comparison.json). No PRG32 console was
-available, so there is no physical-device evaluation yet.
+A console runs `esp32c6` cartridges and QEMU `qemu` cartridges, so those two can never share a
+chart. PRG32-QT runs both: `--architecture esp32c6` gives it the console's very cartridge.
+
+| Date | Target | Cartridge | Record |
+| --- | --- | --- | --- |
+| 2026-12-08 | **PRG32 console** (ESP32-C6 `pcb1`, over its Wi-Fi; firmware `v1.8.1-86-gef9cf39-dirty`): physical-device evidence | `esp32c6`, `1a3a9976…` | [record](evidence/evaluate/2026-12-08-console/record.json) |
+| 2026-12-08 | PRG32-QT `8d1871c`, mode *Optimal* (host clock): emulator | the same | [record](evidence/evaluate/2026-12-08-prg32qt/record.json) |
+| 2026-12-08 | console and PRG32-QT compared (same cartridge, same protocol) | | [comparison](evidence/evaluate/2026-12-08-comparison/comparison.json) |
+| 2026-10-26 | QEMU (SDK `679dfb5`) and PRG32-QT `f6d80ad`: emulators | `qemu`, `3b117163…` | [QEMU](evidence/evaluate/2026-10-26-qemu/record.json), [PRG32-QT](evidence/evaluate/2026-10-26-prg32qt/record.json), [comparison](evidence/evaluate/2026-10-26-comparison/comparison.json) |
+
+On the console a frame of these cases takes about 0.9 to 1.3 ms, and the text case about 9.5 ms.
+PRG32-QT in *Optimal* mode takes 20 to 90 µs on the reference Mac: it times the Mac, not a
+console. Its *Accurate* mode, a model of the ESP32-C6, has not been recorded yet.
+
+> **PRG32-QT on macOS keeps its settings and cartridge slots in the user's own Library**
+> (`~/Library/Preferences`, `~/Library/Application Support/riscv-prg32/PRG32/`), whatever `HOME`
+> says. Run an evaluation there only with a slot you are happy to overwrite, or as a separate
+> macOS user. The 2026-12-08 run wrote `cart3` of the account it ran under.
