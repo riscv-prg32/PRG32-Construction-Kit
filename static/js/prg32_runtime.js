@@ -262,7 +262,7 @@
       this.pollControllers();
       const mask = this.held | this.pressed | (this.stick ? this.stick.mask : 0);
       this.pressed = 0;
-      if (this.stick && this.core) this.core._prg32_set_stick(this.stick.stick ? 1 : 0, this.stick.x, this.stick.y);
+      if (this.stick && this.core) this.core._prg32_set_stick(this.stick.stick ? 1 : 0, this.stick.tiltX || 0, this.stick.tiltY || 0);
       if (this.link && this.loaded) window.PRG32Multiplayer.beforeFrame(this.link, this.core);
       return mask;
     }

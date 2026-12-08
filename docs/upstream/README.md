@@ -4,15 +4,18 @@ The kit never changes the PRG32 SDK, PRG32-QT or the Cartridge Store. When kit w
 something one of them should change, it is written here. If the kit could prove the change,
 it is a patch, built and tested against a copy of that repository.
 
-**Where the proposals stand (2026-11-04).** The kit follows the `main` branches: PRG32 `1fa8474`
-and PRG32-QT `7683be1` (`static/wasm/BUILD.json`).
+**Where the proposals stand (2026-12-08).** The kit follows PRG32 `main` `79428bb` (ABI 1.17) and
+PRG32-QT `99c4803` (`static/wasm/BUILD.json`). PRG32-QT's ABI 1.17 is on its `development` branch
+until riscv-prg32/PRG32-QT#10 is merged: its `main` (`21edf56`) is ABI 1.16 and refuses ABI 1.17
+cartridges.
 
 | Proposal | Pull request | State |
 |---|---|---|
 | §1 PRG32-QT plays sound with the firmware's audio engine | [riscv-prg32/PRG32-QT#1](https://github.com/riscv-prg32/PRG32-QT/pull/1) | **merged** (`7683be1`, 2026-11-01) |
-| §1.1 PRG32-QT builds against SDK `main` (`prg32-qt-sdk-main.patch`) | [riscv-prg32/PRG32-QT#2](https://github.com/riscv-prg32/PRG32-QT/pull/2) | **open** (2026-11-04) |
+| §1.1 PRG32-QT builds against SDK `main` (`prg32-qt-sdk-main.patch`) | [riscv-prg32/PRG32-QT#2](https://github.com/riscv-prg32/PRG32-QT/pull/2) | **merged** (2026-11-05); PRG32-QT has followed the SDK since, and the kit's `wasm/audio/` is its `src/core/firmware_audio/` again |
 | §2 PRG32 SDK retires the buzzer (`prg32-sdk-retire-buzzer.patch`) | [riscv-prg32/PRG32#45](https://github.com/riscv-prg32/PRG32/pull/45) | **closed without merging** (2026-11-03); the patch, rebased onto `1fa8474`, stays the kit's record |
 | §3 PRG32 SDK audio frame clock and fresh mixer | [riscv-prg32/PRG32#46](https://github.com/riscv-prg32/PRG32/pull/46) | the pull request was closed, but its commit is **in `main`** (`01663b7`), with later fixes by upstream (`1fa8474`) |
+| §6.2 Cartridge Store installs over USB on the ESP32-P4 DEV-KIT (`cartridge-store-usb-esp32p4.patch`) | not opened | **proposed** (2026-12-08): needed to keep `static/js/prg32_usb_protocol.js` byte-identical with the kit's |
 
 The kit keeps refusing the buzzer on its own side whatever the SDK does (ADR-0021,
 `tests/test_no_buzzer.py`). The §1 and §3 patch files stay here unchanged: the evidence recorded
@@ -316,3 +319,21 @@ run the suite above.
   submission does not record who sent it. The kit's publisher check is what stops a student;
   `tests/test_sso_live.py::test_store_bundle_upload_checks_sign_in_only` fails when the Store
   changes this, so the record can be updated.
+
+### 6.2 USB install on the ESP32-P4 DEV-KIT (patch)
+
+**Problem.** `static/js/prg32_usb_protocol.js`, which the kit and the Store share byte for byte,
+offered only the ESP32-C6's USB Serial/JTAG (`303a:1001`) in the port chooser. The ESP32-P4
+DEV-KIT speaks `prg32-io-1.0` on UART0 through its WCH CH343 bridge (`1a86:55d3`; PRG32
+`docs/hardware/profiles/p4devkit1.md`), so it could not be chosen, although the same portable
+cartridges run on it.
+
+**Patch.** [`cartridge-store-usb-esp32p4.patch`](cartridge-store-usb-esp32p4.patch), against
+CartridgeStore `development` `3e7d411` (`git am`): the kit's new copy of the file (both ports in
+`USB_FILTERS`, the modem-line rule noted for the CH343 too) and the Store's two USB tests expecting
+both ports. The kit's `tests/test_usb_deploy.py::test_the_protocol_module_is_the_shared_store_copy`
+fails against a Store checkout without it.
+
+**Proof (2026-12-08, macOS, Python 3.15):** a clean clone of CartridgeStore `3e7d411` with the
+patch: `tests/test_usb_install.py` and `tests/test_usb_install_browser.py` (real Chromium,
+`PRG32_REQUIRE_BROWSER=1`) 11 passed; the whole suite 146 passed. Not tried on a board.

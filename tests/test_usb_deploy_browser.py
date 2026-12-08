@@ -57,9 +57,29 @@ def test_a_student_stores_a_cartridge_over_usb(browser, deploy_kit):  # noqa: F8
     assert "Device firmware: fake (esp32c6)" in log and "chunk: 4096 bytes" in log
     stored = page.evaluate("Array.from(window.__fakeSerial.port.device.slots.cart5 || [])")
     assert bytes(stored[:4]) == b"PRG2"
-    assert page.evaluate("window.__fakeSerial.requestPortFilters") == [{"usbVendorId": 0x303A, "usbProductId": 0x1001}]
+    assert page.evaluate("window.__fakeSerial.requestPortFilters") == [
+        {"usbVendorId": 0x303A, "usbProductId": 0x1001}, {"usbVendorId": 0x1A86, "usbProductId": 0x55D3}]
     assert device(page, "setSignalsCalls") == 0
     assert device(page, "closed") == 1
+    assert record.csp_violations() == [] and serious(page) == []
+    context.close()
+
+
+def test_a_student_stores_a_cartridge_on_an_esp32p4_devkit(browser, deploy_kit):  # noqa: F811
+    """The ESP32-P4 DEV-KIT speaks prg32-io-1.0 on UART0 through its CH343 bridge; the same portable
+    cartridge as for the ESP32-C6 goes to it, and the modem lines stay untouched (they reset it)."""
+    context, record, page = usb_page(browser, deploy_kit, usb={"usbVendorId": 0x1A86, "usbProductId": 0x55D3},
+                                     authorized=True,
+                                     hello={"target": "esp32p4", "runtime": {"cart_ram_size": 143360, "cart_max_size": 131072,
+                                                                             "cart_abi_major": 1, "cart_abi_minor": 17}})
+    open_usb_deploy(page, deploy_kit, "USB P4", "cart3", "run")
+    page.click("#usbDeployStart")
+    wait_until(page, "document.querySelector('#usbDeployStatus .text-success') !== null", timeout=30)
+    assert page.text_content("#usbDeployStatus") == "cart3 holds the cartridge and it is running."
+    assert "Device firmware: fake (esp32p4)" in page.text_content("#usbDeployLog")
+    assert page.evaluate("window.__fakeSerial.requestPortFilters") is None          # the allowed CH343 port reused
+    assert bytes(page.evaluate("Array.from(window.__fakeSerial.port.device.slots.cart3 || [])")[:4]) == b"PRG2"
+    assert device(page, "setSignalsCalls") == 0
     assert record.csp_violations() == [] and serious(page) == []
     context.close()
 

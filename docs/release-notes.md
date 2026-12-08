@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### PRG32 ABI 1.17: aligned with PRG32 `main`, cartridges to the ESP32-P4 over USB
+
+- **Aligned with PRG32 `main` `79428bb`** (ABI 1.17, `0xfe1f7da3`, the firmware of release
+  `v1.9.0`). The browser core is built from its audio engine and from PRG32-QT `99c4803` (ABI 1.17;
+  PRG32-QT's `main` reaches it with riscv-prg32/PRG32-QT#10). Cartridges compiled by the kit carry
+  ABI 1.17, and code completion in the C and assembly editors knows the 182 ABI calls.
+- **A fix for consoles on current firmware:** a board on `v1.9.0` reports ABI hash `0xfe1f7da3`,
+  and the kit refused to deploy its own ABI 1.8 cartridges to it, although that firmware runs
+  them. The kit now knows every ABI hash the firmware accepts.
+- **The ESP32-P4 DEV-KIT on the Deploy page's USB card:** the port chooser offers its CH343
+  USB-UART bridge as well as the ESP32-C6's native USB; the same portable cartridge goes to both
+  ([deploy.md](deploy.md)). The Cartridge Store needs the same change to its copy of the USB
+  client (`docs/upstream/cartridge-store-usb-esp32p4.patch`).
+- The browser core uses PRG32-QT's analog stick and audio port as they are (no kit patch). The
+  sound still equals the firmware's sample for sample: recorded again from PRG32 `main` in QEMU,
+  three runs per cartridge (`docs/evidence/qemu-audio/2026-12-08-main/`).
+
 ### Firmware: a PRG32 firmware release onto a board, from the browser
 
 - **New Firmware page** (`/firmware`, linked from the Deploy page's USB card): choose a published

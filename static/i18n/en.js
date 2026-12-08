@@ -1601,7 +1601,7 @@
 "player.select_start": "Select / Start",
 "player.sound_is_an_approximation_of_prg32": "Sound is an approximation of PRG32-QT's mixer. See",
 "player.the_guide": "the guide",
-"player.the_same_rv32imac_interpreter_and_prg32": "The same RV32IMAC interpreter and PRG32 ABI 1.8 as PRG32-QT, compiled to WebAssembly. Guest time counts 33 ms per frame whatever the speed, so a game runs the same at 0.1\u00d7 and 4\u00d7.",
+"player.the_same_rv32imac_interpreter_and_prg32": "The same RV32IMAC interpreter and PRG32 ABI 1.17 as PRG32-QT, compiled to WebAssembly. Guest time counts 33 ms per frame whatever the speed, so a game runs the same at 0.1\u00d7 and 4\u00d7.",
 "player.what_is_running": "What is running?",
 "privacy.account_page": "Account page",
 "privacy.also_on_the_account_page_the": ": also on the Account page. The school answers within one month.",

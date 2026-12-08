@@ -2,12 +2,12 @@
 
 ## Status
 
-Accepted.
+Accepted. Amended 2026-12-08: the core is no longer patched (below).
 
 ## Context
 
-ABI 1.8 adds `prg32_input_axis_x/y`, `prg32_input_axes_raw` and `prg32_input_has_analog`. PRG32-QT's
-core answers them from the digital directions because its hosts have no stick. The browser does have
+The ABI gained `prg32_input_axis_x/y`, `prg32_input_axes_raw` and `prg32_input_has_analog` in version 1.8. PRG32-QT's
+core answered them from the digital directions because its hosts have no stick. The browser does have
 one: a game controller through the Gamepad API, or the on-screen stick.
 
 ## Decision
@@ -25,3 +25,12 @@ deadzone and direction thresholds, once per frame. All controllers drive the one
   compared on these calls too.
 - Multiplayer stays offline in the browser: the core has no transport there. (Amended by ADR-0031:
   windows of one browser now play together.)
+
+## Amendment (2026-12-08)
+
+PRG32-QT `21edf56` and later have the stick themselves: `Runtime::setAnalogStick(available, tiltX,
+tiltY)`, with the firmware's deadzone (`Runtime::stickAxis`, a port of `map_axis()`). The kit no
+longer patches the core: `wasm/CMakeLists.txt` compiles PRG32-QT's `src/core` as it is, and
+`prg32_set_stick` passes the browser's stick to `setAnalogStick` as a tilt *before* the deadzone
+(`tiltX`/`tiltY` from `prg32_controllers.js`), so the deadzone is taken out once, by the core. The
+controller code keeps its own deadzone only for the direction buttons and the quick Blocks preview.

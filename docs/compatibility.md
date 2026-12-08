@@ -59,7 +59,7 @@ The browser runs PRG32-QT's own core (`docs/wasm_runtime.md`).
 
 | Area | PRG32-QT | Browser (`/player`) |
 | --- | --- | --- |
-| RV32IMAC interpreter, ABI 1.8 (144 calls) | Yes | Same code; identical state in golden tests |
+| RV32IMAC interpreter, ABI 1.17 (182 calls) | Yes | Same code; identical state in golden tests |
 | Accurate ESP32-C6 timing (virtual clock) | Yes (default) | Yes (default) |
 | 320 × 200 RGB565 framebuffer | Yes | Yes; identical frames to `prg32qt-headless` |
 | Buttons (keyboard map, latch of quick taps) | Yes | Yes, same keys; on-screen buttons |

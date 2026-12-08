@@ -3,7 +3,7 @@
  "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
  "frames": 330,
  "prg32_sdk": "679dfb5",
- "reference_pcm_fnv1a": "a3d2c6520ba8aea2",
+ "reference_pcm_fnv1a": "2c8f76576c46434a",
  "reference_samples": 479808,
  "sha256": {
   "audio_check-esp32c6.prg32": "4f821b3047dcb9d000cc1a94f7b7c4ab8f2d707f018593eee66b787cf379d712",

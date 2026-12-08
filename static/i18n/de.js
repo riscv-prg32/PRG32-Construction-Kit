@@ -1601,7 +1601,7 @@
 "player.select_start": "Select / Start",
 "player.sound_is_an_approximation_of_prg32": "Der Klang ist eine Ann\u00e4herung an den Mixer von PRG32-QT. Siehe",
 "player.the_guide": "die Anleitung",
-"player.the_same_rv32imac_interpreter_and_prg32": "Derselbe RV32IMAC-Interpreter und dieselbe PRG32-ABI 1.8 wie PRG32-QT, nach WebAssembly kompiliert. Die Spielzeit z\u00e4hlt 33 ms pro Frame, egal wie schnell, also l\u00e4uft ein Spiel bei 0,1\u00d7 und 4\u00d7 gleich.",
+"player.the_same_rv32imac_interpreter_and_prg32": "Derselbe RV32IMAC-Interpreter und dieselbe PRG32-ABI 1.17 wie PRG32-QT, nach WebAssembly kompiliert. Die Spielzeit z\u00e4hlt 33 ms pro Frame, egal wie schnell, also l\u00e4uft ein Spiel bei 0,1\u00d7 und 4\u00d7 gleich.",
 "player.what_is_running": "Was l\u00e4uft hier?",
 "privacy.account_page": "Kontoseite",
 "privacy.also_on_the_account_page_the": ": ebenfalls auf der Kontoseite. Die Schule antwortet innerhalb eines Monats.",

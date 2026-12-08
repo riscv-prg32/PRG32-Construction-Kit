@@ -35,6 +35,12 @@ window.PRG32Controllers = (function () {
     6: BITS.SELECT, 7: BITS.SELECT, 8: BITS.SELECT, 9: BITS.SELECT
   };
 
+  // One axis of a controller (-1..1) as a tilt, -127..127, before the deadzone. The browser core
+  // takes this (PRG32-QT's Runtime::setAnalogStick takes the deadzone out itself).
+  function axisTilt(raw) {
+    return Math.round(Math.max(-1, Math.min(1, Number(raw) || 0)) * FULL_SCALE);
+  }
+
   // One axis of a controller (-1..1) in the firmware's units, with the deadzone taken out.
   function axisValue(raw) {
     const value = Math.max(-1, Math.min(1, Number(raw) || 0)) * FULL_SCALE;
@@ -52,13 +58,13 @@ window.PRG32Controllers = (function () {
       if (table[index] && (button === true || button === 1 || (button && button.pressed))) mask |= table[index];
     });
     const axes = pad.axes || [];
-    return { mask, x: axisValue(axes[0]), y: axisValue(axes[1]) };
+    return { mask, x: axisValue(axes[0]), y: axisValue(axes[1]), tiltX: axisTilt(axes[0]), tiltY: axisTilt(axes[1]) };
   }
 
   class Hub {
     constructor(source) {
       this.source = source;           // what navigator.getGamepads is, or a test's stand-in
-      this.screen = { x: 0, y: 0, used: false };
+      this.screen = { x: 0, y: 0, tiltX: 0, tiltY: 0, used: false };
       this.directions = 0;            // the direction bits the stick holds on now
       this.names = [];
       this.choice = 'all';            // 'all', or the index of the one controller this window uses
@@ -90,13 +96,17 @@ window.PRG32Controllers = (function () {
       else if (tilt < TURN_OFF) this.directions &= ~bit;
     }
 
-    // The buttons and the stick right now: { mask, x, y, stick }. Call once per frame.
+    // The buttons and the stick right now: { mask, x, y, tiltX, tiltY, stick }. Call once per frame.
+    // x and y have the deadzone taken out (the quick preview and the direction buttons use them);
+    // tiltX and tiltY are the same stick before it, for the browser core.
     poll() {
       const pads = this.pads();
       this.names = pads.map(pad => String(pad.id || ''));
       let mask = 0;
       let x = 0;
       let y = 0;
+      let tiltX = 0;
+      let tiltY = 0;
       let stick = this.screen.used;
       if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
         this.used(pads).forEach(pad => {
@@ -104,16 +114,20 @@ window.PRG32Controllers = (function () {
           mask |= now.mask;
           if (!x) x = now.x;
           if (!y) y = now.y;
+          if (!tiltX) tiltX = now.tiltX;
+          if (!tiltY) tiltY = now.tiltY;
           if ((pad.axes || []).length >= 2) stick = true;
         });
         if (!x) x = this.screen.x;
         if (!y) y = this.screen.y;
+        if (!tiltX) tiltX = this.screen.tiltX;
+        if (!tiltY) tiltY = this.screen.tiltY;
       }
       this.direction(BITS.LEFT, -x);
       this.direction(BITS.RIGHT, x);
       this.direction(BITS.UP, -y);
       this.direction(BITS.DOWN, y);
-      return { mask: mask | this.directions, x, y, stick };
+      return { mask: mask | this.directions, x, y, tiltX, tiltY, stick };
     }
 
     // The on-screen stick: both axes from -1 to 1.
@@ -121,6 +135,8 @@ window.PRG32Controllers = (function () {
       this.screen.used = true;
       this.screen.x = axisValue(x);
       this.screen.y = axisValue(y);
+      this.screen.tiltX = axisTilt(x);
+      this.screen.tiltY = axisTilt(y);
     }
   }
 

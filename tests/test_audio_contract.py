@@ -45,9 +45,13 @@ def table(text: str, name: str) -> list[int]:
 
 def test_eight_voices_and_the_upstream_fallback(sdk):
     kconfig = re.search(r"config PRG32_AUDIO_MAX_VOICES.*?default (\d+).*?range \d+ (\d+)", sdk["Kconfig"], re.S)
-    assert int(kconfig.group(1)) == CONTRACT["voices"]["kconfig_default"] == 8 and int(kconfig.group(2)) == 8
+    assert int(kconfig.group(1)) == CONTRACT["voices"]["kconfig_default"] == 8
+    assert int(kconfig.group(2)) == CONTRACT["voices"]["kconfig_range_max"]
+    # The ESP32-C6 and QEMU, which the browser core plays as, have 8; only the ESP32-P4 has more.
     for profile in ("sdkconfig.defaults", "sdkconfig.defaults.qemu"):
         assert "CONFIG_PRG32_AUDIO_MAX_VOICES=8" in (SDK / "profiles" / profile).read_text()
+    assert f"CONFIG_PRG32_AUDIO_MAX_VOICES={CONTRACT['voices']['esp32p4_profile']}" in \
+        (SDK / "profiles" / "sdkconfig.defaults.esp32p4").read_text()
     # The no-sdkconfig fallback is recorded as it is; the kit never uses it (wasm/audio/sdkconfig.h).
     assert int(define(sdk["audio_config.h"], "CONFIG_PRG32_AUDIO_MAX_VOICES")) == CONTRACT["voices"]["audio_config_h_fallback"]
     assert CONTRACT["voices"]["count"] == 8
@@ -81,7 +85,7 @@ def test_tracker_and_block_limits(sdk):
     tracker = sdk["audio_tracker.c"]
     assert "60000u / ((uint32_t)bpm * 4u)" in tracker
     assert int(define(tracker, "PRG32_AUDIO_TRACKER_MAX_EVENTS_PER_STEP").rstrip("u")) == CONTRACT["tracker"]["max_events_per_step"]
-    assert "prg32_audio_note_on(channel, channel," in tracker     # instrument N on voice N
+    assert "prg32_audio_note_on_bus(channel, channel," in tracker     # instrument N on voice N, music bus
     # contract "delta": the event is fetched, its delta becomes the wait, and it runs before that wait.
     fetch = tracker.index("track->events[tracker->event_index++]")
     wait = tracker.index("tracker->next_delta = event.delta_ticks", fetch)

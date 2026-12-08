@@ -13,8 +13,8 @@ disagree with it. Audit scores belong to the auditor (`../../audit/`).
 | Repository | Branch | Commit | Role |
 | --- | --- | --- | --- |
 | PRG32-Construction-Kit | `development` | `7a700ba` (audited); later work under Milestones | This repository. Flask + SQLAlchemy + Bootstrap + jQuery + Blockly + Monaco PWA, all served from `static/vendor/`. MIT. |
-| PRG32 | `main` | `1fa8474` | SDK, firmware, `prg32` CLI, portable cartridge builder, ABI 1.8 (`prg32/abi/abi_generated.py`). The kit's audio frame clock and fresh mixer are in it (`01663b7`). The buzzer retirement (riscv-prg32/PRG32#45) was closed without merging; `docs/upstream/` keeps it rebased onto `1fa8474` as ABI 1.9. |
-| PRG32-QT | `main` | `7683be1` | Qt host; its Qt-free `src/core` is compiled into the kit's browser runtime (`static/wasm/BUILD.json`). Plays sound with the firmware's engine since riscv-prg32/PRG32-QT#1 (merged); building it against SDK `main` needs the kit's `docs/upstream/prg32-qt-sdk-main.patch` (open: riscv-prg32/PRG32-QT#2). |
+| PRG32 | `main` | `79428bb` | SDK, firmware, `prg32` CLI, portable cartridge builder, ABI 1.17 (`prg32/abi/abi_generated.py`), the ESP32-C6, the ESP32-P4 and QEMU from one source. The kit's audio frame clock and fresh mixer are in it (`01663b7`). The buzzer retirement (riscv-prg32/PRG32#45) was closed without merging; `docs/upstream/` keeps it rebased onto `1fa8474` as a record. |
+| PRG32-QT | `development` | `99c4803` | Qt host; its Qt-free `src/core` is compiled unchanged into the kit's browser runtime (`static/wasm/BUILD.json`), with its firmware audio port (`wasm/audio/` is the same, file for file) and its analog stick. ABI 1.17 is on `development` only until riscv-prg32/PRG32-QT#10 is merged into `main` (`21edf56`, ABI 1.16). |
 | CartridgeStore | `main` | `4a3138b` (GDPR remediation); the kit's CI pins `820f74b` | Store, accounts, `/api/publish/bundle` (pending review). `sso_protocol.py` identical to the kit's. From `4a3138b` the shared username needs the kit's proposal `docs/upstream/cartridge-store-shared-identity.patch` (not merged). |
 | PRG32-iOS | `main` | `547fa45` (read 2026-10-18, not checked out here) | Private. Imports cartridges with a SwiftUI file importer; no URL scheme, no debugger. |
 
@@ -125,7 +125,7 @@ capability IDs.
   name from Blocks, PRG32 Python, C and assembly; C and assembly through `#include
   "prg32_assets.h"`/`".S"`, written on that same line at build time; Star Catcher in all four
   languages draws identical frames in `prg32qt-headless`. [ART-01]
-- Input follows ABI 1.8: buttons C, D, L, R, no player 2 buttons, the analog stick in every language, and
+- Input follows the firmware: buttons C, D, L, R, no player 2 buttons, the analog stick in every language, and
   game controllers and an on-screen stick in the browser. [INP-01]
 - Multiplayer in Blocks and PRG32 Python joins a valid room once and ticks every frame. [MP-01]
 - Windows of one browser play multiplayer together, in the Player and the Blocks preview, and each

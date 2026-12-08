@@ -21,16 +21,21 @@ sound.
    checkout. The SDK's no-sdkconfig fallback of 6 voices is recorded and reported
    upstream; the kit's build has exactly 8 (a compile-time `#error` otherwise).
 2. **The firmware's code, not a copy or an imitation.** The browser core
-   (`static/wasm`) compiles the firmware's `audio.c`, `audio_assets.c`, `audio_mixer.c`,
-   `audio_synth.c` and `audio_tracker.c` unchanged from a PRG32 checkout. The kit adds
-   only a port (`wasm/audio/`): build settings, FreeRTOS/timer stand-ins (one thread, no
-   lock; a delay renders that much audio) and an output queue in place of I2S.
+   (`static/wasm`) compiles the firmware's `audio_assets.c`, `audio_mixer.c`, `audio_mod.c`,
+   `audio_schedule.c`, `audio_synth.c` and `audio_tracker.c` unchanged from a PRG32 checkout.
+   The kit adds only a port (`wasm/audio/`, PRG32-QT's `src/core/firmware_audio/` file for
+   file): build settings, the functions of `audio.c` (the console's FreeRTOS task, clock and
+   locks) on one thread with no lock, where a delay renders that much audio, and an output
+   queue in place of I2S. (Until PRG32 `1fa8474` the port compiled `audio.c` itself with
+   FreeRTOS stand-ins; amended 2026-12-08.)
 3. **Audio calls reach the engine through a hook, PRG32-QT unchanged in behaviour.**
    `wasm/CMakeLists.txt` copies PRG32-QT's core into the build folder and adds a pair of
    hooks around `Runtime::hostCall` (the build stops if the anchored lines change). The
    core still handles every call itself (timing, state, its own record); the after-hook
    gives audio calls 6 and 9–25, with their arguments, to the firmware engine and returns
-   its results (for example the voice `prg32_audio_play_sample` chose).
+   its results (for example the voice `prg32_audio_play_sample` chose). Since PRG32-QT
+   `7683be1` the hooks are PRG32-QT's own (`setHostHooks`, `setHostResult`), and since
+   2026-12-08 the kit compiles PRG32-QT's core as it is, with no copy and no patch.
 4. **One scheduling boundary: the frame clock.** The engine renders 20 ms steps of 441
    frames. The cartridge's time is its frame count: frame N (from 0, run together with
    init) starts at N × 33 ms, and every audio call made by init or by that frame takes

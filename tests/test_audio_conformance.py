@@ -242,70 +242,72 @@ def test_the_native_build_renders_the_same_samples(run, tmp_path_factory):
     assert native[-1]["frames"] == FRAMES and wasm[FRAMES]["count"] > 0
 
 
-@needs_node
-def test_the_qemu_firmware_evidence_still_holds():
-    """docs/evidence/qemu-audio: the firmware recordings are intact, this browser core still renders the
-    recorded browser side, and comparing them again gives the recorded equal runs."""
+def _intact(folder: Path, name: str, cartridge: Path | None = None) -> dict:
+    """A kept recording: its firmware WAV has the SHA-256 its comparison.json names."""
     import hashlib
-    import sys
     import wave
 
-    sys.path.insert(0, str(ROOT / "tools"))
-    from qemu_audio_capture import compare
-
-    evidence = ROOT / "docs" / "evidence" / "qemu-audio" / "2026-10-21"
-    cartridges = {"conformance": FIXTURES / "conformance.prg32",
-                  "audio_check-qemu": FIXTURES / "hardware" / "audio_check-qemu.prg32"}
-    for name, cartridge in cartridges.items():
-        report = json.loads((evidence / name / "comparison.json").read_text())
+    report = json.loads((folder / name / "comparison.json").read_text())
+    if cartridge is not None:
         assert hashlib.sha256(cartridge.read_bytes()).hexdigest() == report["cartridge"]["sha256"], name
-        with wave.open(str(evidence / name / "firmware.wav")) as source:
-            firmware = source.readframes(source.getnframes())
-        assert hashlib.sha256(firmware).hexdigest() == report["firmware_pcm_sha256"]
-        seconds = report.get("seconds") or round(report["browser_chunks"] / 50)   # what --seconds was
-        run = subprocess.run(["node", str(ROOT / "tools" / "audio_capture.mjs"), str(cartridge),
-                              str(int(seconds * 30) + 1), str(evidence / name / "browser-check.wav")],
-                             capture_output=True, text=True, timeout=300)
-        assert run.returncode == 0, run.stderr
-        try:
-            with wave.open(str(evidence / name / "browser-check.wav")) as source:
-                browser = source.readframes(source.getnframes())
-        finally:
-            (evidence / name / "browser-check.wav").unlink()
-        assert hashlib.sha256(browser).hexdigest() == report["browser_pcm_sha256"], name
-        again = compare(firmware, browser)
-        assert again["identical_sounding_chunks"] == report["identical_sounding_chunks"] > 0
-        assert again["segments"] == report["segments"]
+    with wave.open(str(folder / name / "firmware.wav")) as source:
+        assert hashlib.sha256(source.readframes(source.getnframes())).hexdigest() == report["firmware_pcm_sha256"], name
+    return report
+
+
+QEMU_CARTRIDGES = {"conformance": FIXTURES / "conformance.prg32",
+                   "audio_check-qemu": FIXTURES / "hardware" / "audio_check-qemu.prg32"}
+
+
+def test_the_first_qemu_recordings_are_intact():
+    """docs/evidence/qemu-audio/2026-10-21: the first firmware recordings (SDK 679dfb5), kept as history.
+    The browser core has followed the firmware's engine since (2026-12-08-main below)."""
+    evidence = ROOT / "docs" / "evidence" / "qemu-audio" / "2026-10-21"
+    for name, cartridge in QEMU_CARTRIDGES.items():
+        report = _intact(evidence, name, cartridge)
+        assert report["identical_sounding_chunks"] > 0
 
 
 # 2026-10-21-patched: the first SDK patch (QEMU audio on the emulated clock, a fresh mixer per
 # cartridge). Whole recordings lined up at one shift but frame-triggered effects could land one
 # 20 ms buffer apart, in two phases from run to run. Kept as history; its patch has moved on.
 PATCHED = ROOT / "docs" / "evidence" / "qemu-audio" / "2026-10-21-patched"
-# 2026-10-21-frame-clock: the patch as it is now, with the audio frame clock (ADR-0021): the whole
-# recordings are equal sample for sample, in every run.
+# 2026-10-21-frame-clock: the patch with the audio frame clock (ADR-0021), now in PRG32 main
+# (01663b7): whole recordings equal sample for sample, in every run. Kept as history.
 FRAME_CLOCK = ROOT / "docs" / "evidence" / "qemu-audio" / "2026-10-21-frame-clock"
-FRAME_CLOCK_CARTRIDGES = {"conformance": FIXTURES / "conformance.prg32",
-                          "audio_check-qemu": FIXTURES / "hardware" / "audio_check-qemu.prg32"}
+# 2026-12-08-main: PRG32 main 79428bb, unpatched, against the browser core built from it.
+MAIN = ROOT / "docs" / "evidence" / "qemu-audio" / "2026-12-08-main"
 
 
 def test_the_earlier_patched_recordings_are_intact():
-    import hashlib
-    import wave
-
     for name in ("conformance", "audio_check-qemu-phase-a", "audio_check-qemu-phase-b"):
-        report = json.loads((PATCHED / name / "comparison.json").read_text())
-        with wave.open(str(PATCHED / name / "firmware.wav")) as source:
-            assert hashlib.sha256(source.readframes(source.getnframes())).hexdigest() == report["firmware_pcm_sha256"]
+        report = _intact(PATCHED, name)
         assert not report["aligned"]["whole_recording_equal"]          # what the frame clock fixed
 
 
+@pytest.mark.parametrize("name", sorted(QEMU_CARTRIDGES))
+def test_the_frame_clock_recordings_are_intact(name):
+    """2026-10-21-frame-clock: recorded with the patch kept beside it, which changes the same lines as
+    the kit's upstream patch; equal over the whole recording in every run, as recorded then."""
+    import hashlib
+
+    report = _intact(FRAME_CLOCK, name, QEMU_CARTRIDGES[name])
+    recorded = FRAME_CLOCK / "prg32-sdk-audio-clock-and-reset-679dfb5.patch"
+    assert report["firmware"]["patches"][0]["sha256"] == hashlib.sha256(recorded.read_bytes()).hexdigest()
+    patch = ROOT / "docs" / "upstream" / "prg32-sdk-audio-clock-and-reset.patch"
+    changed = [[line for line in path.read_text().splitlines() if line[:1] in "+-" and line[:3] not in ("+++", "---")]
+               for path in (recorded, patch)]
+    assert changed[0] == changed[1]
+    assert report["aligned"]["whole_recording_equal"]
+
+
 @needs_node
-@pytest.mark.parametrize("name", sorted(FRAME_CLOCK_CARTRIDGES))
+@pytest.mark.parametrize("name", sorted(QEMU_CARTRIDGES))
 def test_qemu_firmware_equals_the_browser_core_over_the_whole_recording(name, tmp_path):
-    """docs/evidence/qemu-audio/2026-10-21-frame-clock: the firmware recording is intact and made with
-    the patch kept beside it, which changes the same lines as today's SDK patch; this browser core renders the recorded browser side; and at shift 0 every
-    20 ms chunk is equal, so the aligned firmware PCM has the browser PCM's SHA-256. Three runs."""
+    """docs/evidence/qemu-audio/2026-12-08-main: PRG32 main, the SDK revision the browser core is built
+    from (static/wasm/BUILD.json), with no kit patch, in QEMU. The firmware recording is intact; this
+    browser core renders the recorded browser side; at the recorded shift every 20 ms chunk is equal,
+    so the aligned firmware PCM has the browser PCM's SHA-256. Three runs."""
     import hashlib
     import sys
     import wave
@@ -313,21 +315,14 @@ def test_qemu_firmware_equals_the_browser_core_over_the_whole_recording(name, tm
     sys.path.insert(0, str(ROOT / "tools"))
     from qemu_audio_capture import aligned
 
-    report = json.loads((FRAME_CLOCK / name / "comparison.json").read_text())
-    cartridge = FRAME_CLOCK_CARTRIDGES[name]
-    assert hashlib.sha256(cartridge.read_bytes()).hexdigest() == report["cartridge"]["sha256"]
-    # Recorded at SDK 679dfb5. Rebasing the patch moved its context lines, not what it changes.
-    recorded = FRAME_CLOCK / "prg32-sdk-audio-clock-and-reset-679dfb5.patch"
-    assert report["firmware"]["patches"][0]["sha256"] == hashlib.sha256(recorded.read_bytes()).hexdigest()
-    patch = ROOT / "docs" / "upstream" / "prg32-sdk-audio-clock-and-reset.patch"
-    changed = [[line for line in path.read_text().splitlines() if line[:1] in "+-" and line[:3] not in ("+++", "---")]
-               for path in (recorded, patch)]
-    assert changed[0] == changed[1]
-    with wave.open(str(FRAME_CLOCK / name / "firmware.wav")) as source:
+    report = _intact(MAIN, name, QEMU_CARTRIDGES[name])
+    build = json.loads((ROOT / "static" / "wasm" / "BUILD.json").read_text())
+    assert report["firmware"]["sdk_revision"].startswith(build["audio"]["revision"][:12])
+    assert report["firmware"]["patches"] == []
+    with wave.open(str(MAIN / name / "firmware.wav")) as source:
         firmware = source.readframes(source.getnframes())
-    assert hashlib.sha256(firmware).hexdigest() == report["firmware_pcm_sha256"]
     wav = tmp_path / "browser.wav"
-    run = subprocess.run(["node", str(ROOT / "tools" / "audio_capture.mjs"), str(cartridge),
+    run = subprocess.run(["node", str(ROOT / "tools" / "audio_capture.mjs"), str(QEMU_CARTRIDGES[name]),
                           str(int(report["seconds"] * 30) + 1), str(wav)], capture_output=True, text=True, timeout=300)
     assert run.returncode == 0, run.stderr
     with wave.open(str(wav)) as source:
@@ -335,12 +330,14 @@ def test_qemu_firmware_equals_the_browser_core_over_the_whole_recording(name, tm
     assert hashlib.sha256(browser).hexdigest() == report["browser_pcm_sha256"]
     again = aligned(firmware, browser)
     assert again == report["aligned"]
-    # The shift is where the recorder noticed the start line on the serial console (0 or 1 chunk):
-    # capture timing, not sound. At it, every chunk is equal.
-    assert again["shift_chunks"] in (0, 1) and again["whole_recording_equal"]
+    # The shift is where the recorder noticed the start line on the serial console (since 79428bb the
+    # setup menu's cartridge picker takes a second Enter): capture timing, not sound.
+    assert 0 <= again["shift_chunks"] <= 3 and again["whole_recording_equal"]
     assert again["compared_chunks"] == report["browser_chunks"] == len(browser) // (441 * 4)   # every chunk
     assert again["firmware_aligned_sha256"] == again["browser_sha256"] == hashlib.sha256(browser[:again["compared_chunks"] * 441 * 4]).hexdigest()
-    for repeat in sorted((FRAME_CLOCK / name).glob("run*-comparison.json")):    # the same in every run
+    repeats = sorted((MAIN / name).glob("run*-comparison.json"))
+    assert len(repeats) == 2
+    for repeat in repeats:                                  # the same in every run
         other = json.loads(repeat.read_text())
         assert other["firmware"]["flash_sha256"] == report["firmware"]["flash_sha256"]
         assert other["aligned"]["whole_recording_equal"], repeat.name

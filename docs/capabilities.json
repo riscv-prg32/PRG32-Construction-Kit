@@ -1090,7 +1090,7 @@
   },
   {
    "id": "INP-01",
-   "title": "ABI 1.8 input: buttons C, D, L, R, the analog stick and game controllers in the browser",
+   "title": "Firmware input: buttons C, D, L, R, the analog stick and game controllers in the browser",
    "status": "implemented",
    "audit_score": null,
    "source": [

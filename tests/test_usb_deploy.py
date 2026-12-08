@@ -38,7 +38,8 @@ def test_usb_deploy_validates_before_writing_through_resident_firmware():
     assert "port.open({ baudRate: 115200" in PROTOCOL
     assert "serial.getPorts()" in PROTOCOL
     assert "requestPort({ filters: USB_FILTERS })" in PROTOCOL
-    assert "usbVendorId: 0x303a, usbProductId: 0x1001" in PROTOCOL
+    assert "usbVendorId: 0x303a, usbProductId: 0x1001" in PROTOCOL      # ESP32-C6 USB Serial/JTAG
+    assert "usbVendorId: 0x1a86, usbProductId: 0x55d3" in PROTOCOL      # ESP32-P4 DEV-KIT CH343 bridge
     assert "MESSAGE.UPLOAD_BEGIN" in PROTOCOL
     assert "MESSAGE.UPLOAD_DATA" in PROTOCOL
     assert "MESSAGE.UPLOAD_END" in PROTOCOL

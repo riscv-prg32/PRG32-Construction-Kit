@@ -3,7 +3,7 @@
   "description": "The PRG32 audio engine as the firmware implements it: what the Construction Kit's browser runtime, AudioStudio and packager must match. Every value comes from the PRG32 SDK sources named below; tests/test_audio_contract.py checks them against a checkout. docs/audio_engine.md explains them.",
   "reference": {
     "repository": "riscv-prg32/PRG32",
-    "checked_against": "1fa8474427bb3998a79d2b350550efdb2578b3be",
+    "checked_against": "79428bb52853ee7a5296c8b1eea1cf2517a73e3b",
     "code": [
       "components/prg32_audio/include/prg32_audio.h",
       "components/prg32_audio/audio_config.h",
@@ -22,9 +22,11 @@
     "count": 8,
     "numbering": "0..7",
     "kconfig_default": 8,
+    "kconfig_range_max": 32,
+    "esp32p4_profile": 32,
     "profiles": 8,
     "audio_config_h_fallback": 6,
-    "kit_policy": "The kit builds its engine with exactly 8 voices and its tests fail with fewer. The 6 in audio_config.h applies only to builds without an sdkconfig; it is reported upstream.",
+    "kit_policy": "The kit builds its engine with exactly 8 voices, as the ESP32-C6 and QEMU profiles do, and its tests fail with fewer. The ESP32-P4 profile has 32 (the voices past 8 are for the cartridge; tracker songs use the first 8), so a game sounds the same on every board while it plays at most 8 sounds at once. The 6 in audio_config.h applies only to builds without an sdkconfig; it is reported upstream.",
     "explicit_channel": "a note or sample on an explicit voice replaces whatever that voice was playing",
     "allocation": "prg32_audio_play_sample takes the first inactive voice, else voice 0"
   },

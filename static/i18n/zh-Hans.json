@@ -436,7 +436,7 @@
  "player.or": "或",
  "player.select_start": "Select / Start",
  "player.what_is_running": "正在运行的是什么？",
- "player.the_same_rv32imac_interpreter_and_prg32": "与 PRG32-QT 相同的 RV32IMAC 解释器和 PRG32 ABI 1.8，编译成了 WebAssembly。无论速度如何，游戏内时间都按每帧 33 毫秒计算，所以游戏在 0.1× 和 4× 下的运行方式完全一样。",
+ "player.the_same_rv32imac_interpreter_and_prg32": "与 PRG32-QT 相同的 RV32IMAC 解释器和 PRG32 ABI 1.17，编译成了 WebAssembly。无论速度如何，游戏内时间都按每帧 33 毫秒计算，所以游戏在 0.1× 和 4× 下的运行方式完全一样。",
  "player.sound_is_an_approximation_of_prg32": "声音是对 PRG32-QT 混音器的近似。参见",
  "player.the_guide": "指南",
  "privacy.your_data": "你的数据 - {name}",

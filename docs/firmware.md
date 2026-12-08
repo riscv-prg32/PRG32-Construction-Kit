@@ -22,7 +22,7 @@ unless you ask for a full erase.
    DEV-KIT, into its **USB-UART** connector (the other USB port is for gamepads). Close the
    Deploy page and any serial monitor: only one program can use the board.
 2. Open **Firmware**. Choose a **release**: the newest is first, with the cartridge ABI it runs
-   (for example ABI 1.8). Cartridges built for another ABI may stop running after the update.
+   (for example ABI 1.17). Cartridges built for another ABI may stop running after the update.
 3. Choose the **pin profile** that matches how your board is wired (`breadboard1`,
    `breadboard2`, `pcb1`, `prg32-pad` on the ESP32-C6, `p4devkit1` on the ESP32-P4; each shows
    its chip and a description). None is chosen for you. If you are not
@@ -151,7 +151,7 @@ ESP32-P4 note shown without a confirmation, the port chooser offering the CH343 
 refused for the ESP32-P4 profile.
 
 Recorded 2026-11-07 (macOS, Python 3.12): the kit's server listed the real `v1.8.0` release
-from GitHub (ABI 1.8, profiles `breadboard1`, `breadboard2`, `pcb1`, the `pcb1` warning) and
+from GitHub (its ABI was 1.8; profiles `breadboard1`, `breadboard2`, `pcb1`, the `pcb1` warning) and
 served the three `breadboard1` parts, each matching its SHA-256. No board was written.
 
 Recorded on hardware, 2026-11-07, desktop Chrome on macOS, port picked by a person: the real `v1.8.0` release, profile `breadboard1`, flashed onto a breadboard1 ESP32-C6. The board then answered HELLO with firmware `v1.8.0`. Read back with esptool: the bootloader, partition table and app equal the release files byte for byte, and NVS, phy_init, cart0-cart7, scores and the rest of the flash equal a backup taken before. A first run that day showed one

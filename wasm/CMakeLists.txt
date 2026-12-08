@@ -23,67 +23,37 @@ if(NOT EXISTS "${PRG32QT_DIR}/src/core/Runtime.cpp")
   message(FATAL_ERROR "PRG32QT_DIR does not contain src/core/Runtime.cpp: ${PRG32QT_DIR}")
 endif()
 set(PRG32_AUDIO_DIR "${PRG32_DIR}/components/prg32_audio")
-if(NOT EXISTS "${PRG32_AUDIO_DIR}/audio_synth.c")
+if(NOT EXISTS "${PRG32_AUDIO_DIR}/audio_schedule.c")
   message(FATAL_ERROR "PRG32_DIR does not contain components/prg32_audio: ${PRG32_DIR}")
 endif()
 
-# The core is used as PRG32-QT has it: since PRG32-QT 7683be1 its Runtime has the host-call hooks
-# (setHostHooks, setHostResult) that let the firmware audio engine see the audio calls, so the kit
-# no longer adds them. The kit adds only the analog stick, below. The core is copied into the build
-# folder and the stick is added to that copy; if PRG32-QT changes the lines it is anchored to, the
-# build stops here and says so.
-set(KIT_CORE "${CMAKE_BINARY_DIR}/kit-core")
-file(GLOB PRG32QT_CORE_FILES "${PRG32QT_DIR}/src/core/*.h" "${PRG32QT_DIR}/src/core/*.cpp")
-file(MAKE_DIRECTORY "${KIT_CORE}")
-foreach(source ${PRG32QT_CORE_FILES})
-  get_filename_component(name "${source}" NAME)
-  configure_file("${source}" "${KIT_CORE}/${name}" COPYONLY)
-endforeach()
-
-function(kit_patch file anchor replacement)
-  file(READ "${KIT_CORE}/${file}" text)
-  string(FIND "${text}" "${anchor}" found)
-  if(found EQUAL -1)
-    message(FATAL_ERROR "PRG32-QT changed ${file}: the kit's stick patch cannot find\n${anchor}\n"
-                        "Update wasm/CMakeLists.txt (ADR-0021).")
-  endif()
-  string(REPLACE "${anchor}" "${replacement}" text "${text}")
-  file(WRITE "${KIT_CORE}/${file}" "${text}")
-endfunction()
-
-# The analog stick (ABI #140 to #143). PRG32-QT's hosts have none, so its core always answers from
-# the digital directions; the browser has one (a game controller or the on-screen stick). The rules
-# are the firmware's (components/prg32/prg32_input.c): a resting stick still lets the buttons steer.
-kit_patch(Runtime.h "    void setLEDCallback(std::function<void(RGBState)> cb) {"
-  "    /** Construction Kit: the analog stick, -127..127, from the browser. */\n    void setKitStick(bool present, int32_t x, int32_t y) {\n        kitStickPresent_ = present;\n        kitStickX_ = x;\n        kitStickY_ = y;\n    }\n    void setLEDCallback(std::function<void(RGBState)> cb) {")
-kit_patch(Runtime.h "    std::function<void(RGBState)> ledCallback_;\n"
-  "    std::function<void(RGBState)> ledCallback_;\n    bool kitStickPresent_ = false;\n    int32_t kitStickX_ = 0, kitStickY_ = 0;\n")
-kit_patch(Runtime.cpp "        ret(uint32_t(digitalAxis(input_, ButtonLeft, ButtonRight)));\n"
-  "        ret(uint32_t(kitStickX_ != 0 ? kitStickX_ : digitalAxis(input_, ButtonLeft, ButtonRight)));\n")
-kit_patch(Runtime.cpp "        ret(uint32_t(digitalAxis(input_, ButtonUp, ButtonDown)));\n"
-  "        ret(uint32_t(kitStickY_ != 0 ? kitStickY_ : digitalAxis(input_, ButtonUp, ButtonDown)));\n")
-kit_patch(Runtime.cpp "            cpu_.store32(a(0), AnalogRawCenter, ok);\n"
-  "            cpu_.store32(a(0), kitStickPresent_ ? uint32_t(AnalogRawCenter + kitStickX_ * 16) : AnalogRawCenter, ok);\n")
-kit_patch(Runtime.cpp "            cpu_.store32(a(1), AnalogRawCenter, ok);\n        ret(uint32_t(-1));\n"
-  "            cpu_.store32(a(1), kitStickPresent_ ? uint32_t(AnalogRawCenter + kitStickY_ * 16) : AnalogRawCenter, ok);\n        ret(kitStickPresent_ ? 0u : uint32_t(-1));\n")
-kit_patch(Runtime.cpp "        // ABI #143 input_has_analog(): axis values come from digital directions on every Qt host.\n        ret(0);\n"
-  "        // ABI #143 input_has_analog(): 1 once the browser has a stick to read.\n        ret(kitStickPresent_ ? 1 : 0);\n")
+# The core is used exactly as PRG32-QT has it. Since PRG32-QT 7683be1 its Runtime has the host-call
+# hooks (setHostHooks, setHostResult) that let the firmware audio engine see the audio calls, and
+# since 21edf56 the analog stick (setAnalogStick, ABI #140 to #143, with the firmware's deadzone), so
+# the kit patches nothing: wasm/prg32_core_api.cpp passes the browser's stick to setAnalogStick.
+set(KIT_CORE "${PRG32QT_DIR}/src/core")
 
 # The Qt-free core, exactly the files of PRG32-QT's prg32qt_core library (from the copy).
 set(PRG32_CORE_SOURCES
   ${KIT_CORE}/Audio.cpp
   ${KIT_CORE}/Cartridge.cpp
+  ${KIT_CORE}/DebugFormat.cpp
   ${KIT_CORE}/Framebuffer.cpp
   ${KIT_CORE}/PerformanceTiming.cpp
   ${KIT_CORE}/RiscVDisassembler.cpp
   ${KIT_CORE}/Rv32Cpu.cpp
-  ${KIT_CORE}/Runtime.cpp)
+  ${KIT_CORE}/Runtime.cpp
+  ${KIT_CORE}/SaveStore.cpp)
 
-# The PRG32 firmware's audio engine, unchanged, and the kit's port of it.
+# The PRG32 firmware's audio engine, unchanged, and the kit's port of it. The port is PRG32-QT's
+# src/core/firmware_audio, file for file (tests/test_prg32qt_firmware_audio.py): it takes the place
+# of audio.c (the console's FreeRTOS task, clock and locks) and the I2S driver, as the SDK's golden
+# audio harness does, so audio.c is not compiled.
 set(PRG32_AUDIO_SOURCES
-  ${PRG32_AUDIO_DIR}/audio.c
   ${PRG32_AUDIO_DIR}/audio_assets.c
   ${PRG32_AUDIO_DIR}/audio_mixer.c
+  ${PRG32_AUDIO_DIR}/audio_mod.c
+  ${PRG32_AUDIO_DIR}/audio_schedule.c
   ${PRG32_AUDIO_DIR}/audio_synth.c
   ${PRG32_AUDIO_DIR}/audio_tracker.c
   ${CMAKE_CURRENT_SOURCE_DIR}/audio/audio_port.c)

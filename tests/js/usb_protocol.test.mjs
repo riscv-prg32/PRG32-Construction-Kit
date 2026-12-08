@@ -110,12 +110,21 @@ test('a silent device times out instead of hanging', async () => {
   await s.close();
 });
 
-test('the port chooser asks only for ESP32-C6 native USB and reuses an authorized one', async () => {
+test('the port chooser asks only for PRG32 ports (ESP32-C6 native USB, ESP32-P4 CH343) and reuses an authorized one', async () => {
   const target = {};
   const serial = globalThis.installFakeSerial(target);
   const port = await choosePort(target.serial);
   assert.deepEqual(serial.requestPortFilters, USB_FILTERS);
   serial.requestPortFilters = null;
   assert.equal(await choosePort(target.serial), port);
+  assert.equal(serial.requestPortFilters, null);
+});
+
+test('an authorized ESP32-P4 DEV-KIT (CH343 bridge) is reused without asking', async () => {
+  const target = {};
+  const serial = globalThis.installFakeSerial(target, { authorized: true, usb: { usbVendorId: 0x1a86, usbProductId: 0x55d3 } });
+  assert.ok(USB_FILTERS.some(filter => filter.usbVendorId === 0x1a86 && filter.usbProductId === 0x55d3));
+  const port = await choosePort(target.serial);
+  assert.equal(port.getInfo().usbVendorId, 0x1a86);
   assert.equal(serial.requestPortFilters, null);
 });

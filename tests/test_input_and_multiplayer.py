@@ -1,4 +1,4 @@
-"""ABI 1.8 input (buttons C D L R, the analog stick, game controllers) and multiplayer, in every language."""
+"""Firmware input (buttons C D L R, the analog stick, game controllers) and multiplayer, in every language."""
 from __future__ import annotations
 
 import json

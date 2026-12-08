@@ -436,7 +436,7 @@
  "player.or": "o",
  "player.select_start": "Select / Start",
  "player.what_is_running": "¿Qué se está ejecutando?",
- "player.the_same_rv32imac_interpreter_and_prg32": "El mismo intérprete RV32IMAC y la misma ABI PRG32 1.6 que PRG32-QT, compilados a WebAssembly. El tiempo del juego cuenta 33 ms por fotograma sea cual sea la velocidad, así que un juego funciona igual a 0,1× y a 4×.",
+ "player.the_same_rv32imac_interpreter_and_prg32": "El mismo intérprete RV32IMAC y la misma ABI PRG32 1.17 que PRG32-QT, compilados a WebAssembly. El tiempo del juego cuenta 33 ms por fotograma sea cual sea la velocidad, así que un juego funciona igual a 0,1× y a 4×.",
  "player.sound_is_an_approximation_of_prg32": "El sonido es una aproximación del mezclador de PRG32-QT. Consulta",
  "player.the_guide": "la guía",
  "privacy.your_data": "Tus datos - {name}",

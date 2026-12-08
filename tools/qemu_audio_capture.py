@@ -41,7 +41,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CHUNK_FRAMES = 441
 CHUNK_BYTES = CHUNK_FRAMES * 4          # stereo, 16-bit
 OVERLAY = ROOT / "tests" / "fixtures" / "audio" / "sdkconfig.qemu-stereo"
-MENU = b"setup_menu => prg32_input_read_menu()"
+# The setup menu's input loop: prg32_input_read_menu() up to PRG32 1fa8474, prg32_input_menu_live()
+# since (79428bb). Since then RUN CARTRIDGE also opens a cartridge picker, so Enter is pressed every
+# two seconds until the cartridge runs: once for the menu, once for the picker.
+MENUS = (b"setup_menu => prg32_input_read_menu()", b"setup_menu => prg32_input_menu_live()")
 STARTED = b"prg32_init => cart_is_loaded()"     # printed once the cartridge runs
 # Extra QEMU options, e.g. "-icount shift=3,sleep=off": emulated time from instructions, not the host.
 MARGIN_CHUNKS = 10
@@ -141,7 +144,7 @@ def record_firmware(firmware: Path, cartridge: Path, seconds: float, sdk: Path, 
         while started is None or len(chunks) - started < int(seconds * 50) + MARGIN_CHUNKS:
             if time.monotonic() > deadline:
                 raise SystemExit("the cartridge did not start in QEMU (see qemu.log and firmware-serial.log)")
-            if started is None and MENU in serial and time.monotonic() - pressed > 2:
+            if started is None and any(menu in serial for menu in MENUS) and time.monotonic() - pressed > 2:
                 console.sendall(b"\r")                     # RUN CARTRIDGE is the first menu entry
                 pressed = time.monotonic()
             if started is None and STARTED in serial:

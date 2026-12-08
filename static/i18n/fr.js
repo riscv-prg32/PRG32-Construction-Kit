@@ -1601,7 +1601,7 @@
 "player.select_start": "Select / Start",
 "player.sound_is_an_approximation_of_prg32": "Le son est une approximation du mixeur de PRG32-QT. Voir",
 "player.the_guide": "le guide",
-"player.the_same_rv32imac_interpreter_and_prg32": "Le m\u00eame interpr\u00e9teur RV32IMAC et la m\u00eame ABI PRG32 1.6 que PRG32-QT, compil\u00e9s en WebAssembly. Le temps du jeu compte 33 ms par image quelle que soit la vitesse, donc un jeu tourne pareil \u00e0 0,1\u00d7 et \u00e0 4\u00d7.",
+"player.the_same_rv32imac_interpreter_and_prg32": "Le m\u00eame interpr\u00e9teur RV32IMAC et la m\u00eame ABI PRG32 1.17 que PRG32-QT, compil\u00e9s en WebAssembly. Le temps du jeu compte 33 ms par image quelle que soit la vitesse, donc un jeu tourne pareil \u00e0 0,1\u00d7 et \u00e0 4\u00d7.",
 "player.what_is_running": "Qu'est-ce qui tourne ?",
 "privacy.account_page": "page Compte",
 "privacy.also_on_the_account_page_the": " : aussi sur la page Compte. L'\u00e9cole r\u00e9pond dans un d\u00e9lai d'un mois.",

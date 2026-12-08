@@ -36,15 +36,22 @@ holds this cartridge, but it did not start" or "Nothing was sent: the target is 
 
 ### Direct USB from the browser
 
-Chrome and Edge can deploy the selected `esp32c6` PRG32 cartridge directly to an ESP32-C6 over
-USB. Plug the cable into the board's connector labelled **USB** (not **UART**). On the Deploy
-page, choose the project and compiled cartridge, then use **USB device**:
+Chrome and Edge can deploy the selected `esp32c6` PRG32 cartridge directly to an ESP32-C6 or an
+ESP32-P4 board over USB; it is a portable cartridge, so the same file runs on both. Plug the cable
+into:
+
+- on an ESP32-C6 board, the connector labelled **USB** (not **UART**);
+- on the ESP32-P4 DEV-KIT, the **USB-UART** connector of its CH343 bridge, the one used to flash
+  the firmware (the P4's other USB ports are for game controllers, keyboards and mice).
+
+On the Deploy page, choose the project and compiled cartridge, then use **USB device**:
 
 1. choose a slot, `cart0` through `cart7` (none is chosen for you: pick one whose game nobody
    needs), select **store**, **run**, **performance**, or **debug**, and
    confirm that the slot may be replaced;
-2. press **Connect and deploy over USB**. The browser lists only ESP32-C6 native USB devices; a
-   PRG32 you already allowed is reused without asking again;
+2. press **Connect and deploy over USB**. The browser lists only PRG32 ports: the ESP32-C6's
+   native USB (`303a:1001`) and the ESP32-P4 DEV-KIT's CH343 bridge (`1a86:55d3`); a PRG32 you
+   already allowed is reused without asking again;
 3. the page verifies the artifact SHA-256 and `PRG2` header, asks the device for its capabilities,
    and checks the cartridge ABI, its size and the chosen command against them. A cartridge the
    device cannot take is refused here, and nothing is written;
@@ -76,14 +83,17 @@ other cartridges. `prg32-io-1.0` uses self-synchronising 24-byte binary headers,
 CRC-32 on every payload. The firmware accepts only `cart0` through `cart7`, bounds the payload to the
 partition, requires ordered chunks, and launches it only after the normal cartridge validator succeeds.
 
-The page never changes the serial DTR and RTS lines. On an ESP32-C6 changing them one at a time
-restarts the console, which would stop the running game. Other USB tools must follow the same rule.
+The page never changes the serial DTR and RTS lines. On an ESP32-C6, and on the ESP32-P4 DEV-KIT
+through its CH343 bridge, changing them one at a time restarts the console, which would stop the
+running game. Other USB tools must follow the same rule. The P4 receives at 115200 baud over its
+UART, so a large cartridge takes longer than on the C6's native USB (about 12 seconds for a full
+128 KiB slot).
 
 | You see | What to do |
 | --- | --- |
 | The USB port is busy | close serial monitors (idf.py, PlatformIO, Arduino) and the PRG32 command line, then try again |
 | The PRG32 was disconnected | check the cable and plug it in again; if it happened during the transfer, deploy again |
-| The PRG32 device did not answer | use a data cable, the **USB** connector, and PRG32 firmware from October 2026 or newer |
+| The PRG32 device did not answer | use a data cable, the **USB** connector (ESP32-C6) or the **USB-UART** connector (ESP32-P4 DEV-KIT), and PRG32 firmware from October 2026 or newer (December 2026, `v1.9.0`, for the ESP32-P4) |
 | The cartridge needs ABI … but this PRG32 runs ABI … | the console's firmware is from another PRG32 version: ask your teacher |
 
 On the current `prototype1` profile, the Down button uses GPIO0 so GPIO12/GPIO13 remain available to
@@ -96,7 +106,8 @@ move the canonical prototype1 pins to hide these effects.
 The framing, message definitions and browser rules are maintained in the PRG32 SDK's
 [`docs/software/usb_protocol.md`](https://github.com/riscv-prg32/PRG32/blob/development-c6/docs/software/usb_protocol.md) and
 [`docs/software/web_usb_deployment.md`](https://github.com/riscv-prg32/PRG32/blob/development-c6/docs/software/web_usb_deployment.md).
-The client, `static/js/prg32_usb_protocol.js`, is shared byte for byte with the Cartridge Store;
+The client, `static/js/prg32_usb_protocol.js`, is shared byte for byte with the Cartridge Store
+(the ESP32-P4 port is proposed to it as `docs/upstream/cartridge-store-usb-esp32p4.patch`);
 cartridge validation and execution policy stay on the device.
 
 The browser library is pinned in `static/vendor/` and the page makes no CDN request.

@@ -460,13 +460,14 @@ PRG32_EXPORT void prg32_unload() {
 }
 
 /**
- * The analog stick for the frames that follow: present 0 or 1 and each axis in -127..127,
- * where -127 is left and up. A cartridge reads it with prg32_input_axis_x/y (ABI #140, #141).
- * The direction bits of the input mask stay the caller's work (static/js/prg32_controllers.js).
+ * The analog stick for the frames that follow: present 0 or 1 and each axis's tilt in -127..127,
+ * where -127 is left and up, before the deadzone. PRG32-QT's core takes the deadzone out as the
+ * firmware does (Runtime::stickAxis), and a cartridge reads it with prg32_input_axis_x/y (ABI #140,
+ * #141). The direction bits of the input mask stay the caller's work (static/js/prg32_controllers.js).
  */
 PRG32_EXPORT void prg32_set_stick(int present, int x, int y) {
     if (session)
-        session->runtime.setKitStick(present != 0, std::clamp(x, -127, 127), std::clamp(y, -127, 127));
+        session->runtime.setAnalogStick(present != 0, std::clamp(x, -127, 127), std::clamp(y, -127, 127));
 }
 
 // --- Multiplayer on this computer (see KitMultiplayer above) --------------------------------
