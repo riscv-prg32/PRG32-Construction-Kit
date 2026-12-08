@@ -13,7 +13,9 @@ from test_i18n_browser import api
 
 
 def click_cell(page, x, y, width=16):
-    box = page.locator("#spriteCanvas").bounding_box()
+    canvas = page.locator("#spriteCanvas")
+    canvas.wait_for(state="visible")  # the Sprites tab may still be opening; a hidden canvas has no box
+    box = canvas.bounding_box()
     cell = box["width"] / width
     page.mouse.click(box["x"] + (x + 0.5) * cell, box["y"] + (y + 0.5) * cell)
 
