@@ -40,7 +40,9 @@ Chrome and Edge can deploy the selected `esp32c6` PRG32 cartridge directly to an
 ESP32-P4 board over USB; it is a portable cartridge, so the same file runs on both. Plug the cable
 into:
 
-- on an ESP32-C6 board, the connector labelled **USB** (not **UART**);
+- on an ESP32-C6 board, the connector labelled **USB** (not **UART**). A `pcb1` board has no
+  USB deploy: its firmware uses GPIO13, the USB D+ line, so the connector stops answering once
+  the board starts. Send games to a `pcb1` over its Wi-Fi (register it as a PRG32 console, below);
 - on the ESP32-P4 DEV-KIT, the **USB-UART** connector of its CH343 bridge, the one used to flash
   the firmware (the P4's other USB ports are for game controllers, keyboards and mice).
 
@@ -93,7 +95,7 @@ UART, so a large cartridge takes longer than on the C6's native USB (about 12 se
 | --- | --- |
 | The USB port is busy | close serial monitors (idf.py, PlatformIO, Arduino) and the PRG32 command line, then try again |
 | The PRG32 was disconnected | check the cable and plug it in again; if it happened during the transfer, deploy again |
-| The PRG32 device did not answer | use a data cable, the **USB** connector (ESP32-C6) or the **USB-UART** connector (ESP32-P4 DEV-KIT), and PRG32 firmware from October 2026 or newer (December 2026, `v1.9.0`, for the ESP32-P4) |
+| The PRG32 device did not answer | use a data cable, the **USB** connector (ESP32-C6) or the **USB-UART** connector (ESP32-P4 DEV-KIT), and PRG32 firmware from October 2026 or newer (December 2026, `v1.9.0`, for the ESP32-P4). A `pcb1` board never answers over USB: use its Wi-Fi |
 | The cartridge needs ABI … but this PRG32 runs ABI … | the console's firmware is from another PRG32 version: ask your teacher |
 
 On the current `prototype1` profile, the Down button uses GPIO0 so GPIO12/GPIO13 remain available to
@@ -154,7 +156,8 @@ Recorded 2026-12-08 on the physical ESP32-P4 DEV-KIT through its CH343 bridge (f
 Advanced C, handwritten assembly and Python, as C and as assembly) were stored and run in `cart7`
 with this tool, 8/8 checks each, in 1.73-1.78 s. The tool now sets 115200 baud on the port as the
 browser does; before, it left the port's own rate and the P4 never answered. An ESP32-C6 plugged
-into its **UART** connector (a CP2102N bridge) did not answer, as expected: use **USB**. The same
+into its **UART** connector (a CP2102N bridge) did not answer, as expected: that board is a `pcb1`,
+which takes games over Wi-Fi only, so it was not checked over USB. The same
 day in desktop Chrome (Italian interface, the port picked once by a person and then reused), the
 Deploy page ran Hello Blocks in `cart7` on the P4, stored it with **store**, refused **debug**
 before writing, and ran the evaluation cartridge with **performance**; **Retrieve performance
