@@ -11,7 +11,7 @@ PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/was
 |---|---|---|
 | §1 PRG32-QT plays sound with the firmware's audio engine | [riscv-prg32/PRG32-QT#1](https://github.com/riscv-prg32/PRG32-QT/pull/1) | **merged** (`7683be1`, 2026-11-01) |
 | §1.1 PRG32-QT builds against SDK `main` (`prg32-qt-sdk-main.patch`) | [riscv-prg32/PRG32-QT#2](https://github.com/riscv-prg32/PRG32-QT/pull/2) | **merged** (2026-11-05); PRG32-QT has followed the SDK since, and the kit's `wasm/audio/` is its `src/core/firmware_audio/` again |
-| §2 PRG32 SDK retires the buzzer (`prg32-sdk-retire-buzzer.patch`) | [riscv-prg32/PRG32#45](https://github.com/riscv-prg32/PRG32/pull/45) closed without merging (2026-11-03) | **ready again** (2026-12-09): rebased onto `main` `79428bb` as ABI 1.18; not yet re-opened |
+| §2 PRG32 SDK retires the buzzer (`prg32-sdk-retire-buzzer.patch`) | [riscv-prg32/PRG32#61](https://github.com/riscv-prg32/PRG32/pull/61) (#45 closed without merging, 2026-11-03) | **open** (2026-12-09), into `main`: rebased onto `79428bb` as ABI 1.18 |
 | §3 PRG32 SDK audio frame clock and fresh mixer | [riscv-prg32/PRG32#46](https://github.com/riscv-prg32/PRG32/pull/46) | the pull request was closed, but its commit is **in `main`** (`01663b7`), with later fixes by upstream (`1fa8474`) |
 | §6.1 Cartridge Store shares the account username with the kit (`cartridge-store-shared-identity.patch`) | [riscv-prg32/CartridgeStore#34](https://github.com/riscv-prg32/CartridgeStore/pull/34) | **open** (2026-12-09), into `development`: rebased onto Store `development` `05988ea`; the Store's suite and the kit's Store suite pass with it, the kit's fails 6 tests without it |
 | §6.2 Cartridge Store installs over USB on the ESP32-P4 DEV-KIT (`cartridge-store-usb-esp32p4.patch`) | [riscv-prg32/CartridgeStore#33](https://github.com/riscv-prg32/CartridgeStore/pull/33) | **merged** into `development` (`05988ea`); not yet in `main` |
@@ -90,7 +90,7 @@ semaphore (`xSemaphoreCreateBinary`), and the port's shim has neither.
 
 ## 2. PRG32 SDK: retire the buzzer from the portable ABI (patch)
 
-**Re-proposed 2026-12-09.** riscv-prg32/PRG32#45 (ABI 1.7, later 1.9) was closed without merging
+**Re-proposed 2026-12-09 as [riscv-prg32/PRG32#61](https://github.com/riscv-prg32/PRG32/pull/61).** riscv-prg32/PRG32#45 (ABI 1.7, later 1.9) was closed without merging
 on 2026-11-03, with no review comments. Upstream has since added ABI minors 1.9 to 1.17, so the
 patch was rebased onto PRG32 `main` `79428bb` as **ABI 1.18**:
 [`prg32-sdk-retire-buzzer.patch`](prg32-sdk-retire-buzzer.patch) implements this policy:
