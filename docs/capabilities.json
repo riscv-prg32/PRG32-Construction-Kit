@@ -294,7 +294,7 @@
     "tests/test_upstream_sdk_patches.py::test_the_buzzer_slots_are_retired_and_every_other_slot_keeps_its_index",
     "tests/test_no_buzzer.py::test_the_index_builder_skips_retired_abi_slots"
    ],
-   "note": "Kit side complete: refused in C and assembly, obsolete-only in the language index, silent and counted for old cartridges, a repository-wide guard. The SDK retirement is a tested patch (docs/upstream/prg32-sdk-retire-buzzer.patch, rebased onto the pinned 1fa8474 (main): ABI 1.9, slots 5/7/8 kept and silent, the 1.6, 1.7 and 1.8 hashes compatible, no public declaration, examples migrated; SDK tests 194 passed on 1fa8474); upstream closed riscv-prg32/PRG32#45 without merging, so the canonical SDK still exports the buzzer."
+   "note": "Kit side complete: refused in C and assembly, obsolete-only in the language index, silent and counted for old cartridges, a repository-wide guard. The SDK retirement is a tested patch (docs/upstream/prg32-sdk-retire-buzzer.patch, rebased 2026-12-09 onto the pinned 79428bb (main): ABI 1.18, slots 5/7/8 kept and silent, every earlier compatible hash including 1.17's still loads, no public declaration, examples and the MIDI converter migrated; SDK tests 694 passed, the same environmental failures as unpatched main); riscv-prg32/PRG32#45 was closed without merging, so the canonical SDK still exports the buzzer."
   },
   {
    "id": "DBG-01",

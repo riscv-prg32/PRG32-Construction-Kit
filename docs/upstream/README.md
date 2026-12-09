@@ -11,7 +11,7 @@ PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/was
 |---|---|---|
 | §1 PRG32-QT plays sound with the firmware's audio engine | [riscv-prg32/PRG32-QT#1](https://github.com/riscv-prg32/PRG32-QT/pull/1) | **merged** (`7683be1`, 2026-11-01) |
 | §1.1 PRG32-QT builds against SDK `main` (`prg32-qt-sdk-main.patch`) | [riscv-prg32/PRG32-QT#2](https://github.com/riscv-prg32/PRG32-QT/pull/2) | **merged** (2026-11-05); PRG32-QT has followed the SDK since, and the kit's `wasm/audio/` is its `src/core/firmware_audio/` again |
-| §2 PRG32 SDK retires the buzzer (`prg32-sdk-retire-buzzer.patch`) | [riscv-prg32/PRG32#45](https://github.com/riscv-prg32/PRG32/pull/45) | **closed without merging** (2026-11-03); the patch, rebased onto `1fa8474`, stays the kit's record |
+| §2 PRG32 SDK retires the buzzer (`prg32-sdk-retire-buzzer.patch`) | [riscv-prg32/PRG32#45](https://github.com/riscv-prg32/PRG32/pull/45) closed without merging (2026-11-03) | **ready again** (2026-12-09): rebased onto `main` `79428bb` as ABI 1.18; not yet re-opened |
 | §3 PRG32 SDK audio frame clock and fresh mixer | [riscv-prg32/PRG32#46](https://github.com/riscv-prg32/PRG32/pull/46) | the pull request was closed, but its commit is **in `main`** (`01663b7`), with later fixes by upstream (`1fa8474`) |
 | §6.1 Cartridge Store shares the account username with the kit (`cartridge-store-shared-identity.patch`) | [riscv-prg32/CartridgeStore#34](https://github.com/riscv-prg32/CartridgeStore/pull/34) | **open** (2026-12-09), into `development`: rebased onto Store `development` `05988ea`; the Store's suite and the kit's Store suite pass with it, the kit's fails 6 tests without it |
 | §6.2 Cartridge Store installs over USB on the ESP32-P4 DEV-KIT (`cartridge-store-usb-esp32p4.patch`) | [riscv-prg32/CartridgeStore#33](https://github.com/riscv-prg32/CartridgeStore/pull/33) | **merged** into `development` (`05988ea`); not yet in `main` |
@@ -90,36 +90,63 @@ semaphore (`xSemaphoreCreateBinary`), and the port's shim has neither.
 
 ## 2. PRG32 SDK: retire the buzzer from the portable ABI (patch)
 
-**Closed without merging** (riscv-prg32/PRG32#45, 2026-11-03). The patch is kept up to date for
-the record: [`prg32-sdk-retire-buzzer.patch`](prg32-sdk-retire-buzzer.patch), against PRG32 SDK
-`1fa8474` (`main`; rebased 2026-11-04 with exactly the same changed lines as on `1eff2e2`),
-implements this policy:
+**Re-proposed 2026-12-09.** riscv-prg32/PRG32#45 (ABI 1.7, later 1.9) was closed without merging
+on 2026-11-03, with no review comments. Upstream has since added ABI minors 1.9 to 1.17, so the
+patch was rebased onto PRG32 `main` `79428bb` as **ABI 1.18**:
+[`prg32-sdk-retire-buzzer.patch`](prg32-sdk-retire-buzzer.patch) implements this policy:
 
-- **ABI 1.9.** Entries 5, 7 and 8 (`prg32_buzzer_tone`, `_play_notes`, `_sample_u8`) are
-  marked `"retired"` (`"since": "1.9"`) in `prg32_abi.json`. They keep their slot, so the other
-  141 entries never move, and point at one silent stub, `prg32_abi_retired_silent`, which returns 0.
+- **ABI 1.18.** Entries 5, 7 and 8 (`prg32_buzzer_tone`, `_play_notes`, `_sample_u8`) are
+  marked `"retired"` (`"since": "1.18"`) in `prg32_abi.json`. They keep their slot, so the other
+  179 entries never move, and point at one silent stub, `prg32_abi_retired_silent`, which returns 0.
   They have no import name (`IMPORT_NAMES` holds `None`), and the generator writes
-  `PRG32_ABI_FN_RETIRED_n`. `abi_gen.py` and its users understand retired slots.
-- **Old cartridges.** The 1.8 hash (`0x71b93e23`) joins the 1.6 and 1.7 ones in
-  `compatible_hashes`, so cartridges built before 1.9 still load, and their buzzer calls do
-  nothing. No call is reinterpreted as a synthesizer call. The SDK's prefix test proves each
-  compatible hash again from the table with the retired marks removed.
+  `PRG32_ABI_FN_RETIRED_n`. `abi_gen.py` and its users understand retired slots. The new hash
+  is `0x09996dc8`.
+- **Old cartridges.** The 1.17 hash (`0xfe1f7da3`) joins `compatible_hashes`, so every cartridge
+  that loads today still loads, and its buzzer calls do nothing. No call is reinterpreted as a
+  synthesizer call. The SDK's prefix tests recompute every compatible hash from the table with
+  the retired marks removed.
 - **New source.** `prg32.h` no longer declares the calls or `prg32_note_t`. C calling them
   fails to compile, and assembly calling them fails to link (the portable stubs have no
   symbol). The firmware keeps its own PWM driver for boards with a buzzer pin, in a private
   header (`components/prg32/prg32_buzzer.h`), for the setup menu and the splash.
 - **Examples and docs.** 4 C games, 13 assembly files and `devicedemo` play
   `prg32_audio_note` or `prg32_audio_notes`, with the nearest MIDI note in a comment. The
-  sound lab, the tutorial, the framework manual and the audio pages say what to use instead.
-  The rebase also removes two passages upstream added after `679dfb5` (the framework manual and
-  `docs/usage/qemu.md`: "buzzer calls remain audible in QEMU"), and `docs/software/abi.md`
-  describes minor 9.
-- **Not covered:** `tools/prg32_audio_convert.py --format c` (and `docs/tools/assets.md`) still
-  write a `prg32_note_t` melody, which no longer compiles. It did before the rebase too.
+  sound lab, the tutorial, the framework manual and the audio pages say what to use instead;
+  `docs/software/abi.md` describes minor 18.
+- **The converter** (new in this rebase): `tools/prg32_audio_convert.py` writes a MIDI melody as
+  `prg32_midi_note_t` for `prg32_audio_notes`, in C and in assembly with the same layout
+  (before, it wrote a `prg32_note_t` melody, which no longer compiled).
 
-On `1fa8474` (2026-11-04, macOS, without `pyserial`): the SDK's own tests give 194 passed and the
-same 7 `test_find_port` failures as unpatched `main` (192 passed); `tests/test_upstream_sdk_patches.py`
-passes. What was checked in clean clones of `1eff2e2` (2026-11-01, macOS):
+**Proof (2026-12-09, macOS, Python 3.15, clean clone of `79428bb`):**
+
+| Check | Result |
+|---|---|
+| The SDK's own tests, unpatched | 690 passed; 9 failed and 1 error, all needing this Mac's missing `pyserial` (7) or a host linker set-up (3) |
+| The same, patched | 694 passed; the same 9 failed and 1 error |
+| `python3 -m prg32 abi check` | generated files match |
+| Golden vectors (`tests/golden/golden.py --update`) | only `cart_storage.txt` changes: the ABI hash in one message and in the stored cartridges' headers |
+| The 18 changed example and cartridge sources, built with the RISC-V toolchain (`--portable`) | 18 built, each with hash `0x09996dc8` |
+| A C file calling `prg32_buzzer_tone` | does not compile (implicit declaration) |
+| The same call in assembly | does not link (`undefined reference`) |
+| The converter's melody, C and assembly | the C builds as a cartridge playing it; both give the same bytes |
+| ESP32-C6 firmware | not built here (no ESP-IDF on this Mac); the SDK's CI builds it (`esp-idf-build`) |
+
+`tests/test_upstream_sdk_patches.py` (in CI) applies the patch to a copy of the pinned SDK and
+repeats the ABI, header and example checks.
+
+**When it lands upstream:**
+
+1. PRG32-QT must accept the 1.18 hash `0x09996dc8` (`src/core/Runtime.h`, `CurrentAbiHash`, with
+   `0xfe1f7da3` moved to `CompatibleAbiHashes`), and the kit's browser core rebuilt from it.
+   Until then a 1.18 cartridge is refused there as an incompatible ABI.
+2. Set `project_format.SDK_ABI` to 1.18 and `0x09996dc8`, and add `0xfe1f7da3` to
+   `SDK_COMPATIBLE_ABI_HASHES`.
+3. Run `tools/build_language_index.py`.
+4. Rebuild the fixtures (`build_audio_fixtures.py`, `build_debug_fixtures.py`,
+   `build_hardware_audio_check.py`): new cartridges carry the 1.18 hash.
+5. Move `static/wasm/BUILD.json` `audio.revision` to the new SDK commit.
+
+**The first proposal (2026-11, ABI 1.9 on `1eff2e2`).** Checked in clean clones of `1eff2e2` (2026-11-01, macOS):
 
 | Check | Result |
 |---|---|
@@ -133,9 +160,6 @@ passes. What was checked in clean clones of `1eff2e2` (2026-11-01, macOS):
 | ESP32-C6 firmware with both patches (`pcb1` profile) | builds; no warnings from PRG32's sources |
 
 QEMU evidence: `docs/evidence/qemu-audio/2026-11-03-rebased/`.
-
-`tests/test_upstream_sdk_patches.py` (in CI) applies the patch to a copy of the pinned SDK and
-repeats the ABI, header and example checks.
 
 **How the kit's tests reach it, until it lands.** The Store tests (`test_store_contract.py`,
 `test_store_live.py`, `test_sso_with_cartridge_store.py`, `tools/run_live_suites.py`) take the
@@ -155,17 +179,6 @@ the run; the clone at `8426331` (`4a3138b` + this patch):
 | Kit cross-repository suite* (no `PRG32_CARTRIDGE_STORE_SOURCE`) | 89 passed |
 | of which `tests/test_sso_with_cartridge_store.py` (username shared, handle public only, same-username Store account never joined, registration, admin changes and deletes, both-way sign-on, publish, sync) | 9 passed |
 
-**When it lands upstream:**
-
-1. PRG32-QT must accept the 1.9 hash `0xa9f89cec` (`Runtime.h`, `CurrentAbiHash`, with
-   `0x71b93e23` moved to the compatible ones), and the kit's browser core rebuilt from it.
-   Until then a 1.9 cartridge is refused there as an incompatible ABI.
-2. Set `project_format.SDK_ABI` to 1.9 and `0xa9f89cec`, and add `0x71b93e23` to
-   `SDK_COMPATIBLE_ABI_HASHES`.
-3. Run `tools/build_language_index.py`.
-4. Rebuild the fixtures (`build_audio_fixtures.py`, `build_debug_fixtures.py`,
-   `build_hardware_audio_check.py`): new cartridges carry the 1.9 hash.
-5. Move `static/wasm/BUILD.json` `audio.revision` to the new SDK commit.
 
 ## 3. PRG32 SDK: the audio frame clock in QEMU, and a fresh mixer per cartridge (patch)
 
