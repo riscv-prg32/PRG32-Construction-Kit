@@ -171,5 +171,8 @@ def test_a_usb_controller_without_standard_mapping_drives_every_button(browser, 
         wait_until(page, f"(window.PRG32Controllers.hub.poll().mask & {bits[name]}) !== 0")
     page.evaluate(retro_pad())
     released = seen(page, "!s.right && !s.c && !s.r && s.square && s.square[0] === 150")
-    assert released["square"] == [150, 90]
+    # Back at its column once nothing is held. Its height is not checked: UP and DOWN moved it
+    # for as many frames as each wait took, which differs from run to run.
+    assert released["square"][0] == 150 and released["right"] is False
+    assert page.evaluate("window.PRG32Controllers.hub.poll().mask") == 0
     context.close()
