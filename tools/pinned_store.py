@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ADJACENT = ROOT.parent / "CartridgeStore"
 PATCH = ROOT / "docs" / "upstream" / "cartridge-store-shared-identity.patch"
-PATCH_BASE = "4a3138be6784dc98d32b408df145cc51a9fea683"      # Store main, "Complete GDPR remediation"
+PATCH_BASE = "05988ea1044ef4a8ac6d770c7ba7fe9c482749b6"      # Store development, "Merge pull request #33" (2026-12-09)
 CONTRACT_MARKER = Path("tests") / "test_shared_identity.py"
 
 

@@ -1,4 +1,4 @@
-From 3c5d633e199cb3b88c16780c10aa46d07e5ffdc8 Mon Sep 17 00:00:00 2001
+From eb6e245833969157227a1c0d5f9a5013463188d2 Mon Sep 17 00:00:00 2001
 From: raffmont <raffaele.montella@uniparthenope.it>
 Date: Thu, 22 Oct 2026 17:30:53 +0200
 Subject: [PATCH] Shared identity with the Construction Kit: /api/me username
@@ -25,7 +25,7 @@ Subject: [PATCH] Shared identity with the Construction Kit: /api/me username
  create mode 100644 tests/test_shared_identity.py
 
 diff --git a/cartridge_store/app.py b/cartridge_store/app.py
-index 49982c1..aa55ec3 100644
+index a8734ca..08d8dc8 100644
 --- a/cartridge_store/app.py
 +++ b/cartridge_store/app.py
 @@ -27,6 +27,7 @@ from flask import (
@@ -36,7 +36,7 @@ index 49982c1..aa55ec3 100644
      url_for,
  )
  from werkzeug.security import generate_password_hash
-@@ -623,6 +624,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
+@@ -661,6 +662,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
                  "ok": True,
                  "auth_enabled": auth_is_configured(),
                  "user": current_principal().as_dict(),
@@ -45,7 +45,7 @@ index 49982c1..aa55ec3 100644
              }
          )
 diff --git a/cartridge_store/auth/__init__.py b/cartridge_store/auth/__init__.py
-index 12ba427..bad3e09 100644
+index c818651..e58d11c 100644
 --- a/cartridge_store/auth/__init__.py
 +++ b/cartridge_store/auth/__init__.py
 @@ -110,22 +110,30 @@ class Principal:
@@ -89,7 +89,7 @@ index 12ba427..bad3e09 100644
      )
  
  
-@@ -793,6 +802,8 @@ def register_auth_routes(app: Flask) -> None:
+@@ -797,6 +806,8 @@ def register_auth_routes(app: Flask) -> None:
              return None
          if request.is_json or request_token() or request.path in {"/auth/saml/acs", "/auth/sso/accept"}:
              return None
@@ -99,23 +99,23 @@ index 12ba427..bad3e09 100644
          expected = session.get("csrf_token", "")
          if expected and supplied and hmac.compare_digest(str(expected), str(supplied)):
 diff --git a/cartridge_store/multiplayer.py b/cartridge_store/multiplayer.py
-index b2fe085..fee800a 100644
+index 1e49da9..7a7c427 100644
 --- a/cartridge_store/multiplayer.py
 +++ b/cartridge_store/multiplayer.py
-@@ -109,7 +109,7 @@ class MultiplayerHub:
-                 {
+@@ -243,7 +243,7 @@ class MultiplayerHub:
                      "type": "error",
-                     "error": "player role required",
+                     "code": "unauthorized",
+                     "error": ERROR_TEXT["unauthorized"],
 -                    "user": peer.principal.as_dict(),
 +                    "user": peer.principal.public_dict(),
                  }
              )
              return
 diff --git a/cartridge_store/privacy.py b/cartridge_store/privacy.py
-index 19889f1..6abde55 100644
+index 57f5159..a7f73cd 100644
 --- a/cartridge_store/privacy.py
 +++ b/cartridge_store/privacy.py
-@@ -272,7 +272,12 @@ def register_privacy_routes(app: Flask, store: GameStore) -> None:
+@@ -282,7 +282,12 @@ def register_privacy_routes(app: Flask, store: GameStore) -> None:
              "privacy_acknowledge_post",
              "auth_logout",
              "static",
@@ -152,7 +152,7 @@ index e7e1e34..7ce124d 100644
  
      @app.context_processor
 diff --git a/docs/api.md b/docs/api.md
-index 49fe8f2..1d7e7d6 100644
+index 96c4c7e..315fd5a 100644
 --- a/docs/api.md
 +++ b/docs/api.md
 @@ -47,6 +47,15 @@ Account email and login username are private. Public response fields such as
@@ -172,10 +172,10 @@ index 49fe8f2..1d7e7d6 100644
  | `GET` | `/auth/tokens` | List your Bearer tokens or open the token manager |
  | `POST` | `/auth/tokens` | Create a Bearer token |
 diff --git a/docs/gdpr.md b/docs/gdpr.md
-index 714b343..f414b2c 100644
+index 8eaee3d..fa4515c 100644
 --- a/docs/gdpr.md
 +++ b/docs/gdpr.md
-@@ -123,6 +123,13 @@ the corresponding handle. Unattributed legacy strings containing `@` become
+@@ -145,6 +145,13 @@ the corresponding handle. Unattributed legacy strings containing `@` become
  filesystem store lock. Published authors/developers in cartridge metadata are
  creative credits and are not silently rewritten.
  
@@ -431,5 +431,5 @@ index 0000000..8e5a05d
 +    browser.post("/auth/login", data={"username": "admin", "password": "password", "csrf_token": csrf})
 +    assert browser.post("/api/publish/bundle").status_code == 400          # a signed-in browser still needs the token
 -- 
-2.55.0
+2.56.1
 

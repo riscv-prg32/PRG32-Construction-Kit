@@ -4,7 +4,7 @@ The kit never changes the PRG32 SDK, PRG32-QT or the Cartridge Store. When kit w
 something one of them should change, it is written here. If the kit could prove the change,
 it is a patch, built and tested against a copy of that repository.
 
-**Where the proposals stand (2026-12-08).** The kit follows PRG32 `main` `79428bb` (ABI 1.17) and
+**Where the proposals stand (2026-12-09).** The kit follows PRG32 `main` `79428bb` (ABI 1.17) and
 PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/wasm/BUILD.json`).
 
 | Proposal | Pull request | State |
@@ -13,7 +13,8 @@ PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/was
 | §1.1 PRG32-QT builds against SDK `main` (`prg32-qt-sdk-main.patch`) | [riscv-prg32/PRG32-QT#2](https://github.com/riscv-prg32/PRG32-QT/pull/2) | **merged** (2026-11-05); PRG32-QT has followed the SDK since, and the kit's `wasm/audio/` is its `src/core/firmware_audio/` again |
 | §2 PRG32 SDK retires the buzzer (`prg32-sdk-retire-buzzer.patch`) | [riscv-prg32/PRG32#45](https://github.com/riscv-prg32/PRG32/pull/45) | **closed without merging** (2026-11-03); the patch, rebased onto `1fa8474`, stays the kit's record |
 | §3 PRG32 SDK audio frame clock and fresh mixer | [riscv-prg32/PRG32#46](https://github.com/riscv-prg32/PRG32/pull/46) | the pull request was closed, but its commit is **in `main`** (`01663b7`), with later fixes by upstream (`1fa8474`) |
-| §6.2 Cartridge Store installs over USB on the ESP32-P4 DEV-KIT (`cartridge-store-usb-esp32p4.patch`) | not opened | **proposed** (2026-12-08): needed to keep `static/js/prg32_usb_protocol.js` byte-identical with the kit's |
+| §6.1 Cartridge Store shares the account username with the kit (`cartridge-store-shared-identity.patch`) | not opened yet | **ready** (2026-12-09): rebased onto Store `development` `05988ea`; the Store's suite and the kit's Store suite pass with it, the kit's fails 6 tests without it |
+| §6.2 Cartridge Store installs over USB on the ESP32-P4 DEV-KIT (`cartridge-store-usb-esp32p4.patch`) | [riscv-prg32/CartridgeStore#33](https://github.com/riscv-prg32/CartridgeStore/pull/33) | **merged** into `development` (`05988ea`); not yet in `main` |
 
 The kit keeps refusing the buzzer on its own side whatever the SDK does (ADR-0021,
 `tests/test_no_buzzer.py`). The §1 and §3 patch files stay here unchanged: the evidence recorded
@@ -141,7 +142,8 @@ repeats the ABI, header and example checks.
 Store from [`tools/pinned_store.py`](../../tools/pinned_store.py):
 `PRG32_CARTRIDGE_STORE_SOURCE` when it is set (CI's own pin), else the Store next to the kit
 when it already has the contract (`tests/test_shared_identity.py`), else a clean clone of it at
-`4a3138b` with this patch applied by `git am`, in `build/pinned-store/4a3138be6784-shared-identity`.
+`05988ea` (Store `development`; `4a3138b` until 2026-12-09) with this patch applied by `git am`,
+in `build/pinned-store/05988ea1044e-shared-identity`.
 The Store next to the kit is only cloned, never changed.
 
 Rerun 2026-10-26 (macOS, Python 3.12.10), adjacent Store at `4a3138b`, clean, unchanged after
@@ -261,7 +263,9 @@ never weakened.
   identities, roles and scopes are unchanged.
 
 **Patch.** [`cartridge-store-shared-identity.patch`](cartridge-store-shared-identity.patch),
-against CartridgeStore `4a3138b` (`git am`):
+against CartridgeStore `development` `05988ea` (`git am`; first made against `4a3138b`, rebased on
+2026-12-09 with one conflict: upstream's new multiplayer error code kept, the error's `user` is
+`public_dict()` so it carries no email):
 
 - `Principal.as_dict()` (`/api/me`) gives `username` = the account username and
   `public_handle` beside it (`name` stays the handle); `public_dict()` is what other people
@@ -297,6 +301,17 @@ fresh clone of the canonical repository. † Without the new `test_shared_identi
 
 The unpatched failures are the username (3 tests), the notice redirect of `/api/me`, the
 CSRF `400` on the SSO live test's role change, and the unsigned upload getting `400`.
+
+**Rerun after the rebase (2026-12-09, macOS, Python 3.15), fresh clones of the canonical Store:**
+
+| Store revision | Store's own tests | Kit cross-repository suite‡ |
+|---|---|---|
+| `development` `05988ea`, unpatched | n/a | 6 failed, 90 passed |
+| `05988ea` + this patch | 150 passed, 1 skipped | 96 passed |
+
+‡ The suite above plus `tests/test_usb_deploy.py`. Unpatched, the same six fail as before: the
+shared username and the never-joined collision (`test_sso_with_cartridge_store.py`, 3), both
+directions of single sign-on and the unsigned upload (`test_sso_live.py`, 3).
 
 ```bash
 cd CartridgeStore && git am ../PRG32-Construction-Kit/docs/upstream/cartridge-store-shared-identity.patch
