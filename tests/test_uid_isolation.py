@@ -144,3 +144,18 @@ def test_the_server_measures_in_a_child_process():
     measured = uid_isolation.measure_apart()
     assert measured.uid == os.getuid() and measured.verdict in ("own", "shared", "unknown")
     assert measured.reason
+
+
+def test_the_check_is_not_seen_by_a_test_that_records_build_commands(monkeypatch):
+    """Tests replace subprocess.run to record what goes to the PRG32 builder; the check must not
+    be among them (CI on dba1c97: test_package_builds_the_handwritten_assembly)."""
+    seen = []
+    monkeypatch.setattr(uid_isolation_subprocess(), "run", lambda *args, **kwargs: seen.append(args))
+    uid_isolation.measure_apart()
+    assert seen == []
+
+
+def uid_isolation_subprocess():
+    import subprocess
+
+    return subprocess

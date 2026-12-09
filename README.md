@@ -90,6 +90,7 @@ one. Change the password on **My account**; the file is then deleted. Data is st
 
 ```bash
 cp examples/deploy/classroom.env .env   # change PRG32_ADMIN_PASSWORD
+mkdir -p data && sudo chown 61032:61032 data   # the kit's own user id (Linux servers)
 docker compose up --build
 docker compose exec prg32-construction-kit python tools/check_build.py
 ```

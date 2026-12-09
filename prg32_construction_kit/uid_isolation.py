@@ -185,10 +185,19 @@ def measure_apart() -> Measurement:
     program = ("import json, sys; sys.path.insert(0, sys.argv[1]); "
                "from prg32_construction_kit import uid_isolation; "
                "print(json.dumps(uid_isolation.measure().as_dict()))")
+    # Popen rather than subprocess.run: the check is not a build, so a test that replaces
+    # subprocess.run to record the compiler commands must not see it.
     try:
-        done = subprocess.run([sys.executable, "-c", program, KIT_FOLDER], cwd=KIT_FOLDER, capture_output=True,
-                              text=True, timeout=20, check=True)
-        fields = json.loads(done.stdout)
+        with subprocess.Popen([sys.executable, "-c", program, KIT_FOLDER], cwd=KIT_FOLDER, text=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE) as child:
+            try:
+                out, _err = child.communicate(timeout=20)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                raise
+        if child.returncode != 0:
+            raise subprocess.CalledProcessError(child.returncode, "uid_isolation.measure")
+        fields = json.loads(out)
         fields.pop("foreign", None)
         return Measurement(**fields)
     except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
