@@ -542,9 +542,24 @@ jobs:
             -c 'for i in $(seq 300); do sleep 3600 & done; wait'
           sleep 3
 
+      # The kit sees that its user id is shared (uid_isolation.py) and, as on a production server
+      # by default, refuses builds there: the start-up check fails and names the reason.
+      - name: A shared user id is seen and refuses builds
+        run: >-
+          docker run --rm ${{ env.SANDBOX_OPTS }} -e PRG32_BUILD_SANDBOX=bwrap -v "$PWD/ci-evidence:/evidence"
+          --entrypoint sh ${{ env.CI_IMAGE }} -c
+          "set -e;
+          python tools/uid_isolation_record.py --expect shared --out /evidence/uid-shared.json;
+          if python tools/check_build.py --quick > /evidence/uid-shared-check.log 2>&1; then
+          cat /evidence/uid-shared-check.log; echo 'FAIL: builds were not refused'; exit 1; fi;
+          cat /evidence/uid-shared-check.log;
+          grep -q 'Cartridge builds are refused' /evidence/uid-shared-check.log"
+
+      # The process-limit proof below needs builds to run beside that load, so it accepts the risk.
       - name: Sandbox tests and real cartridges beside the same user id's processes
         run: >-
           docker run --rm ${{ env.SANDBOX_OPTS }} -e PRG32_BUILD_SANDBOX=bwrap -e PRG32_REQUIRE_BWRAP=1
+          -e PRG32_BUILD_SHARED_UID=warn
           -v "$PWD/ci-evidence:/evidence" --entrypoint sh ${{ env.CI_IMAGE }} -c
           "set -e;
           python tools/process_limit_evidence.py --expect-hidden 250 --out /evidence/same-uid-processes.json;
@@ -561,6 +576,11 @@ jobs:
       - name: Remove the same user id's processes
         if: always()
         run: docker rm --force same-uid-load || true
+
+      - name: Without them the kit's user id is its own
+        run: >-
+          docker run --rm ${{ env.SANDBOX_OPTS }} -v "$PWD/ci-evidence:/evidence" --entrypoint sh ${{ env.CI_IMAGE }} -c
+          "python tools/uid_isolation_record.py --expect own --out /evidence/uid-own.json"
 
       - name: Compile real cartridges concurrently
         run: >-

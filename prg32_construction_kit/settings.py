@@ -209,6 +209,7 @@ ENVIRONMENT_ONLY = (
     ("PRG32_KIT_DATA", "where projects, builds and the database are kept"),
     ("PRG32_KIT_ENV", "production or development safety checks"),
     ("PRG32_BUILD_SANDBOX", "how builds are isolated (bubblewrap)"),
+    ("PRG32_BUILD_SHARED_UID", "refuse or only warn about builds when the kit's user id is shared with other programs"),
     ("PRG32_BUILD_COMMAND", "the PRG32 toolchain command"),
     ("PRG32_KIT_PROXY_COUNT", "trusted reverse proxies"),
     ("PRG32_KIT_THROTTLE_*", "sign-in attempt limits"),

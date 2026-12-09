@@ -683,16 +683,22 @@
     "prg32_construction_kit/store_policy.py::choose_address",
     "prg32_construction_kit/build_sandbox.py::bwrap_arguments",
     "prg32_construction_kit/build_sandbox.py::seccomp_filter",
-    "prg32_construction_kit/build_budget.py::reserve"
+    "prg32_construction_kit/build_budget.py::reserve",
+    "prg32_construction_kit/uid_isolation.py::measure",
+    "prg32_construction_kit/build_sandbox.py::require_own_uid"
    ],
    "tests": [
     "tests/test_store_egress.py::test_non_public_destinations_are_refused",
     "tests/test_build_sandbox.py::test_a_compiler_cannot_read_other_builds_or_the_kit_data",
     "tests/test_build_sandbox.py::test_seccomp_program_checks_the_architecture_and_blocks_escape_calls",
     "tests/test_build_budget.py::test_builds_starting_together_never_overcommit",
-    "tests/test_build_budget.py::test_the_guard_stops_a_build_whose_folder_grows_too_big"
+    "tests/test_build_budget.py::test_the_guard_stops_a_build_whose_folder_grows_too_big",
+    "tests/test_uid_isolation.py::test_processes_of_the_same_user_id_in_another_container_make_it_shared",
+    "tests/test_uid_isolation.py::test_on_a_host_another_service_of_the_same_user_is_foreign",
+    "tests/test_uid_isolation.py::test_a_build_on_a_shared_user_id_is_refused_under_refuse",
+    "tests/test_uid_isolation.py::test_the_image_gives_the_kit_a_user_id_of_its_own"
    ],
-   "note": "Escape tests need bubblewrap; AppArmor profile docker/apparmor/prg32-kit and build disk budgets (build_budget.py) added, confined run in CI; builds share one user id outside their namespaces."
+   "note": "Escape tests need bubblewrap; AppArmor profile docker/apparmor/prg32-kit and build disk budgets (build_budget.py) added, confined run in CI. Builds run as the kit's user id outside their namespaces; since 2026-12-09 that id is the kit's own (image KIT_UID 61032, not 1000) and uid_isolation.py checks before every build that no other process on the host uses it (the kernel's host-wide count against the kit's own processes); a shared id refuses builds on a production server (PRG32_BUILD_SHARED_UID=refuse, warn to accept). CI proves own alone and shared, with builds refused, beside 300 same-uid processes in another container; checked by hand on Linux (Docker) in container and host process namespaces. Each deployment records its own verdict with tools/uid_isolation_record.py (docs/external_gates.md, gate 7)."
   },
   {
    "id": "SEC-02",

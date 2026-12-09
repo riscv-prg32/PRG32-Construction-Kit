@@ -99,6 +99,9 @@ class Config:
     # Build sandbox (docs/build_sandbox.md, ADR-0010): bwrap (required), rlimit (limits only,
     # NOT isolation) or auto (bwrap when it works, else rlimit outside production).
     PRG32_BUILD_SANDBOX = os.environ.get("PRG32_BUILD_SANDBOX", "auto")
+    # What a user id shared with other programs does to builds (uid_isolation.py): refuse or
+    # warn; empty means refuse on a production server and warn elsewhere.
+    PRG32_BUILD_SHARED_UID = os.environ.get("PRG32_BUILD_SHARED_UID", "")
     PRG32_BUILD_RO_PATHS = os.environ.get("PRG32_BUILD_RO_PATHS", "")
     PRG32_BUILD_MEMORY_MB = int(os.environ.get("PRG32_BUILD_MEMORY_MB", "1536"))
     PRG32_BUILD_MAX_PROCESSES = int(os.environ.get("PRG32_BUILD_MAX_PROCESSES", "128"))

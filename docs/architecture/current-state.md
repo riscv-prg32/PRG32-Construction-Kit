@@ -243,8 +243,10 @@ capability IDs.
    services follow the
    kit's rules and the SDK, not C semantics (no types or scopes).
 2. **Sandbox deployment:** a confined AppArmor profile and disk budgets exist
-   (`../build_sandbox.md`); builds still share one user id outside their
-   namespaces (evaluated, ADR-0010 amendment).
+   (`../build_sandbox.md`); builds run as the kit's user id outside their
+   namespaces, which is now the kit's alone (image uid 61032) and checked before
+   every build, refusing on a shared id in production (ADR-0010, 2026-12-09); each
+   deployment still has to record its own verdict (`tools/uid_isolation_record.py`).
 3. **Accessibility:** automated axe-core scans and keyboard tests only; no
    screen-reader session has been run.
 4. **External validation:** the kit has been run against **disposable local

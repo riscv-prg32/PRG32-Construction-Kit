@@ -63,6 +63,7 @@ class SandboxSettings:
     read_only_paths: tuple[str, ...] = ()
     forbidden_paths: tuple[str, ...] = ()   # data folders: never mounted
     tool_prefix: str = "riscv32-esp-elf-"
+    shared_uid: str = ""            # PRG32_BUILD_SHARED_UID: refuse | warn (empty: refuse in production)
 
 
 def settings_from_config(config: Any) -> SandboxSettings:
@@ -74,7 +75,8 @@ def settings_from_config(config: Any) -> SandboxSettings:
                            memory_bytes=int(config.get("PRG32_BUILD_MEMORY_MB") or 1536) * 1024 * 1024,
                            processes=int(config.get("PRG32_BUILD_MAX_PROCESSES") or 128),
                            build_disk_bytes=int(config.get("PRG32_BUILD_MAX_MB") or 256) * 1024 * 1024,
-                           read_only_paths=extra, forbidden_paths=forbidden)
+                           read_only_paths=extra, forbidden_paths=forbidden,
+                           shared_uid=str(config.get("PRG32_BUILD_SHARED_UID") or ""))
 
 
 # --- seccomp -------------------------------------------------------------------------
@@ -286,10 +288,25 @@ def effective_mode(settings: SandboxSettings) -> str:
     return "rlimit"
 
 
+def require_own_uid(settings: SandboxSettings) -> None:
+    """Refuse the build when the kit's user id is shared and the policy says refuse (uid_isolation.py)."""
+    from . import uid_isolation
+
+    try:
+        rule = uid_isolation.policy(settings.shared_uid, settings.production)
+    except ValueError as exc:
+        raise SandboxUnavailable(str(exc)) from exc
+    if rule == "refuse":
+        measurement = uid_isolation.recent()
+        if measurement.verdict == "shared":
+            raise SandboxUnavailable(uid_isolation.refusal(measurement))
+
+
 def prepare(settings: SandboxSettings, command: list[str], work_dir: Path, build_command: str,
             timeout: float) -> SandboxRun:
     """The argv/env for one compiler run in the chosen sandbox."""
     mode = effective_mode(settings)
+    require_own_uid(settings)
     (work_dir / "tmp").mkdir(parents=True, exist_ok=True)
     env = build_env(work_dir)
     if mode == "rlimit":

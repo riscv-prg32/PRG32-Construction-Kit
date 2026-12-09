@@ -87,6 +87,21 @@ docker compose logs prg32-construction-kit
 
 Student projects are safe: they live in `./data`, outside the image.
 
+### Updating an image from before 2026-12-09
+
+The image now runs as a user id of its own (61032) instead of 1000, so builds never share a user
+id with other programs on the server ([build_sandbox.md](build_sandbox.md), "A user id for the
+kit alone"). A data folder made by an older image still belongs to 1000; the container then stops
+and prints this command. Run it once, then start again:
+
+```bash
+docker compose run --rm --user root --entrypoint chown prg32-construction-kit -R 61032:61032 /data
+docker compose up -d
+```
+
+Then record that the id is the kit's alone:
+`docker compose exec prg32-construction-kit python tools/uid_isolation_record.py --out /data/uid-isolation.json`.
+
 ### Image options
 
 Set these in `.env` (or with `--build-arg` for `docker build`), then rebuild.
@@ -272,6 +287,7 @@ These work with and without Docker. Full list: `setup.md`.
 | `PRG32_BUILD_QUEUE_TIMEOUT` | `180` | Seconds a build waits for a free compiler. |
 | `PRG32_BUILD_TIMEOUT` | `120` | Seconds one compiler run may take. |
 | `PRG32_BUILD_SANDBOX` | `auto` (`bwrap` in the Docker image) | `bwrap` = isolate every compile (required), `rlimit` = limits only, not isolated (a trusted laptop), `auto` = bwrap when it works, else rlimit (never on a production server). See `build_sandbox.md`. |
+| `PRG32_BUILD_SHARED_UID` | `refuse` in production, else `warn` | What builds do when other programs on the server use the kit's user id: `refuse` them, or `warn` and go on. See `build_sandbox.md`. |
 | `PRG32_BUILD_MEMORY_MB` | `1536` | Memory one compiler run may use. |
 | `PRG32_BUILD_MAX_PROCESSES` | `128` | Extra processes one build may start. |
 | `PRG32_BUILD_RO_PATHS` | empty | Extra read-only folders a custom build command needs inside the sandbox (`:`-separated). |

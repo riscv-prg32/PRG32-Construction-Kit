@@ -63,9 +63,9 @@ gate, who closes it, what the kit already has ready, and what evidence closes it
 
 | | |
 | --- | --- |
-| Today | every build runs as the same server user outside its namespaces. Builds are kept apart by mounts and by a process limit that counts that user's processes host-wide ([build_sandbox.md](build_sandbox.md); CI proves it beside 300 processes of the same uid) |
+| Today | every build runs as the kit's user id outside its namespaces, kept apart by mounts. Since 2026-12-09 that id is the kit's own (61032 in the image) and the kit checks before every build that nothing else runs as it; on a production server a shared id refuses builds ([build_sandbox.md](build_sandbox.md), "A user id for the kit alone"; CI proves "own" and "shared") |
 | Who | the operator |
-| Closes it | either per-build user ids (they need privileges the container drops on purpose: ADR-0010), or the formal isolation of the kit's user id: a host or VM where no other workload runs as that uid, written into the deployment's own records |
+| Closes it | for each deployment, a record from `tools/uid_isolation_record.py` with the verdict "own", kept in the deployment's own records (and made again after changes to the server) |
 
 ## Where the evidence goes
 

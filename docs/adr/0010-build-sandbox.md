@@ -100,3 +100,23 @@ Every compiler run goes through `build_sandbox.py`:
   checks that the bomb is refused within the allowance and that none of its processes
   outlives the build. The logs and JSON are kept as `same-uid-*` in the container
   evidence artifact.
+
+## Amendment (2026-12-09, a user id for the kit alone)
+
+- **Decision:** per-build user ids stay rejected (above). The residual risk, builds sharing a
+  host user id outside their namespaces, is closed by making that id the kit's alone and
+  checking it: the image runs as `KIT_UID` 61032 instead of the first free id (1000), and
+  `uid_isolation.py` compares the kernel's count of the id's processes (host-wide, the same
+  probe as `build_guard`) with the kit's own (every process of the container when the
+  container's init runs as the kit; on a host, the kit's process trees). Anything else is
+  foreign; above a tolerance of 4 the id is "shared".
+- **Enforcement:** `build_sandbox.prepare` refuses every compile on a shared id when
+  `PRG32_BUILD_SHARED_UID` is `refuse`, the default in production; `warn` lets an operator
+  accept the risk knowingly. The server measures in a child process, because the probe lowers
+  RLIMIT_NPROC for a moment and that limit is the whole process's.
+- **Records:** `tools/uid_isolation_record.py` writes the measurement for the deployment's
+  own records. CI shows "own" alone and "shared" with builds refused beside 300 processes of
+  the same id in another container; the process-limit proof runs with `warn`.
+- **Upgrades:** a data folder made by the old image belongs to uid 1000; the entrypoint stops
+  with the one `chown` command that hands it over (docs/install_cartridge_build.md).
+

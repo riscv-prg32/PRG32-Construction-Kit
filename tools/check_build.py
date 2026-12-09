@@ -66,6 +66,25 @@ def sandbox_check() -> tuple[bool, str]:
     return True, "build sandbox: limits only (rlimit) - NOT isolated; use only on a trusted single-user machine"
 
 
+def uid_check() -> tuple[str, str]:
+    """Is the kit's user id its own (uid_isolation.py)? ("OK" | "WARN" | "FAIL", message)."""
+    from prg32_construction_kit import uid_isolation
+
+    try:
+        rule = uid_isolation.policy(Config.PRG32_BUILD_SHARED_UID, Config.KIT_ENV == "production")
+    except ValueError as exc:
+        return "FAIL", str(exc)
+    measurement = uid_isolation.measure()
+    if measurement.verdict == "own":
+        return "OK", f"user id {measurement.uid} belongs to the kit alone ({measurement.kernel} processes, all the kit's)"
+    if measurement.verdict == "unknown":
+        return "OK", f"user id {measurement.uid}: cannot tell if it is shared ({measurement.reason})"
+    if rule == "refuse":
+        return "FAIL", uid_isolation.refusal(measurement)
+    return "WARN", (f"user id {measurement.uid} is shared ({measurement.reason}); builds go on because "
+                    "PRG32_BUILD_SHARED_UID=warn")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--students", type=int, default=3, help="students building at once (default 3)")
@@ -86,6 +105,9 @@ def main() -> int:
     ok, message = sandbox_check()
     print(("  OK    " if ok else "  FAIL  ") + message)
     failed |= not ok
+    state, message = uid_check()
+    print(f"  {state:<6}{message}")
+    failed |= state == "FAIL"
     if failed:
         print("\nFix the lines marked FAIL first. See docs/install_cartridge_build.md.")
         return 1

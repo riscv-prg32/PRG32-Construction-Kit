@@ -76,6 +76,35 @@ need only the seccomp profile.
 | `PRG32_BUILD_MAX_MB` | `256` | Disk one build folder may use; the build is stopped beyond it. |
 | `PRG32_BUILD_ROOT_MAX_MB` | `4096` | Disk all builds together may use (finished ones included); a build that would not fit is refused (507) before it starts. `0` = no total budget. |
 
+## A user id for the kit alone
+
+Every build runs as the kit's user id outside its namespaces. Builds cannot see each other
+(each one sees only its own folder), but two things depend on the user id belonging to the kit
+alone: the kernel counts every process of that id on the whole server against a build's process
+limit, and a program that ever escaped the sandbox would act as that user. So **no other
+container, service or person on the server may use the kit's user id.**
+
+- The Docker image runs as user id **61032** (`KIT_UID` in the Dockerfile), not 1000, which is
+  usually the first person's account and the id many other images use. If your server already
+  uses 61032, build with another: `docker compose build --build-arg KIT_UID=61500`.
+- Without Docker, run the kit as an account made for it alone (`User=prg32` in
+  `examples/deploy/prg32-kit.service`), never as a person's account.
+- Before every build the kit checks (`uid_isolation.py`, at most every 30 seconds, in a short
+  child process): it asks the kernel how many processes it charges to the kit's user id and
+  compares that with the kit's own processes. More than a few that are not the kit's (in another
+  container, or another program on the server) means the id is **shared**. The start-up check
+  (`tools/check_build.py --quick`) prints the same line.
+- `PRG32_BUILD_SHARED_UID` says what a shared id does: `refuse` (the default on a production
+  server: builds are refused, and the message says why and what to do) or `warn` (builds go
+  on; for a server you know is shared and accept). Outside production the default is `warn`.
+- **Record it for your deployment:** `docker compose exec prg32-construction-kit python
+  tools/uid_isolation_record.py --out /data/uid-isolation.json` writes the measurement (user id,
+  the kernel's count, the kit's own, the verdict, the kit's commit). Keep it with the server's
+  records and run it again after any change to the server.
+- CI proves both verdicts on Linux in the production image: "own" with nothing else running,
+  "shared" (and builds refused) beside a container running 300 processes of the same id
+  (`uid-own.json`, `uid-shared.json` in the container evidence artifact).
+
 ## Limits we know about
 
 - Disk: each file is capped (64 MiB), each build folder (`PRG32_BUILD_MAX_MB`,
@@ -86,7 +115,8 @@ need only the seccomp profile.
 - All builds run as the same server user outside their namespaces; they are
   kept apart by mounts (each sees only its own folder), not by user ids. Per-build
   user ids were evaluated and not adopted: they need privileges the container
-  deliberately drops (ADR-0010, amendment).
+  deliberately drops (ADR-0010, amendment). Instead the kit's user id must be its own,
+  and the kit checks that before every build (above).
 - The process limit counts all of the kit user's processes, so a fork bomb is
   bounded by "what exists now + 128", not by an exact per-build count. "What
   exists now" is what the kernel counts, which in Docker includes every process

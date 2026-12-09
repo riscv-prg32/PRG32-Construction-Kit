@@ -69,7 +69,13 @@ LABEL org.opencontainers.image.title="PRG32-Construction-Kit" \
 ARG PRG32_KIT_REVISION=
 ENV PRG32_KIT_REVISION=$PRG32_KIT_REVISION
 COPY . .
-RUN mkdir -p /data && useradd -ms /bin/bash kit && chown -R kit:kit /data /app
+# The kit runs as a user id of its own: every build runs as this id outside its namespaces, so no
+# other container or service on the host may use it (docs/build_sandbox.md, "A user id for the
+# kit alone"). 61032 is far from the ids people and other images usually get (1000, 1001, 999);
+# choose another with --build-arg KIT_UID=... if your server already uses it.
+ARG KIT_UID=61032
+RUN mkdir -p /data && groupadd -g "$KIT_UID" kit && useradd -m -s /bin/bash -u "$KIT_UID" -g kit kit \
+    && chown -R kit:kit /data /app
 USER kit
 
 EXPOSE 5090
