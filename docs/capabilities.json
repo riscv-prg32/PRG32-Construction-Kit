@@ -704,7 +704,8 @@
     "prg32_construction_kit/security.py::check",
     "prg32_construction_kit/security.py::record",
     "prg32_construction_kit/__init__.py::content_security_policy",
-    "prg32_construction_kit/auth.py::end_sessions"
+    "prg32_construction_kit/auth.py::end_sessions",
+    "prg32_construction_kit/security.py::work_limit"
    ],
    "tests": [
     "tests/test_admin_bootstrap.py::test_fresh_production_start_makes_a_random_password_file",
@@ -712,9 +713,13 @@
     "tests/test_frontend_offline.py::test_content_security_policy_is_strict",
     "tests/test_authorization.py::test_password_change_ends_other_sessions_but_not_this_one",
     "tests/test_authorization.py::test_sessions_end_after_their_lifetime_however_active",
-    "tests/test_identity.py::test_no_secret_code_or_token_reaches_the_audit_log"
+    "tests/test_identity.py::test_no_secret_code_or_token_reaches_the_audit_log",
+    "tests/test_rate_limits.py::test_changes_are_limited_per_account_but_reading_is_not",
+    "tests/test_rate_limits.py::test_builds_have_their_own_limit",
+    "tests/test_rate_limits.py::test_wrong_current_passwords_lock_the_password_change",
+    "tests/test_rate_limits.py::test_every_counted_action_is_a_real_route"
    ],
-   "note": "Session epochs (password/role change, deactivation, sign out everywhere) and absolute session lifetime done. No hash-locked dependencies, quotas, retention or broad rate limits."
+   "note": "Session epochs (password/role change, deactivation, sign out everywhere) and absolute session lifetime done. Hash-locked dependencies (requirements.lock installed with --require-hashes in CI, SBOM kept in step), storage quotas (ADR-0017) and retention (ADR-0023) are in place. Rate limits cover signed-in accounts too (2026-12-09): per account, every change through /api/ and /auth/ (3000/hour), builds (300/hour), publishing (30/hour), cloud (300/hour), deploys and evaluations (60/hour), AudioStudio (600/hour), privacy requests (10/day) and wrong current passwords when changing a password (5 per 15 min); administrators are not counted, reading is never limited, each limit has a PRG32_KIT_THROTTLE_* variable and a refusal is audited by route pattern only. Not yet: the shared build-host user (a separate gate)."
   },
   {
    "id": "GDPR-01",

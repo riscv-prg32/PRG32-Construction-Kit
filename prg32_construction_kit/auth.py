@@ -778,6 +778,9 @@ def guard_request():
         # use the wrong student's account.
         return jsonify({**message_body(say("auth", "Somebody signed in as a different user in another window of this browser. Reload this window before saving or compiling. To work as two users at once, use two browsers or a private window.")),
                         "code": "user_changed"}), 409
+    throttled = security.work_limit(principal)
+    if throttled is not None:
+        return too_many(throttled)
     return None
 
 
@@ -966,8 +969,16 @@ def change_password():
     user = db.session.get(User, current_principal().id)
     if user is None:
         return jsonify({**message_body(say("auth", "account not found"))}), 404
+    try:
+        security.check("password_change", user.id)
+    except security.Throttled as error:
+        return too_many(error)
     if user.password_hash and not check_password_hash(user.password_hash, str(data.get("current_password", ""))):
+        # Someone with this session (a borrowed or stolen one) may be guessing the password.
+        security.hit("password_change", user.id)
+        security.record("password_change", target_type="user", target_id=user.id, outcome="denied")
         return jsonify({**message_body(say("auth", "current password is wrong"))}), 400
+    security.reset("password_change", user.id)
     update_user(user, password=str(data.get("new_password", "")) or None)
     security.record("password_change", target_type="user", target_id=user.id)
     sign_in(principal_from_user(user))  # this window stays signed in; every other session ends

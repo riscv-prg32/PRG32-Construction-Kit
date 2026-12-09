@@ -152,7 +152,38 @@ LIMITS = {
     "guest_api": Limit("guest_api", 600, 60 * 60),
     # Run builds for visitors without an account (each one compiles a cartridge): per address.
     "guest_run": Limit("guest_run", 30, 60 * 60),
+    # Signed-in accounts (administrators are not counted), per user. Generous for a class at work,
+    # small enough that one account (or a stolen session or token) cannot keep the server busy.
+    "password_change": Limit("password_change", 5, 15 * 60),  # wrong current passwords
+    "build_user": Limit("build_user", 300, 60 * 60),        # cartridges compiled (Run and Package)
+    "publish_user": Limit("publish_user", 30, 60 * 60),     # publishes and publish reviews
+    "cloud_user": Limit("cloud_user", 300, 60 * 60),        # cloud connect, push, pull, open
+    "deploy_user": Limit("deploy_user", 60, 60 * 60),       # deployments, target probes, evaluations
+    "audio_user": Limit("audio_user", 600, 60 * 60),        # AudioStudio previews, samples, imports
+    "privacy_request": Limit("privacy_request", 10, 24 * 60 * 60),
+    "api_write": Limit("api_write", 3000, 60 * 60),         # every change made through /api/ and /auth/
 }
+
+# Which signed-in actions each limit counts: (method, Flask route pattern) -> limit name.
+# tests/test_rate_limits.py checks that every pattern here is a real route.
+WORK_LIMITS: dict[tuple[str, str], str] = {
+    ("POST", "/api/projects/<project_id>/package"): "build_user",
+    ("POST", "/api/projects/<project_id>/run"): "build_user",
+    ("POST", "/api/publish"): "publish_user",
+    ("POST", "/api/publish/review"): "publish_user",
+    ("POST", "/api/cloud/<name>/connect"): "cloud_user",
+    ("POST", "/api/projects/<project_id>/cloud/<name>/push"): "cloud_user",
+    ("POST", "/api/projects/<project_id>/cloud/<name>/pull"): "cloud_user",
+    ("POST", "/api/cloud/<name>/files/<file_id>/open"): "cloud_user",
+    ("POST", "/api/deployments"): "deploy_user",
+    ("POST", "/api/deploy/targets/<target_id>/probe"): "deploy_user",
+    ("POST", "/api/evaluations"): "deploy_user",
+    ("POST", "/api/projects/<project_id>/audio/preview"): "audio_user",
+    ("POST", "/api/projects/<project_id>/audio/samples"): "audio_user",
+    ("POST", "/api/projects/<project_id>/audio/import"): "audio_user",
+    ("POST", "/api/me/privacy/requests"): "privacy_request",
+}
+WRITE_METHODS = ("POST", "PUT", "PATCH", "DELETE")
 
 
 class ThrottleCounter(db.Model):
@@ -240,3 +271,29 @@ def forget_expired() -> None:
     longest = max(rule.window for rule in LIMITS.values())
     db.session.execute(delete(ThrottleCounter).where(ThrottleCounter.window_start < _now() - 2 * longest))
     db.session.commit()
+
+
+def work_limit(principal: Any) -> "Throttled | None":
+    """Count one signed-in request against its limits; the Throttled to answer with, if one is used up.
+
+    Every change (POST, PUT, PATCH, DELETE under /api/ or /auth/) counts once against
+    ``api_write``; the actions in WORK_LIMITS count against their own limit too. Reading is
+    never limited, nor is signing out, and administrators are not counted."""
+    if not principal.authenticated or principal.is_admin or request.method not in WRITE_METHODS:
+        return None
+    path = request.path
+    if not path.startswith(("/api/", "/auth/")) or path == "/auth/logout":
+        return None
+    rule = request.url_rule.rule if request.url_rule is not None else ""
+    names = ["api_write"] + [name for name in [WORK_LIMITS.get((request.method, rule))] if name]
+    try:
+        for name in names:
+            check(name, principal.id)
+        for name in names:
+            hit(name, principal.id)
+    except Throttled as error:
+        record("rate_limited", target_type="route", target_id=rule[:200], outcome="denied",
+               metadata={"limit": names[-1], "method": request.method})
+        return error
+    return None
+

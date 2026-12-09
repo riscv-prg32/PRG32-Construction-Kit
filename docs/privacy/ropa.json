@@ -464,7 +464,7 @@
    "access": "administrators only",
    "recipients": "none",
    "location": "the server chosen by the operator (configure in the EU/EEA, see processors_and_transfers.md)",
-   "retention": "PRG32_KIT_AUDIT_DAYS (365); counters minutes",
+   "retention": "PRG32_KIT_AUDIT_DAYS (365); counters minutes to a day (their window), then deleted",
    "deletion": "retention; erasure pseudonymises the person and drops their address",
    "transfers": "none",
    "review_owner": "the operator's privacy lead (name it in decisions.md)",

@@ -180,7 +180,9 @@ capability IDs.
   tokens without expiry) recorded. PRG32-QT delivery recorded through its web API
   (five kit cartridges stored, started and drawn on canonical PRG32-QT); the
   desktop Import menu was not used by a person. [STR-01] [DEP-02]
-- Credentials, throttling and audit log; CI quality gates: Ruff lint, an 88% coverage
+- Credentials, throttling (sign-in, guests, and per-account limits on changes, builds,
+  publishing, cloud, deploys, AudioStudio, privacy requests and password changes) and audit
+  log; CI quality gates: Ruff lint, an 88% coverage
   floor, real-browser keyboard, axe-core and performance budgets; no type gate (decided)
   and no human screen-reader session. [SEC-02] [QLT-01]
 - Personal data (ADR-0022, `docs/privacy/`): field-level record of processing,

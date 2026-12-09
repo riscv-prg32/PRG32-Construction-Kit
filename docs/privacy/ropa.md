@@ -194,7 +194,7 @@ not decisions: see [decisions.md](decisions.md).
 | Who can see it | administrators only |
 | Recipients | none |
 | Where | the server chosen by the operator (configure in the EU/EEA, see processors_and_transfers.md) |
-| Kept for | PRG32_KIT_AUDIT_DAYS (365); counters minutes |
+| Kept for | PRG32_KIT_AUDIT_DAYS (365); counters minutes to a day (their window), then deleted |
 | Deleted by | retention; erasure pseudonymises the person and drops their address |
 | Transfers | none |
 | Review owner | the operator's privacy lead (name it in decisions.md) |

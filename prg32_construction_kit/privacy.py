@@ -89,8 +89,8 @@ NOT_PERSONAL: dict[str, str] = {
     "identity_providers": "school sign-in settings; the client secret is a reference to the environment",
     "site_settings": "the admin Settings page; who changed what is in the audit log, secrets are sealed",
     "sso_nonces": "random single-use ticket values, kept until they expire (minutes)",
-    "auth_throttle": "sign-in attempt counters keyed by a SHA-256 hash, never a name or address in clear; "
-                     "each window lasts minutes",
+    "auth_throttle": "sign-in attempt and per-account action counters keyed by a SHA-256 hash, never a name, "
+                     "address or account number in clear; each window lasts minutes to a day",
     "activity_salts": "one random value for today's visitor pseudonyms; earlier days' values are deleted",
 }
 # Columns never exported or shown: the document says they exist, nothing more.

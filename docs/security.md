@@ -62,6 +62,29 @@ and what is still open. Reporting: contact the maintainers privately.
 | Invalid registration links | 20 per hour | address | `PRG32_KIT_THROTTLE_REGISTER_COMPLETE` |
 | New API tokens | 20 per hour | user | `PRG32_KIT_THROTTLE_TOKEN_CREATE` |
 
+## Limits for signed-in accounts
+
+A whole class works at once, so these are generous: a student building, saving and testing
+normally never meets them. They stop one account (or a borrowed session or a stolen API token)
+from keeping the server busy. Administrators are not counted, reading is never limited, and
+signing out always works. A student who meets a limit sees "Too many attempts", how long to wait,
+and "ask your teacher"; the refusal is in the audit log (`rate_limited`, with the route pattern,
+never the request).
+
+| Limit | Default | Counted per | Variable |
+| --- | --- | --- | --- |
+| Every change (`POST`, `PUT`, `PATCH`, `DELETE` under `/api/` and `/auth/`) | 3000 per hour | user | `PRG32_KIT_THROTTLE_API_WRITE` |
+| Cartridges compiled (Run, Package) | 300 per hour | user | `PRG32_KIT_THROTTLE_BUILD_USER` |
+| Publishing and publish reviews | 30 per hour | user | `PRG32_KIT_THROTTLE_PUBLISH_USER` |
+| Cloud connect, push, pull, open | 300 per hour | user | `PRG32_KIT_THROTTLE_CLOUD_USER` |
+| Deployments, target probes, evaluations | 60 per hour | user | `PRG32_KIT_THROTTLE_DEPLOY_USER` |
+| AudioStudio previews, samples, imports | 600 per hour | user | `PRG32_KIT_THROTTLE_AUDIO_USER` |
+| Privacy requests | 10 per day | user | `PRG32_KIT_THROTTLE_PRIVACY_REQUEST` |
+| Wrong current password when changing a password | 5 per 15 min | user | `PRG32_KIT_THROTTLE_PASSWORD_CHANGE` |
+
+`security.WORK_LIMITS` says which routes each limit counts (a test checks that each one is a
+real route). A right current password clears the wrong ones.
+
 Values are `attempts/seconds`, e.g. `PRG32_KIT_THROTTLE_LOGIN_USER=5/900`.
 A successful sign-in resets that name's count. Counters expire by
 themselves; an admin can clear all of them (`DELETE /api/admin/throttles`).
