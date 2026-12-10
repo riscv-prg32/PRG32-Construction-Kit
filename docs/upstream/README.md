@@ -15,7 +15,7 @@ PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/was
 | §3 PRG32 SDK audio frame clock and fresh mixer | [riscv-prg32/PRG32#46](https://github.com/riscv-prg32/PRG32/pull/46) | the pull request was closed, but its commit is **in `main`** (`01663b7`), with later fixes by upstream (`1fa8474`) |
 | §6.1 Cartridge Store shares the account username with the kit | [riscv-prg32/CartridgeStore#34](https://github.com/riscv-prg32/CartridgeStore/pull/34) | **merged** into `development` (`2d1e44c`, 2026-12-09); the kit pins it and its patch is retired |
 | §6.3 Cartridge Store installs over USB on the ESP32-P4 DEV-KIT (`cartridge-store-usb-esp32p4.patch`) | [riscv-prg32/CartridgeStore#33](https://github.com/riscv-prg32/CartridgeStore/pull/33) | **merged** into `development` (`05988ea`); not yet in `main` |
-| §6.4 Cartridge Store refuses a second set of files for a version, and expires API tokens (`cartridge-store-versions-and-tokens.patch`) | not opened yet | **ready** (2026-12-10), against `development` `2d1e44c` |
+| §6.4 Cartridge Store refuses a second set of files for a version, and expires API tokens (`cartridge-store-versions-and-tokens.patch`) | [riscv-prg32/CartridgeStore#35](https://github.com/riscv-prg32/CartridgeStore/pull/35) | **open** (2026-12-10), into `development` `2d1e44c` |
 
 The kit keeps refusing the buzzer on its own side whatever the SDK does (ADR-0021,
 `tests/test_no_buzzer.py`). The §1 and §3 patch files stay here unchanged: the evidence recorded
@@ -357,6 +357,8 @@ patch: `tests/test_usb_install.py` and `tests/test_usb_install_browser.py` (real
 `PRG32_REQUIRE_BROWSER=1`) 11 passed; the whole suite 146 passed. Not tried on a board.
 
 ### 6.4 One set of files per version, and API tokens that expire (patch)
+
+Proposed as [riscv-prg32/CartridgeStore#35](https://github.com/riscv-prg32/CartridgeStore/pull/35) (open).
 
 **Problem** (contract `versioning.known_store_gap` and `tokens.known_store_gap`, still true in
 `2d1e44c`): the Store accepts a second pending submission with the same id and version, and

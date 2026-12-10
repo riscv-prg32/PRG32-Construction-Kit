@@ -616,7 +616,7 @@
     "tests/test_store_lifecycle.py::test_one_id_and_version_goes_to_a_store_once",
     "tests/test_store_lifecycle.py::test_an_old_store_token_is_refused_and_a_new_one_works"
    ],
-   "note": "Shared versioned contract (ADR-0018) checked against the Store's own code and a disposable loopback Store in CI. Store gaps (duplicate pending id/version, tokens without expiry) are closed on the kit side (one bundle per version, token age limit); the Store side is a tested patch against 2d1e44c (docs/upstream/cartridge-store-versions-and-tokens.patch), not yet merged there. The shared-username contract is merged upstream (CartridgeStore#34) and the kit pins and tests that Store revision (2d1e44c) unpatched."
+   "note": "Shared versioned contract (ADR-0018) checked against the Store's own code and a disposable loopback Store in CI. Store gaps (duplicate pending id/version, tokens without expiry) are closed on the kit side (one bundle per version, token age limit); the Store side is a tested patch against 2d1e44c (docs/upstream/cartridge-store-versions-and-tokens.patch, proposed as riscv-prg32/CartridgeStore#35), not yet merged there. The shared-username contract is merged upstream (CartridgeStore#34) and the kit pins and tests that Store revision (2d1e44c) unpatched."
   },
   {
    "id": "STR-02",
