@@ -3,7 +3,7 @@
   "description": "What a PRG32 Store bundle is, what the Cartridge Store accepts, and what its refusals mean. One file for the kit and the Store (docs/store_contract.md).",
   "store_reference": {
     "repository": "riscv-prg32/CartridgeStore",
-    "checked_against": "820f74bfe9364c8727db92cb0f15f3b9dd85feab",
+    "checked_against": "2d1e44c8e707c22dbdcb14a204e3148780248c5e",
     "code": [
       "cartridge_store/app.py::_prepare_bundle",
       "cartridge_store/prg32_format.py::validate_metadata",
@@ -147,7 +147,7 @@
   "versioning": {
     "kit_rule": "The kit's manifest version is 0.1.<project version>: every saved change gives a new version, and an unchanged project republishes the same one.",
     "duplicate_identity_version": "store_accepts_duplicate_pending",
-    "known_store_gap": "The Cartridge Store (820f74b) accepts a second pending submission with the same id and version; approving it replaces that version's published files. The kit never sends the same id/version twice from one review (publish attempts are idempotent by digest) and asks the Store to refuse duplicates (proposal in docs/store_contract.md).",
+    "known_store_gap": "The Cartridge Store (820f74b, still in 2d1e44c) accepts a second pending submission with the same id and version; approving it replaces that version's published files. The kit never sends the same id/version twice from one review (publish attempts are idempotent by digest) and asks the Store to refuse duplicates (proposal in docs/store_contract.md).",
     "kit_duplicate_rule": "The kit sends one bundle per cartridge id and version to a Store: the same files again answer with the first result (nothing is uploaded), different files are refused with version_already_published until the project is saved (a new version).",
     "store_proposal": "CartridgeStore refuses an upload whose id/version is already published or pending with a different bundle digest (409, code duplicate_version) and accepts the same digest again idempotently. Until then this section's duplicate_identity_version stays store_accepts_duplicate_pending."
   },
@@ -297,7 +297,7 @@
     "create": "POST /auth/tokens (signed in) answers {id, token}; the token is shown once",
     "revoke": "DELETE /auth/tokens/<id>; a revoked token is refused with 401 at once",
     "expiry": "none",
-    "known_store_gap": "Cartridge Store (820f74b) API tokens never expire; a teacher revokes them by hand. The kit stores the token write-only in the publish profile and never logs it.",
+    "known_store_gap": "Cartridge Store (820f74b, still in 2d1e44c) API tokens never expire; a teacher revokes them by hand. The kit stores the token write-only in the publish profile and never logs it.",
     "kit_rotation": {
       "setting": "PRG32_STORE_TOKEN_MAX_DAYS",
       "default_days": 180,

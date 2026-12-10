@@ -279,7 +279,7 @@ def test_the_store_going_away_is_retryable_and_the_retry_publishes_once(kit, sto
 
 
 def test_store_tokens_have_no_expiry_today(store):
-    """Recorded, not wished for: CartridgeStore 820f74b API tokens do not expire (contract known gap)."""
+    """Recorded, not wished for: CartridgeStore API tokens do not expire (820f74b, still in the pinned 2d1e44c) (contract known gap)."""
     answer = store.editor.get(STORE + "/auth/tokens", timeout=10).json()
     tokens = answer.get("tokens", [])
     assert tokens and all("expires_at" not in token for token in tokens)

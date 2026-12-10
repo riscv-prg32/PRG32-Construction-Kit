@@ -13,7 +13,7 @@ PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/was
 | §1.1 PRG32-QT builds against SDK `main` (`prg32-qt-sdk-main.patch`) | [riscv-prg32/PRG32-QT#2](https://github.com/riscv-prg32/PRG32-QT/pull/2) | **merged** (2026-11-05); PRG32-QT has followed the SDK since, and the kit's `wasm/audio/` is its `src/core/firmware_audio/` again |
 | §2 PRG32 SDK retires the buzzer (`prg32-sdk-retire-buzzer.patch`) | [riscv-prg32/PRG32#61](https://github.com/riscv-prg32/PRG32/pull/61) (#45 closed without merging, 2026-11-03) | **open** (2026-12-09), into `main`: rebased onto `79428bb` as ABI 1.18 |
 | §3 PRG32 SDK audio frame clock and fresh mixer | [riscv-prg32/PRG32#46](https://github.com/riscv-prg32/PRG32/pull/46) | the pull request was closed, but its commit is **in `main`** (`01663b7`), with later fixes by upstream (`1fa8474`) |
-| §6.1 Cartridge Store shares the account username with the kit (`cartridge-store-shared-identity.patch`) | [riscv-prg32/CartridgeStore#34](https://github.com/riscv-prg32/CartridgeStore/pull/34) | **open** (2026-12-09), into `development`: rebased onto Store `development` `05988ea`; the Store's suite and the kit's Store suite pass with it, the kit's fails 6 tests without it |
+| §6.1 Cartridge Store shares the account username with the kit | [riscv-prg32/CartridgeStore#34](https://github.com/riscv-prg32/CartridgeStore/pull/34) | **merged** into `development` (`2d1e44c`, 2026-12-09); the kit pins it and its patch is retired |
 | §6.2 Cartridge Store installs over USB on the ESP32-P4 DEV-KIT (`cartridge-store-usb-esp32p4.patch`) | [riscv-prg32/CartridgeStore#33](https://github.com/riscv-prg32/CartridgeStore/pull/33) | **merged** into `development` (`05988ea`); not yet in `main` |
 
 The kit keeps refusing the buzzer on its own side whatever the SDK does (ADR-0021,
@@ -161,23 +161,13 @@ repeats the ABI, header and example checks.
 
 QEMU evidence: `docs/evidence/qemu-audio/2026-11-03-rebased/`.
 
-**How the kit's tests reach it, until it lands.** The Store tests (`test_store_contract.py`,
-`test_store_live.py`, `test_sso_with_cartridge_store.py`, `tools/run_live_suites.py`) take the
-Store from [`tools/pinned_store.py`](../../tools/pinned_store.py):
-`PRG32_CARTRIDGE_STORE_SOURCE` when it is set (CI's own pin), else the Store next to the kit
-when it already has the contract (`tests/test_shared_identity.py`), else a clean clone of it at
-`05988ea` (Store `development`; `4a3138b` until 2026-12-09) with this patch applied by `git am`,
-in `build/pinned-store/05988ea1044e-shared-identity`.
-The Store next to the kit is only cloned, never changed.
-
-Rerun 2026-10-26 (macOS, Python 3.12.10), adjacent Store at `4a3138b`, clean, unchanged after
-the run; the clone at `8426331` (`4a3138b` + this patch):
-
-| Suite | Result |
-|---|---|
-| Store's own tests in the clone (`python3 -m pytest -q tests`) | 91 passed |
-| Kit cross-repository suite* (no `PRG32_CARTRIDGE_STORE_SOURCE`) | 89 passed |
-| of which `tests/test_sso_with_cartridge_store.py` (username shared, handle public only, same-username Store account never joined, registration, admin changes and deletes, both-way sign-on, publish, sync) | 9 passed |
+**How the kit's tests reach the Store.** The Store tests (`test_store_contract.py`,
+`test_store_live.py`, `test_sso_with_cartridge_store.py`, `tools/run_live_suites.py`) take it
+from [`tools/pinned_store.py`](../../tools/pinned_store.py): `PRG32_CARTRIDGE_STORE_SOURCE` when it
+is set (CI's own pin), else the Store next to the kit when it has the contract
+(`tests/test_shared_identity.py`), else a clean clone of it at the pinned `2d1e44c` in
+`build/pinned-store/2d1e44c8e707`, fetched from the Store's `origin` if the checkout does not
+have that commit yet. The Store next to the kit is only read, never changed.
 
 
 ## 3. PRG32 SDK: the audio frame clock in QEMU, and a fresh mixer per cartridge (patch)
@@ -253,7 +243,13 @@ chunk) on that path would make QEMU sound like the console.
 
 ## 6. Cartridge Store
 
-### 6.1 Shared identity with the kit (patch)
+### 6.1 Shared identity with the kit (merged)
+
+**Merged** as riscv-prg32/CartridgeStore#34 (`2d1e44c`, 2026-12-09, into `development`). The kit
+pins that commit (`contracts/prg32-store-contract-1.json`, `store_reference.checked_against`;
+CI's Store job checks it out), and its Store suite passes against it **unpatched**: 96 passed
+(2026-12-10, macOS, Python 3.15, a fresh clone). The patch file is removed; what follows
+describes it as it was proposed.
 
 **Problem.** From `4a3138b` (GDPR remediation) the Store's `/api/me` returned its new public
 handle (`player-…`) as `username`. The kit documents one shared username, so a kit user
@@ -275,8 +271,7 @@ never weakened.
 - The SSO protocol (`sso_protocol.py`, ABI unchanged) and its tickets, issuer/subject
   identities, roles and scopes are unchanged.
 
-**Patch.** [`cartridge-store-shared-identity.patch`](cartridge-store-shared-identity.patch),
-against CartridgeStore `development` `05988ea` (`git am`; first made against `4a3138b`, rebased on
+**Patch** (`cartridge-store-shared-identity.patch`, removed after the merge), against CartridgeStore `development` `05988ea` (`git am`; first made against `4a3138b`, rebased on
 2026-12-09 with one conflict: upstream's new multiplayer error code kept, the error's `user` is
 `public_dict()` so it carries no email):
 
@@ -326,15 +321,10 @@ CSRF `400` on the SSO live test's role change, and the unsigned upload getting `
 shared username and the never-joined collision (`test_sso_with_cartridge_store.py`, 3), both
 directions of single sign-on and the unsigned upload (`test_sso_live.py`, 3).
 
-```bash
-cd CartridgeStore && git am ../PRG32-Construction-Kit/docs/upstream/cartridge-store-shared-identity.patch
-python3 -m pytest -q tests
-```
-
-**When it lands upstream:** move `store_reference.checked_against` in
-`contracts/prg32-store-contract-1.json` to the merged commit (CI's Store job checks out that
-commit), regenerate `tests/fixtures/contract/` with `tools/build_contract_fixtures.py`, and
-run the suite above.
+**After the merge (2026-12-10):** `store_reference.checked_against` moved from `820f74b` to
+`2d1e44c`; `tools/build_contract_fixtures.py` gives the same fixtures; the contract's two known
+Store gaps (a duplicate pending id/version is accepted, API tokens never expire) still hold
+there, proven by `tests/test_store_live.py`.
 
 ### 6.2 Other records
 

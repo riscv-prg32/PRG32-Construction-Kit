@@ -16,11 +16,9 @@ gate, who closes it, what the kit already has ready, and what evidence closes it
 
 ## 2. Cartridge Store: the shared identity contract (STR-01, ACC-*)
 
-| | |
-| --- | --- |
-| Who | the Cartridge Store maintainers |
-| Ready | [upstream/cartridge-store-shared-identity.patch](upstream/cartridge-store-shared-identity.patch), proposed as [riscv-prg32/CartridgeStore#34](https://github.com/riscv-prg32/CartridgeStore/pull/34) (open, into `development`); the kit's side of the contract and its tests |
-| Closes it | the patch (or an equivalent) merged into CartridgeStore, the kit pinned to that revision, and `tests/test_sso_with_cartridge_store.py` passing **unpatched** against it. Until then the kit's tests take the Store from [`tools/pinned_store.py`](../tools/pinned_store.py): a clean clone of the Store next to the kit at `05988ea` (Store `development`) with the patch applied to the clone (the Store itself is only read). Against the unpatched Store they fail: it gives a `player-…` handle instead of the shared username |
+**Closed 2026-12-10.** riscv-prg32/CartridgeStore#34 merged (`2d1e44c`); the kit pins it
+(`contracts/prg32-store-contract-1.json`) and its Store suite passes against it unpatched
+(96 passed). The kit's patch is removed ([upstream/README.md §6.1](upstream/README.md)).
 
 ## 3. PRG32 SDK and PRG32-QT: the buzzer retirement, the audio clock, the firmware engine (AUD-02, AUD-04)
 

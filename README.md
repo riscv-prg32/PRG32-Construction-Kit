@@ -66,7 +66,7 @@ as a PWA, with every library served by the kit itself. MIT License.
 | School sign-in | verified against a throwaway Keycloak; no real school tenant | [identity_live_testing.md](docs/identity_live_testing.md) |
 | Google Drive, OneDrive | **not run against real accounts** | [cloud_storage.md](docs/cloud_storage.md) |
 | GitHub | **not run against real GitHub**: an in-process fake only | [github.md](docs/github.md) |
-| Cartridge Store | verified against a throwaway Store (`820f74b`; `4a3138b` needs [a proposed patch](docs/upstream/README.md)) | [live_testing.md](docs/live_testing.md) |
+| Cartridge Store | verified against a throwaway Store at the pinned `2d1e44c` (shared identity merged) | [live_testing.md](docs/live_testing.md) |
 
 Every capability's status, source and tests: [capabilities.md](docs/capabilities.md).
 
