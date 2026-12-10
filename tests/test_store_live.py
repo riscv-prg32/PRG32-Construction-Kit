@@ -227,13 +227,25 @@ def test_duplicate_identity_and_version_behaves_as_the_contract_records(kit, sto
     other = changed.getvalue()
     status, answer = publish(kit, bundle_artifact(kit, other, "v20-other.zip"))
     assert status == 409 and answer["reason"] == "version_already_published" and len(submissions(store)) == count
-    # Sent straight to the Store, a second bundle with the same id/version is ...
+    # Sent straight to the Store, other files with the same id/version are accepted as a second
+    # pending submission (store_accepts_duplicate_pending) or refused (store_refuses_duplicate,
+    # 409 duplicate_version, which the kit reads with its contract code).
+    retitled = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(with_version("0.1.20"))) as source, zipfile.ZipFile(retitled, "w") as target:
+        for info in source.infolist():
+            data = source.read(info.filename)
+            if info.filename == "manifest.json":
+                data = json.dumps({**json.loads(data), "title": "Another title"}).encode()
+            target.writestr(info, data)
     direct = requests.post(STORE + "/api/publish/bundle", timeout=20,
                            headers={"Authorization": "Bearer " + kit["token"]["token"]},
-                           files={"bundle": ("again.zip", with_version("0.1.20"), "application/zip")})
+                           files={"bundle": ("other.zip", retitled.getvalue(), "application/zip")})
     recorded = store_contract.contract()["versioning"]["duplicate_identity_version"]
     observed = "store_accepts_duplicate_pending" if direct.status_code == 200 else "store_refuses_duplicate"
     assert observed == recorded, "the Store changed: update the contract's versioning section"
+    if observed == "store_refuses_duplicate":
+        assert direct.status_code == 409
+        assert store_contract.classify(409, direct.json().get("error", ""))["code"] == "duplicate_version"
 
 
 def test_a_contract_violation_is_never_uploaded_and_the_store_refuses_it_too(kit, store):
@@ -278,9 +290,11 @@ def test_the_store_going_away_is_retryable_and_the_retry_publishes_once(kit, sto
     assert [item["version"] for item in submissions(store)].count("0.1.40") == 1
 
 
-def test_store_tokens_have_no_expiry_today(store):
-    """Recorded, not wished for: CartridgeStore API tokens do not expire (820f74b, still in the pinned 2d1e44c) (contract known gap)."""
+def test_store_token_expiry_is_what_the_contract_records(store):
+    """Recorded, not wished for: CartridgeStore API tokens do not expire up to the pinned 2d1e44c
+    (contract tokens.expiry "none", a known gap); a Store that expires them lists expires_at."""
     answer = store.editor.get(STORE + "/auth/tokens", timeout=10).json()
     tokens = answer.get("tokens", [])
-    assert tokens and all("expires_at" not in token for token in tokens)
-    assert store_contract.contract()["tokens"]["expiry"] == "none", "the Store changed: update the contract's tokens"
+    expires = store_contract.contract()["tokens"]["expiry"] != "none"
+    assert tokens and all(bool(token.get("expires_at")) == expires for token in tokens), \
+        "the Store changed: update the contract's tokens"

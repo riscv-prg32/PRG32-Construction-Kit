@@ -4,7 +4,7 @@ The kit never changes the PRG32 SDK, PRG32-QT or the Cartridge Store. When kit w
 something one of them should change, it is written here. If the kit could prove the change,
 it is a patch, built and tested against a copy of that repository.
 
-**Where the proposals stand (2026-12-09).** The kit follows PRG32 `main` `79428bb` (ABI 1.17) and
+**Where the proposals stand (2026-12-10).** The kit follows PRG32 `main` `79428bb` (ABI 1.17) and
 PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/wasm/BUILD.json`).
 
 | Proposal | Pull request | State |
@@ -14,7 +14,8 @@ PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/was
 | §2 PRG32 SDK retires the buzzer (`prg32-sdk-retire-buzzer.patch`) | [riscv-prg32/PRG32#61](https://github.com/riscv-prg32/PRG32/pull/61) (#45 closed without merging, 2026-11-03) | **open** (2026-12-09), into `main`: rebased onto `79428bb` as ABI 1.18 |
 | §3 PRG32 SDK audio frame clock and fresh mixer | [riscv-prg32/PRG32#46](https://github.com/riscv-prg32/PRG32/pull/46) | the pull request was closed, but its commit is **in `main`** (`01663b7`), with later fixes by upstream (`1fa8474`) |
 | §6.1 Cartridge Store shares the account username with the kit | [riscv-prg32/CartridgeStore#34](https://github.com/riscv-prg32/CartridgeStore/pull/34) | **merged** into `development` (`2d1e44c`, 2026-12-09); the kit pins it and its patch is retired |
-| §6.2 Cartridge Store installs over USB on the ESP32-P4 DEV-KIT (`cartridge-store-usb-esp32p4.patch`) | [riscv-prg32/CartridgeStore#33](https://github.com/riscv-prg32/CartridgeStore/pull/33) | **merged** into `development` (`05988ea`); not yet in `main` |
+| §6.3 Cartridge Store installs over USB on the ESP32-P4 DEV-KIT (`cartridge-store-usb-esp32p4.patch`) | [riscv-prg32/CartridgeStore#33](https://github.com/riscv-prg32/CartridgeStore/pull/33) | **merged** into `development` (`05988ea`); not yet in `main` |
+| §6.4 Cartridge Store refuses a second set of files for a version, and expires API tokens (`cartridge-store-versions-and-tokens.patch`) | not opened yet | **ready** (2026-12-10), against `development` `2d1e44c` |
 
 The kit keeps refusing the buzzer on its own side whatever the SDK does (ADR-0021,
 `tests/test_no_buzzer.py`). The §1 and §3 patch files stay here unchanged: the evidence recorded
@@ -328,15 +329,16 @@ there, proven by `tests/test_store_live.py`.
 
 ### 6.2 Other records
 
-- API tokens have no expiry. The kit refuses tokens older than `PRG32_STORE_TOKEN_MAX_DAYS`.
-- The Store accepts the same cartridge id and version twice. The kit sends one bundle per id
-  and version.
+- API tokens have no expiry, and the Store accepts the same cartridge id and version twice
+  (both still true in the pinned `2d1e44c`). The kit refuses tokens older than
+  `PRG32_STORE_TOKEN_MAX_DAYS` and sends one bundle per id and version; the Store side is
+  proposed in §6.4.
 - `POST /api/publish/bundle` asks only for a signed-in user, not the publisher role, and the
   submission does not record who sent it. The kit's publisher check is what stops a student;
   `tests/test_sso_live.py::test_store_bundle_upload_checks_sign_in_only` fails when the Store
   changes this, so the record can be updated.
 
-### 6.2 USB install on the ESP32-P4 DEV-KIT (patch)
+### 6.3 USB install on the ESP32-P4 DEV-KIT (patch)
 
 **Problem.** `static/js/prg32_usb_protocol.js`, which the kit and the Store share byte for byte,
 offered only the ESP32-C6's USB Serial/JTAG (`303a:1001`) in the port chooser. The ESP32-P4
@@ -353,3 +355,50 @@ fails against a Store checkout without it.
 **Proof (2026-12-08, macOS, Python 3.15):** a clean clone of CartridgeStore `3e7d411` with the
 patch: `tests/test_usb_install.py` and `tests/test_usb_install_browser.py` (real Chromium,
 `PRG32_REQUIRE_BROWSER=1`) 11 passed; the whole suite 146 passed. Not tried on a board.
+
+### 6.4 One set of files per version, and API tokens that expire (patch)
+
+**Problem** (contract `versioning.known_store_gap` and `tokens.known_store_gap`, still true in
+`2d1e44c`): the Store accepts a second pending submission with the same id and version, and
+approving it replaces that version's published files; its API tokens never expire.
+
+**Patch.** [`cartridge-store-versions-and-tokens.patch`](cartridge-store-versions-and-tokens.patch),
+against CartridgeStore `development` `2d1e44c` (`git am`), does what the contract's two
+`store_proposal` entries ask:
+
+- **Versions.** A submission records a digest of what was uploaded (each architecture's
+  cartridge file, which carries the metadata, and the preview; repacking the zip does not
+  change it). For an id and version already published or pending, the same files answer `200`
+  with `"duplicate": true` and the earlier submission (nothing stored); other files answer `409`
+  with `"code": "duplicate_version"`. Rejected submissions do not count; a version published
+  without a submission takes no upload; an editor cannot verify a pending duplicate of a
+  published version.
+- **Tokens.** `POST /auth/tokens` takes `expires_in_days` (1 to 365, default 180); the answer
+  and `GET /auth/tokens` give `expires_at`. An expired token gets `401`, `"code":
+  "token_expired"`, `API token has expired` (the text the kit's contract rule matches). Tokens
+  made before the upgrade get 180 days from it.
+- 14 Store tests (`tests/test_versions_and_token_expiry.py`) and `docs/api.md`.
+
+**Kit side.** `tests/test_store_live.py` probes the duplicate rule with a bundle the Store sees
+as different (another title) and reads the token expiry the contract records, so both tests
+pass against the pinned Store and flag the change against a patched one.
+
+**Proof (2026-12-10, macOS, Python 3.15, fresh clones of the canonical Store):**
+
+| Store | Store's own tests | Kit's Store suite* |
+|---|---|---|
+| `2d1e44c` (the pin), contract as committed | 150 passed, 1 skipped | 96 passed |
+| `2d1e44c` + this patch, contract as committed | 164 passed, 1 skipped | 94 passed, 2 failed: the duplicate and token tests saying the Store changed |
+| `2d1e44c` + this patch, contract after the merge† | — | 96 passed |
+
+\* `tests/test_store_contract.py`, `test_store_live.py`, `test_sso_with_cartridge_store.py`,
+`test_sso_live.py`, `test_sso.py`, `test_publish_authorization.py`, `test_usb_deploy.py` with
+`PRG32_REQUIRE_STORE=1 PRG32_LIVE_STORE=local`. † `versioning.duplicate_identity_version`
+`store_refuses_duplicate` and `tokens.expiry` set to the new lifetime.
+
+**When it lands upstream:** pin the merged commit (`store_reference.checked_against`), set
+`versioning.duplicate_identity_version` to `store_refuses_duplicate` and `tokens.expiry` to the
+lifetime, drop the two `known_store_gap` notes and the `"proposed"` marks on the
+`token_expired` and `duplicate_version` error rules, regenerate `tests/fixtures/contract/`,
+and run the suite above. The kit's own token age limit and one-bundle-per-version rule stay.
+
