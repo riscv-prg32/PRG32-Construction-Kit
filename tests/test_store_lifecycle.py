@@ -134,9 +134,11 @@ def test_the_contract_only_grew():
     assert contract["contract"] == "prg32-store-contract-1"
     assert V1_KEYS <= set(contract)
     assert V1_ERROR_CODES <= {rule["code"] for rule in contract["errors"]}
-    assert contract["versioning"]["duplicate_identity_version"] == "store_accepts_duplicate_pending"
-    assert contract["tokens"]["expiry"] == "none"
-    # Proposed codes are classified when a newer Store sends them; old answers keep their codes.
+    # The Store adopted both proposals in CartridgeStore#35 (75cc443); the contract records it.
+    assert contract["versioning"]["duplicate_identity_version"] == "store_refuses_duplicate"
+    assert contract["tokens"]["expiry"] != "none"
+    assert not any(rule.get("proposed") for rule in contract["errors"])
+    # The Store's codes are classified; older Stores' answers keep their codes.
     assert store_contract.classify(401, "token_expired")["code"] == "token_expired"
     assert store_contract.classify(401, "bad token")["code"] == "unauthorized"
     assert store_contract.classify(409)["code"] == "duplicate_version"

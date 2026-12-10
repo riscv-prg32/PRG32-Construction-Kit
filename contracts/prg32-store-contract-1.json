@@ -2,8 +2,8 @@
   "contract": "prg32-store-contract-1",
   "description": "What a PRG32 Store bundle is, what the Cartridge Store accepts, and what its refusals mean. One file for the kit and the Store (docs/store_contract.md).",
   "store_reference": {
-    "repository": "riscv-prg32/CartridgeStore",
-    "checked_against": "2d1e44c8e707c22dbdcb14a204e3148780248c5e",
+    "repository": "riscv-prg32/PRG32-CartridgeStore",
+    "checked_against": "75cc443913956063e1b0c633ad5ede611e340b6b",
     "code": [
       "cartridge_store/app.py::_prepare_bundle",
       "cartridge_store/prg32_format.py::validate_metadata",
@@ -146,10 +146,9 @@
   },
   "versioning": {
     "kit_rule": "The kit's manifest version is 0.1.<project version>: every saved change gives a new version, and an unchanged project republishes the same one.",
-    "duplicate_identity_version": "store_accepts_duplicate_pending",
-    "known_store_gap": "The Cartridge Store (820f74b, still in 2d1e44c) accepts a second pending submission with the same id and version; approving it replaces that version's published files. The kit never sends the same id/version twice from one review (publish attempts are idempotent by digest) and asks the Store to refuse duplicates (proposal in docs/store_contract.md).",
+    "duplicate_identity_version": "store_refuses_duplicate",
     "kit_duplicate_rule": "The kit sends one bundle per cartridge id and version to a Store: the same files again answer with the first result (nothing is uploaded), different files are refused with version_already_published until the project is saved (a new version).",
-    "store_proposal": "CartridgeStore refuses an upload whose id/version is already published or pending with a different bundle digest (409, code duplicate_version) and accepts the same digest again idempotently. Until then this section's duplicate_identity_version stays store_accepts_duplicate_pending."
+    "store_rule": "Since CartridgeStore#35 (75cc443) the Store refuses an upload whose id/version is already published or pending with other files (409, code duplicate_version) and answers the same files again with the earlier submission (200, duplicate: true). Before it (820f74b to 2d1e44c) it accepted a second pending submission and an approval replaced the published files; the kit's one-bundle-per-version rule stays for such Stores."
   },
   "publish": {
     "endpoint": "POST /api/publish/bundle",
@@ -176,16 +175,14 @@
       "status": 401,
       "match": "token_expired|token has expired|expired token",
       "retryable": false,
-      "student_message": "The Store token has expired. Ask your teacher to make a new one for the publish profile.",
-      "proposed": true
+      "student_message": "The Store token has expired. Ask your teacher to make a new one for the publish profile."
     },
     {
       "code": "duplicate_version",
       "status": 409,
       "match": null,
       "retryable": false,
-      "student_message": "The Store already has this version with different files. Save the project (a new version), compile again, then publish.",
-      "proposed": true
+      "student_message": "The Store already has this version with different files. Save the project (a new version), compile again, then publish."
     },
     {
       "code": "unauthorized",
@@ -296,14 +293,13 @@
   "tokens": {
     "create": "POST /auth/tokens (signed in) answers {id, token}; the token is shown once",
     "revoke": "DELETE /auth/tokens/<id>; a revoked token is refused with 401 at once",
-    "expiry": "none",
-    "known_store_gap": "Cartridge Store (820f74b, still in 2d1e44c) API tokens never expire; a teacher revokes them by hand. The kit stores the token write-only in the publish profile and never logs it.",
+    "expiry": "180 days by default, at most 365 (expires_in_days)",
     "kit_rotation": {
       "setting": "PRG32_STORE_TOKEN_MAX_DAYS",
       "default_days": 180,
       "rule": "The kit records when a publish profile's token was put in and refuses to use it after this many days (token_too_old); a teacher makes a new token in the Store and revokes the old one."
     },
-    "store_proposal": "POST /auth/tokens accepts expires_in_days (default 180, at most 365); GET /auth/tokens shows expires_at; an expired token is refused with 401 and code token_expired, like a revoked one. Until then expiry stays none."
+    "store_rule": "Since CartridgeStore#35 (75cc443) POST /auth/tokens takes expires_in_days (1 to 365, default 180); GET /auth/tokens shows expires_at; an expired token is refused with 401, code token_expired, 'API token has expired'. Before it tokens never expired; the kit's token age limit (kit_rotation) stays for such Stores."
   },
   "publish_profile": {
     "fields": {

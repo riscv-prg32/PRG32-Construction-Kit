@@ -15,7 +15,7 @@ failing.
 | `versioning` | the kit's rule (`0.1.<project version>`) and how the Store treats a repeated id/version |
 | `publish` | `POST /api/publish/bundle`, the answer, and when a game becomes visible |
 | `errors` | every refusal as a stable code, a message a student can read, and whether trying again can help |
-| `tokens` | how Store tokens are made and revoked, and that they do not expire |
+| `tokens` | how Store tokens are made, revoked and expire |
 | `cartridge_artifact_metadata` | what the kit records about each PRG32 cartridge it builds |
 
 `store_reference.checked_against` names the CartridgeStore commit the contract was
@@ -35,8 +35,9 @@ again; trying again never publishes twice.
   only after an editor verifies it.
 - Every saved change gives the game a new version (`0.1.7`, `0.1.8`, ...).
   Publishing an unchanged project again sends nothing new.
-- A Store token works until you revoke it in the Store (**tokens do not expire**).
-  Revoke the token of a publish profile you no longer use.
+- A Store token expires after the days chosen when it was made (180 by default, at
+  most 365), and the kit stops using a publish profile's token after
+  `PRG32_STORE_TOKEN_MAX_DAYS`. Revoke the token of a publish profile you no longer use.
 
 ## How it is checked
 
@@ -63,31 +64,31 @@ After changing the contract or the kit's manifest, regenerate the fixtures:
 python3 tools/build_contract_fixtures.py
 ```
 
-## Gaps in the Store today: what the kit does, and the proposal
+## Two former Store gaps, now closed in the Store
 
-1. **Repeated id/version.** The Store accepts a second pending submission with an id
-   and version it already has; approving it replaces that version's files.
+Both were closed by CartridgeStore#35 (`75cc443`, 2026-12-10), the revision the kit pins.
+The kit's own rules stay, so a Store older than that is still safe to publish to.
+
+1. **Repeated id/version.** The Store refuses an upload whose id and version it already has
+   (published or pending) with other files: `409`, code `duplicate_version`. The same
+   files again get the earlier submission back (`"duplicate": true`). Before, it accepted a
+   second pending submission, and approving it replaced that version's files.
    - *The kit:* sends one bundle per id and version to a Store. The same files again
      get the first answer and nothing is uploaded; other files are refused with
      `version_already_published` until the student saves (a new version).
      (`versioning.kit_duplicate_rule`)
-   - *Proposal for CartridgeStore:* refuse an upload whose id/version is already
-     published or pending with another bundle digest (`409`, code
-     `duplicate_version`), and accept the same digest again idempotently.
-2. **Tokens without expiry.**
+2. **Tokens without expiry.** The Store's tokens now expire (`expires_in_days`, default 180,
+   at most 365; the list shows `expires_at`). An expired token is refused with `401` and
+   code `token_expired`. Before, tokens never expired.
    - *The kit:* records when a publish profile's token was put in, shows the date it
      stops working (`token_expires_on`), and refuses it after
      `PRG32_STORE_TOKEN_MAX_DAYS` (default 180) with `token_too_old`. Rotation: make
      a new token in the Store, put it in the profile, revoke the old one in the Store.
      (`tokens.kit_rotation`)
-   - *Proposal for CartridgeStore:* `POST /auth/tokens` accepts `expires_in_days`
-     (default 180, at most 365); the token list shows `expires_at`; an expired token
-     is refused with `401` and code `token_expired`.
 
-Both proposed codes are already in the error catalogue (marked `"proposed": true`), so
-a Store that adopts them is understood without a new contract version. Every change to
-this file so far only added keys: `tests/test_store_lifecycle.py` checks that version 1
-keeps all its keys and codes.
+Both codes were in the error catalogue before the Store adopted them, so the change needed
+no new contract version. Every change to this file so far kept all its top-level keys and
+codes: `tests/test_store_lifecycle.py` checks that version 1 keeps them.
 
 The live suite asserts the Store's current behaviour against the contract, so when
 the Store changes, the suite fails and the contract is updated in the same change.

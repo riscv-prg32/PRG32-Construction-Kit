@@ -243,7 +243,7 @@ jobs:
       - name: Check out CartridgeStore
         uses: actions/checkout@v7
         with:
-          repository: riscv-prg32/CartridgeStore
+          repository: riscv-prg32/PRG32-CartridgeStore
           ref: ${{ steps.store.outputs.revision }}
           path: CartridgeStore
 

@@ -200,9 +200,9 @@ def _seconds_since(timestamp: str) -> float:
 def submitted_version(summary: dict[str, Any]) -> PublishAttempt | None:
     """An earlier accepted upload of this cartridge id and version to this Store, if any.
 
-    The Cartridge Store accepts the same id/version twice and an approval then replaces
-    the published files (contract versioning.known_store_gap), so the kit never sends a
-    second bundle for one id/version: the same files answer with the first result, other
+    A Cartridge Store older than CartridgeStore#35 accepts the same id/version twice and an
+    approval then replaces the published files (contract versioning.store_rule), so the kit
+    never sends a second bundle for one id/version: the same files answer with the first result, other
     files are refused (the student saves and compiles: a new version).
     """
     cartridge = summary.get("cartridge") or {}

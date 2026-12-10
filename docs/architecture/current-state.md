@@ -15,7 +15,7 @@ disagree with it. Audit scores belong to the auditor (`../../audit/`).
 | PRG32-Construction-Kit | `development` | `7a700ba` (audited); later work under Milestones | This repository. Flask + SQLAlchemy + Bootstrap + jQuery + Blockly + Monaco PWA, all served from `static/vendor/`. MIT. |
 | PRG32 | `main` | `79428bb` | SDK, firmware, `prg32` CLI, portable cartridge builder, ABI 1.17 (`prg32/abi/abi_generated.py`), the ESP32-C6, the ESP32-P4 and QEMU from one source. The kit's audio frame clock and fresh mixer are in it (`01663b7`). The buzzer retirement (riscv-prg32/PRG32#45) was closed without merging; `docs/upstream/` keeps it rebased onto `1fa8474` as a record. |
 | PRG32-QT | `main` | `8d1871c` | Qt host; its Qt-free `src/core` is compiled unchanged into the kit's browser runtime (`static/wasm/BUILD.json`), with its firmware audio port (`wasm/audio/` is the same, file for file) and its analog stick. ABI 1.17 since riscv-prg32/PRG32-QT#10. |
-| CartridgeStore | `development` | `2d1e44c` (`main` `5706e10`), the kit's pin and CI's | Store, accounts, `/api/publish/bundle` (pending review). `sso_protocol.py` and `prg32_usb_protocol.js` identical to the kit's. The shared username is in the Store since CartridgeStore#34 (`2d1e44c`). |
+| PRG32-CartridgeStore (named CartridgeStore before 2026-12-10) | `development` | `75cc443` (`main` `5706e10`), the kit's pin and CI's | Store, accounts, `/api/publish/bundle` (pending review). `sso_protocol.py` and `prg32_usb_protocol.js` identical to the kit's. The shared username is in the Store since CartridgeStore#34 (`2d1e44c`). |
 | PRG32-iOS | `main` | `547fa45` (read 2026-10-18, not checked out here) | Private. Imports cartridges with a SwiftUI file importer; no URL scheme, no debugger. |
 
 ## Milestones

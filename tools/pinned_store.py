@@ -1,9 +1,10 @@
 """The CartridgeStore the kit's cross-repository tests talk to (docs/upstream/README.md §6.1).
 
 The kit and the Store share one account username; the Store keeps its pseudonymous public
-handle apart. That contract is in the canonical Store since riscv-prg32/CartridgeStore#34
-(``2d1e44c``), the revision the kit pins in ``contracts/prg32-store-contract-1.json``
-(``store_reference.checked_against``, which CI's Store job checks out).
+handle apart. That contract is in the canonical Store (riscv-prg32/PRG32-CartridgeStore, named
+CartridgeStore before 2026-12-10) since #34 (``2d1e44c``). The kit pins the revision in
+``contracts/prg32-store-contract-1.json`` (``store_reference.checked_against``, now ``75cc443``,
+which CI's Store job checks out).
 
 ``store_source()`` decides, in this order:
 

@@ -291,8 +291,8 @@ def test_the_store_going_away_is_retryable_and_the_retry_publishes_once(kit, sto
 
 
 def test_store_token_expiry_is_what_the_contract_records(store):
-    """Recorded, not wished for: CartridgeStore API tokens do not expire up to the pinned 2d1e44c
-    (contract tokens.expiry "none", a known gap); a Store that expires them lists expires_at."""
+    """Recorded: CartridgeStore API tokens expire since #35 (the pinned 75cc443) and list
+    expires_at; before it they never expired (contract tokens.expiry "none")."""
     answer = store.editor.get(STORE + "/auth/tokens", timeout=10).json()
     tokens = answer.get("tokens", [])
     expires = store_contract.contract()["tokens"]["expiry"] != "none"

@@ -4,7 +4,7 @@ The kit never changes the PRG32 SDK, PRG32-QT or the Cartridge Store. When kit w
 something one of them should change, it is written here. If the kit could prove the change,
 it is a patch, built and tested against a copy of that repository.
 
-**Where the proposals stand (2026-12-10).** The kit follows PRG32 `main` `79428bb` (ABI 1.17) and
+**Where the proposals stand (2026-12-10).** The Store repository is now riscv-prg32/PRG32-CartridgeStore; links below use its old name, which GitHub redirects. The kit follows PRG32 `main` `79428bb` (ABI 1.17) and
 PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/wasm/BUILD.json`).
 
 | Proposal | Pull request | State |
@@ -15,7 +15,7 @@ PRG32-QT `main` `8d1871c` (ABI 1.17, riscv-prg32/PRG32-QT#10 merged; `static/was
 | §3 PRG32 SDK audio frame clock and fresh mixer | [riscv-prg32/PRG32#46](https://github.com/riscv-prg32/PRG32/pull/46) | the pull request was closed, but its commit is **in `main`** (`01663b7`), with later fixes by upstream (`1fa8474`) |
 | §6.1 Cartridge Store shares the account username with the kit | [riscv-prg32/CartridgeStore#34](https://github.com/riscv-prg32/CartridgeStore/pull/34) | **merged** into `development` (`2d1e44c`, 2026-12-09); the kit pins it and its patch is retired |
 | §6.3 Cartridge Store installs over USB on the ESP32-P4 DEV-KIT (`cartridge-store-usb-esp32p4.patch`) | [riscv-prg32/CartridgeStore#33](https://github.com/riscv-prg32/CartridgeStore/pull/33) | **merged** into `development` (`05988ea`); not yet in `main` |
-| §6.4 Cartridge Store refuses a second set of files for a version, and expires API tokens (`cartridge-store-versions-and-tokens.patch`) | [riscv-prg32/CartridgeStore#35](https://github.com/riscv-prg32/CartridgeStore/pull/35) | **open** (2026-12-10), into `development` `2d1e44c` |
+| §6.4 Cartridge Store refuses a second set of files for a version, and expires API tokens | [riscv-prg32/CartridgeStore#35](https://github.com/riscv-prg32/CartridgeStore/pull/35) | **merged** into `development` (`75cc443`, 2026-12-10); the kit pins it and its patch is retired |
 
 The kit keeps refusing the buzzer on its own side whatever the SDK does (ADR-0021,
 `tests/test_no_buzzer.py`). The §1 and §3 patch files stay here unchanged: the evidence recorded
@@ -329,10 +329,9 @@ there, proven by `tests/test_store_live.py`.
 
 ### 6.2 Other records
 
-- API tokens have no expiry, and the Store accepts the same cartridge id and version twice
-  (both still true in the pinned `2d1e44c`). The kit refuses tokens older than
-  `PRG32_STORE_TOKEN_MAX_DAYS` and sends one bundle per id and version; the Store side is
-  proposed in §6.4.
+- API tokens had no expiry, and the Store accepted the same cartridge id and version twice,
+  up to `2d1e44c`; both are closed since §6.4 (`75cc443`). The kit keeps refusing tokens
+  older than `PRG32_STORE_TOKEN_MAX_DAYS` and sending one bundle per id and version.
 - `POST /api/publish/bundle` asks only for a signed-in user, not the publisher role, and the
   submission does not record who sent it. The kit's publisher check is what stops a student;
   `tests/test_sso_live.py::test_store_bundle_upload_checks_sign_in_only` fails when the Store
@@ -356,16 +355,21 @@ fails against a Store checkout without it.
 patch: `tests/test_usb_install.py` and `tests/test_usb_install_browser.py` (real Chromium,
 `PRG32_REQUIRE_BROWSER=1`) 11 passed; the whole suite 146 passed. Not tried on a board.
 
-### 6.4 One set of files per version, and API tokens that expire (patch)
+### 6.4 One set of files per version, and API tokens that expire (merged)
 
-Proposed as [riscv-prg32/CartridgeStore#35](https://github.com/riscv-prg32/CartridgeStore/pull/35) (open).
+**Merged** as [riscv-prg32/CartridgeStore#35](https://github.com/riscv-prg32/CartridgeStore/pull/35)
+(`75cc443`, 2026-12-10), with one upstream follow-up (`c4f006b`: an invalid lifetime answers a fixed
+message). The kit pins `75cc443`, the contract records the new behaviour (`store_refuses_duplicate`,
+the token lifetime, no `"proposed"` marks, `store_rule` in place of the two gap notes), and the
+kit's Store suite passes against it unpatched: 102 passed (2026-12-10). The patch file is
+removed; what follows describes it as proposed. The Store repository is now
+**riscv-prg32/PRG32-CartridgeStore**; the contract and CI's checkout use that name.
 
 **Problem** (contract `versioning.known_store_gap` and `tokens.known_store_gap`, still true in
 `2d1e44c`): the Store accepts a second pending submission with the same id and version, and
 approving it replaces that version's published files; its API tokens never expire.
 
-**Patch.** [`cartridge-store-versions-and-tokens.patch`](cartridge-store-versions-and-tokens.patch),
-against CartridgeStore `development` `2d1e44c` (`git am`), does what the contract's two
+**Patch** (`cartridge-store-versions-and-tokens.patch`, removed after the merge), against CartridgeStore `development` `2d1e44c` (`git am`), does what the contract's two
 `store_proposal` entries ask:
 
 - **Versions.** A submission records a digest of what was uploaded (each architecture's
