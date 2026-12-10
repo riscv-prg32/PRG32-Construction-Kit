@@ -140,8 +140,9 @@ def test_scenario_d_block_and_source_debugging(browser, debug_kit):  # noqa: F81
 def test_without_debug_information_the_address_debugger_remains(browser, debug_kit):  # noqa: F811
     context = browser.new_context()
     page = open_player(context, debug_kit, debug_kit["plain"])
-    wait_until(page, "!document.getElementById('srcDebugNote').hidden")
-    assert "without debug information" in page.inner_text("#srcDebugNote")
+    # The page shows the note at once with the general text; the server's answer then names why.
+    wait_until(page, "document.getElementById('srcDebugNote').textContent.includes('without debug information')")
+    assert not page.is_hidden("#srcDebugNote")
     assert page.is_hidden("#srcDebug")
     page.click("#dbgEnable")
     page.click("#dbgStep")
