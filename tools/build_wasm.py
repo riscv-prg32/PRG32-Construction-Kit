@@ -9,7 +9,7 @@ compiled straight from PRG32-QT's src/core, unchanged (see wasm/CMakeLists.txt),
 interface in wasm/prg32_core_api.cpp and the audio port in wasm/audio/. The result is written to
 
     static/wasm/prg32-core.js     JavaScript loader (createPrg32Core)
-    static/wasm/prg32-core.wasm   the core: RV32IMAC interpreter + PRG32 ABI 1.17
+    static/wasm/prg32-core.wasm   the core: RV32IMAC interpreter + PRG32 ABI 1.18
     static/wasm/BUILD.json        what it was built from, with SHA-256 fingerprints
 
 With --check nothing is copied: the script only says whether static/wasm

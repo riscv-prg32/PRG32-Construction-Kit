@@ -22,7 +22,7 @@ unless you ask for a full erase.
    DEV-KIT, into its **USB-UART** connector (the other USB port is for gamepads). Close the
    Deploy page and any serial monitor: only one program can use the board.
 2. Open **Firmware**. Choose a **release**: the newest is first, with the cartridge ABI it runs
-   (for example ABI 1.17). Cartridges built for another ABI may stop running after the update.
+   (for example ABI 1.18). Cartridges built for another ABI may stop running after the update.
 3. Choose the **pin profile** that matches how your board is wired (`breadboard1`,
    `breadboard2`, `pcb1`, `prg32-pad` on the ESP32-C6, `p4devkit1` on the ESP32-P4; each shows
    its chip and a description). None is chosen for you. If you are not

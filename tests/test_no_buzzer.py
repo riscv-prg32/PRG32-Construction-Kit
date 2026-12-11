@@ -120,8 +120,8 @@ def test_a_project_using_it_cannot_be_compiled(client):
 
 
 def test_the_index_builder_skips_retired_abi_slots(tmp_path):
-    """The proposed SDK change (docs/upstream/prg32-sdk-retire-buzzer.patch) keeps the buzzer's ABI slots
-    but without a name (None) and marks them "retired": the language index must not offer them."""
+    """The SDK since ABI 1.18 (PRG32#61) keeps the buzzer's ABI slots but without a name (None) and
+    marks them "retired": the language index must not offer them."""
     import json
     import sys
 

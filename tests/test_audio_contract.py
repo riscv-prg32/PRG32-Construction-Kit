@@ -103,6 +103,9 @@ def test_tracker_and_block_limits(sdk):
 
 def test_abi_indices(sdk):
     abi = sdk["abi"]
-    for group in (CONTRACT["abi"]["portable_table_indices"], CONTRACT["legacy_buzzer"]["portable_table_indices"]):
-        for name, index in group.items():
-            assert re.search(rf"PRG32_ABI_FN_{name.upper()} = {index},", abi), name
+    for name, index in CONTRACT["abi"]["portable_table_indices"].items():
+        assert re.search(rf"PRG32_ABI_FN_{name.upper()} = {index},", abi), name
+    # ABI 1.18 retired the buzzer: its slots keep their indices but no longer their names.
+    for name, index in CONTRACT["legacy_buzzer"]["portable_table_indices"].items():
+        assert re.search(rf"PRG32_ABI_FN_RETIRED_{index} = {index},", abi), name
+        assert f"PRG32_ABI_FN_{name.upper()}" not in abi, name

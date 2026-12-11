@@ -2,13 +2,13 @@
   "schema": "prg32-kit-wasm-build-1",
   "core": {
     "repository": "https://github.com/riscv-prg32/PRG32-QT",
-    "revision": "8d1871c3b2aec8efcbd5ef58796ee4a87f031f42",
+    "revision": "3b30c806a2adb7ee81b7c4640e0444daca9663ca",
     "version": "0.4.1",
     "license": "MIT"
   },
   "audio": {
     "repository": "https://github.com/riscv-prg32/PRG32",
-    "revision": "79428bb52853ee7a5296c8b1eea1cf2517a73e3b",
+    "revision": "b5a0cfe47a9a3d71643a63accfcc187a920b977f",
     "sources": "components/prg32_audio (audio.c, audio_assets.c, audio_mixer.c, audio_synth.c, audio_tracker.c)",
     "license": "MIT"
   },
@@ -24,8 +24,8 @@
       "bytes": 15933
     },
     "prg32-core.wasm": {
-      "sha256": "85c11fb52140e42fde55178e57db067c1c16308e568ffd7f342e6b9d8aa2893b",
-      "bytes": 183598
+      "sha256": "30ced27bb7f4a92a5188f0cb8bc4a1c2e45e5c77a3005a952bfe818d56f0244e",
+      "bytes": 182727
     }
   }
 }

@@ -6,7 +6,7 @@
  ],
  "functions": [],
  "globals": [],
- "image_size": 2752,
+ "image_size": 3384,
  "lines": [
   [
    1082130432,
@@ -3627,43 +3627,31 @@
    1
   ],
   [
-   1082133092,
+   1082133098,
    1,
    877,
    1
   ],
   [
-   1082133094,
+   1082133102,
    1,
    878,
    1
   ],
   [
-   1082133102,
+   1082133106,
    1,
    879,
    1
   ],
   [
-   1082133106,
-   1,
-   880,
-   1
-  ],
-  [
-   1082133114,
-   1,
-   881,
-   1
-  ],
-  [
-   1082133116,
+   1082133108,
    1,
    882,
    1
   ],
   [
-   1082133118,
+   1082133116,
    1,
    883,
    1
@@ -3671,89 +3659,77 @@
   [
    1082133120,
    1,
-   886,
-   1
-  ],
-  [
-   1082133122,
-   1,
-   887,
+   884,
    1
   ],
   [
    1082133124,
    1,
+   885,
+   1
+  ],
+  [
+   1082133126,
+   1,
    888,
    1
   ],
   [
-   1082133132,
+   1082133134,
    1,
    889,
    1
   ],
   [
-   1082133136,
+   1082133138,
    1,
    890,
    1
   ],
   [
-   1082133144,
+   1082133142,
    1,
    891,
    1
   ],
   [
-   1082133146,
+   1082133144,
    1,
-   892,
-   1
-  ],
-  [
-   1082133148,
-   1,
-   893,
-   1
-  ],
-  [
-   1082133150,
-   1,
-   896,
+   894,
    1
   ],
   [
    1082133152,
    1,
-   897,
+   895,
    1
   ],
   [
-   1082133154,
+   1082133156,
    1,
-   898,
+   896,
+   1
+  ],
+  [
+   1082133160,
+   1,
+   897,
    1
   ],
   [
    1082133162,
    1,
-   899,
-   1
-  ],
-  [
-   1082133166,
-   1,
    900,
    1
   ],
   [
-   1082133174,
+   1082133170,
    1,
    901,
    1
   ],
   [
-   1082133176,
+   1082133174,
    1,
    902,
    1
@@ -3766,6 +3742,870 @@
   ],
   [
    1082133180,
+   1,
+   906,
+   1
+  ],
+  [
+   1082133188,
+   1,
+   907,
+   1
+  ],
+  [
+   1082133192,
+   1,
+   908,
+   1
+  ],
+  [
+   1082133196,
+   1,
+   909,
+   1
+  ],
+  [
+   1082133198,
+   1,
+   912,
+   1
+  ],
+  [
+   1082133206,
+   1,
+   913,
+   1
+  ],
+  [
+   1082133210,
+   1,
+   914,
+   1
+  ],
+  [
+   1082133214,
+   1,
+   915,
+   1
+  ],
+  [
+   1082133216,
+   1,
+   918,
+   1
+  ],
+  [
+   1082133224,
+   1,
+   919,
+   1
+  ],
+  [
+   1082133228,
+   1,
+   920,
+   1
+  ],
+  [
+   1082133232,
+   1,
+   921,
+   1
+  ],
+  [
+   1082133234,
+   1,
+   924,
+   1
+  ],
+  [
+   1082133242,
+   1,
+   925,
+   1
+  ],
+  [
+   1082133246,
+   1,
+   926,
+   1
+  ],
+  [
+   1082133250,
+   1,
+   927,
+   1
+  ],
+  [
+   1082133252,
+   1,
+   930,
+   1
+  ],
+  [
+   1082133260,
+   1,
+   931,
+   1
+  ],
+  [
+   1082133264,
+   1,
+   932,
+   1
+  ],
+  [
+   1082133268,
+   1,
+   933,
+   1
+  ],
+  [
+   1082133270,
+   1,
+   936,
+   1
+  ],
+  [
+   1082133278,
+   1,
+   937,
+   1
+  ],
+  [
+   1082133282,
+   1,
+   938,
+   1
+  ],
+  [
+   1082133286,
+   1,
+   939,
+   1
+  ],
+  [
+   1082133288,
+   1,
+   942,
+   1
+  ],
+  [
+   1082133296,
+   1,
+   943,
+   1
+  ],
+  [
+   1082133300,
+   1,
+   944,
+   1
+  ],
+  [
+   1082133304,
+   1,
+   945,
+   1
+  ],
+  [
+   1082133306,
+   1,
+   948,
+   1
+  ],
+  [
+   1082133314,
+   1,
+   949,
+   1
+  ],
+  [
+   1082133318,
+   1,
+   950,
+   1
+  ],
+  [
+   1082133322,
+   1,
+   951,
+   1
+  ],
+  [
+   1082133324,
+   1,
+   954,
+   1
+  ],
+  [
+   1082133332,
+   1,
+   955,
+   1
+  ],
+  [
+   1082133336,
+   1,
+   956,
+   1
+  ],
+  [
+   1082133340,
+   1,
+   957,
+   1
+  ],
+  [
+   1082133342,
+   1,
+   960,
+   1
+  ],
+  [
+   1082133350,
+   1,
+   961,
+   1
+  ],
+  [
+   1082133354,
+   1,
+   962,
+   1
+  ],
+  [
+   1082133358,
+   1,
+   963,
+   1
+  ],
+  [
+   1082133360,
+   1,
+   966,
+   1
+  ],
+  [
+   1082133368,
+   1,
+   967,
+   1
+  ],
+  [
+   1082133372,
+   1,
+   968,
+   1
+  ],
+  [
+   1082133376,
+   1,
+   969,
+   1
+  ],
+  [
+   1082133378,
+   1,
+   972,
+   1
+  ],
+  [
+   1082133386,
+   1,
+   973,
+   1
+  ],
+  [
+   1082133390,
+   1,
+   974,
+   1
+  ],
+  [
+   1082133394,
+   1,
+   975,
+   1
+  ],
+  [
+   1082133396,
+   1,
+   978,
+   1
+  ],
+  [
+   1082133404,
+   1,
+   979,
+   1
+  ],
+  [
+   1082133408,
+   1,
+   980,
+   1
+  ],
+  [
+   1082133412,
+   1,
+   981,
+   1
+  ],
+  [
+   1082133414,
+   1,
+   984,
+   1
+  ],
+  [
+   1082133422,
+   1,
+   985,
+   1
+  ],
+  [
+   1082133426,
+   1,
+   986,
+   1
+  ],
+  [
+   1082133430,
+   1,
+   987,
+   1
+  ],
+  [
+   1082133432,
+   1,
+   990,
+   1
+  ],
+  [
+   1082133440,
+   1,
+   991,
+   1
+  ],
+  [
+   1082133444,
+   1,
+   992,
+   1
+  ],
+  [
+   1082133448,
+   1,
+   993,
+   1
+  ],
+  [
+   1082133450,
+   1,
+   996,
+   1
+  ],
+  [
+   1082133458,
+   1,
+   997,
+   1
+  ],
+  [
+   1082133462,
+   1,
+   998,
+   1
+  ],
+  [
+   1082133466,
+   1,
+   999,
+   1
+  ],
+  [
+   1082133468,
+   1,
+   1002,
+   1
+  ],
+  [
+   1082133476,
+   1,
+   1003,
+   1
+  ],
+  [
+   1082133480,
+   1,
+   1004,
+   1
+  ],
+  [
+   1082133484,
+   1,
+   1005,
+   1
+  ],
+  [
+   1082133486,
+   1,
+   1008,
+   1
+  ],
+  [
+   1082133494,
+   1,
+   1009,
+   1
+  ],
+  [
+   1082133498,
+   1,
+   1010,
+   1
+  ],
+  [
+   1082133502,
+   1,
+   1011,
+   1
+  ],
+  [
+   1082133504,
+   1,
+   1014,
+   1
+  ],
+  [
+   1082133512,
+   1,
+   1015,
+   1
+  ],
+  [
+   1082133516,
+   1,
+   1016,
+   1
+  ],
+  [
+   1082133520,
+   1,
+   1017,
+   1
+  ],
+  [
+   1082133522,
+   1,
+   1020,
+   1
+  ],
+  [
+   1082133530,
+   1,
+   1021,
+   1
+  ],
+  [
+   1082133534,
+   1,
+   1022,
+   1
+  ],
+  [
+   1082133538,
+   1,
+   1023,
+   1
+  ],
+  [
+   1082133540,
+   1,
+   1026,
+   1
+  ],
+  [
+   1082133548,
+   1,
+   1027,
+   1
+  ],
+  [
+   1082133552,
+   1,
+   1028,
+   1
+  ],
+  [
+   1082133556,
+   1,
+   1029,
+   1
+  ],
+  [
+   1082133558,
+   1,
+   1032,
+   1
+  ],
+  [
+   1082133566,
+   1,
+   1033,
+   1
+  ],
+  [
+   1082133570,
+   1,
+   1034,
+   1
+  ],
+  [
+   1082133574,
+   1,
+   1035,
+   1
+  ],
+  [
+   1082133576,
+   1,
+   1038,
+   1
+  ],
+  [
+   1082133584,
+   1,
+   1039,
+   1
+  ],
+  [
+   1082133588,
+   1,
+   1040,
+   1
+  ],
+  [
+   1082133592,
+   1,
+   1041,
+   1
+  ],
+  [
+   1082133594,
+   1,
+   1044,
+   1
+  ],
+  [
+   1082133602,
+   1,
+   1045,
+   1
+  ],
+  [
+   1082133606,
+   1,
+   1046,
+   1
+  ],
+  [
+   1082133610,
+   1,
+   1047,
+   1
+  ],
+  [
+   1082133612,
+   1,
+   1050,
+   1
+  ],
+  [
+   1082133620,
+   1,
+   1051,
+   1
+  ],
+  [
+   1082133624,
+   1,
+   1052,
+   1
+  ],
+  [
+   1082133628,
+   1,
+   1053,
+   1
+  ],
+  [
+   1082133630,
+   1,
+   1056,
+   1
+  ],
+  [
+   1082133638,
+   1,
+   1057,
+   1
+  ],
+  [
+   1082133642,
+   1,
+   1058,
+   1
+  ],
+  [
+   1082133646,
+   1,
+   1059,
+   1
+  ],
+  [
+   1082133648,
+   1,
+   1062,
+   1
+  ],
+  [
+   1082133656,
+   1,
+   1063,
+   1
+  ],
+  [
+   1082133660,
+   1,
+   1064,
+   1
+  ],
+  [
+   1082133664,
+   1,
+   1065,
+   1
+  ],
+  [
+   1082133666,
+   1,
+   1068,
+   1
+  ],
+  [
+   1082133674,
+   1,
+   1069,
+   1
+  ],
+  [
+   1082133678,
+   1,
+   1070,
+   1
+  ],
+  [
+   1082133682,
+   1,
+   1071,
+   1
+  ],
+  [
+   1082133684,
+   1,
+   1074,
+   1
+  ],
+  [
+   1082133692,
+   1,
+   1075,
+   1
+  ],
+  [
+   1082133696,
+   1,
+   1076,
+   1
+  ],
+  [
+   1082133700,
+   1,
+   1077,
+   1
+  ],
+  [
+   1082133702,
+   1,
+   1080,
+   1
+  ],
+  [
+   1082133710,
+   1,
+   1081,
+   1
+  ],
+  [
+   1082133714,
+   1,
+   1082,
+   1
+  ],
+  [
+   1082133718,
+   1,
+   1083,
+   1
+  ],
+  [
+   1082133720,
+   1,
+   1086,
+   1
+  ],
+  [
+   1082133722,
+   1,
+   1087,
+   1
+  ],
+  [
+   1082133724,
+   1,
+   1088,
+   1
+  ],
+  [
+   1082133732,
+   1,
+   1089,
+   1
+  ],
+  [
+   1082133736,
+   1,
+   1090,
+   1
+  ],
+  [
+   1082133744,
+   1,
+   1091,
+   1
+  ],
+  [
+   1082133746,
+   1,
+   1092,
+   1
+  ],
+  [
+   1082133748,
+   1,
+   1093,
+   1
+  ],
+  [
+   1082133750,
+   1,
+   1096,
+   1
+  ],
+  [
+   1082133752,
+   1,
+   1097,
+   1
+  ],
+  [
+   1082133754,
+   1,
+   1098,
+   1
+  ],
+  [
+   1082133762,
+   1,
+   1099,
+   1
+  ],
+  [
+   1082133766,
+   1,
+   1100,
+   1
+  ],
+  [
+   1082133774,
+   1,
+   1101,
+   1
+  ],
+  [
+   1082133776,
+   1,
+   1102,
+   1
+  ],
+  [
+   1082133778,
+   1,
+   1103,
+   1
+  ],
+  [
+   1082133780,
+   1,
+   1106,
+   1
+  ],
+  [
+   1082133782,
+   1,
+   1107,
+   1
+  ],
+  [
+   1082133784,
+   1,
+   1108,
+   1
+  ],
+  [
+   1082133792,
+   1,
+   1109,
+   1
+  ],
+  [
+   1082133796,
+   1,
+   1110,
+   1
+  ],
+  [
+   1082133804,
+   1,
+   1111,
+   1
+  ],
+  [
+   1082133806,
+   1,
+   1112,
+   1
+  ],
+  [
+   1082133808,
+   1,
+   1113,
+   1
+  ],
+  [
+   1082133810,
    -1,
    0,
    0
@@ -3838,875 +4678,1085 @@
   {
    "address": 1082130588,
    "kind": "label",
-   "name": "prg32_buzzer_tone",
+   "name": "prg32_audio_note",
    "size": 0
   },
   {
    "address": 1082130606,
    "kind": "label",
-   "name": "prg32_audio_note",
+   "name": "prg32_audio_init",
    "size": 0
   },
   {
    "address": 1082130624,
    "kind": "label",
-   "name": "prg32_buzzer_play_notes",
+   "name": "prg32_audio_shutdown",
    "size": 0
   },
   {
    "address": 1082130642,
    "kind": "label",
-   "name": "prg32_buzzer_sample_u8",
+   "name": "prg32_audio_get_mode",
    "size": 0
   },
   {
    "address": 1082130660,
    "kind": "label",
-   "name": "prg32_audio_init",
+   "name": "prg32_audio_play_sample",
    "size": 0
   },
   {
    "address": 1082130678,
    "kind": "label",
-   "name": "prg32_audio_shutdown",
+   "name": "prg32_audio_play_sample_pan",
    "size": 0
   },
   {
    "address": 1082130696,
    "kind": "label",
-   "name": "prg32_audio_get_mode",
+   "name": "prg32_audio_stop_channel",
    "size": 0
   },
   {
    "address": 1082130714,
    "kind": "label",
-   "name": "prg32_audio_play_sample",
+   "name": "prg32_audio_stop_all",
    "size": 0
   },
   {
    "address": 1082130732,
    "kind": "label",
-   "name": "prg32_audio_play_sample_pan",
+   "name": "prg32_audio_note_on",
    "size": 0
   },
   {
    "address": 1082130750,
    "kind": "label",
-   "name": "prg32_audio_stop_channel",
+   "name": "prg32_audio_note_on_pan",
    "size": 0
   },
   {
    "address": 1082130768,
    "kind": "label",
-   "name": "prg32_audio_stop_all",
+   "name": "prg32_audio_note_off",
    "size": 0
   },
   {
    "address": 1082130786,
    "kind": "label",
-   "name": "prg32_audio_note_on",
+   "name": "prg32_audio_notes",
    "size": 0
   },
   {
    "address": 1082130804,
    "kind": "label",
-   "name": "prg32_audio_note_on_pan",
+   "name": "prg32_audio_play_track",
    "size": 0
   },
   {
    "address": 1082130822,
    "kind": "label",
-   "name": "prg32_audio_note_off",
+   "name": "prg32_audio_stop_track",
    "size": 0
   },
   {
    "address": 1082130840,
    "kind": "label",
-   "name": "prg32_audio_notes",
+   "name": "prg32_audio_set_tempo",
    "size": 0
   },
   {
    "address": 1082130858,
    "kind": "label",
-   "name": "prg32_audio_play_track",
+   "name": "prg32_audio_set_master_volume",
    "size": 0
   },
   {
    "address": 1082130876,
    "kind": "label",
-   "name": "prg32_audio_stop_track",
+   "name": "prg32_audio_set_channel_volume",
    "size": 0
   },
   {
    "address": 1082130894,
    "kind": "label",
-   "name": "prg32_audio_set_tempo",
+   "name": "prg32_audio_set_channel_pan",
    "size": 0
   },
   {
    "address": 1082130912,
    "kind": "label",
-   "name": "prg32_audio_set_master_volume",
+   "name": "prg32_wifi_start_mode",
    "size": 0
   },
   {
    "address": 1082130930,
    "kind": "label",
-   "name": "prg32_audio_set_channel_volume",
+   "name": "prg32_wifi_current_mode",
    "size": 0
   },
   {
    "address": 1082130948,
    "kind": "label",
-   "name": "prg32_audio_set_channel_pan",
+   "name": "prg32_wifi_current_ip",
    "size": 0
   },
   {
    "address": 1082130966,
    "kind": "label",
-   "name": "prg32_wifi_start_mode",
+   "name": "prg32_wifi_current_ssid",
    "size": 0
   },
   {
    "address": 1082130984,
    "kind": "label",
-   "name": "prg32_wifi_current_mode",
+   "name": "prg32_wifi_setup_requested",
    "size": 0
   },
   {
    "address": 1082131002,
    "kind": "label",
-   "name": "prg32_wifi_current_ip",
+   "name": "prg32_wifi_setup_run",
    "size": 0
   },
   {
    "address": 1082131020,
    "kind": "label",
-   "name": "prg32_wifi_current_ssid",
+   "name": "prg32_multiplayer_init",
    "size": 0
   },
   {
    "address": 1082131038,
    "kind": "label",
-   "name": "prg32_wifi_setup_requested",
+   "name": "prg32_multiplayer_available",
    "size": 0
   },
   {
    "address": 1082131056,
    "kind": "label",
-   "name": "prg32_wifi_setup_run",
+   "name": "prg32_multiplayer_join",
    "size": 0
   },
   {
    "address": 1082131074,
    "kind": "label",
-   "name": "prg32_multiplayer_init",
+   "name": "prg32_multiplayer_leave",
    "size": 0
   },
   {
    "address": 1082131092,
    "kind": "label",
-   "name": "prg32_multiplayer_available",
+   "name": "prg32_multiplayer_tick",
    "size": 0
   },
   {
    "address": 1082131110,
    "kind": "label",
-   "name": "prg32_multiplayer_join",
+   "name": "prg32_multiplayer_set_local_state",
    "size": 0
   },
   {
    "address": 1082131128,
    "kind": "label",
-   "name": "prg32_multiplayer_leave",
+   "name": "prg32_multiplayer_set_input",
    "size": 0
   },
   {
    "address": 1082131146,
    "kind": "label",
-   "name": "prg32_multiplayer_tick",
+   "name": "prg32_multiplayer_get_peer_count",
    "size": 0
   },
   {
    "address": 1082131164,
    "kind": "label",
-   "name": "prg32_multiplayer_set_local_state",
+   "name": "prg32_multiplayer_get_peer",
    "size": 0
   },
   {
    "address": 1082131182,
    "kind": "label",
-   "name": "prg32_multiplayer_set_input",
+   "name": "prg32_cart_stored_count",
    "size": 0
   },
   {
    "address": 1082131200,
    "kind": "label",
-   "name": "prg32_multiplayer_get_peer_count",
+   "name": "prg32_cart_get_slot_info",
    "size": 0
   },
   {
    "address": 1082131218,
    "kind": "label",
-   "name": "prg32_multiplayer_get_peer",
+   "name": "prg32_cart_select_slot",
    "size": 0
   },
   {
    "address": 1082131236,
    "kind": "label",
-   "name": "prg32_cart_stored_count",
+   "name": "prg32_cart_default_slot",
    "size": 0
   },
   {
    "address": 1082131254,
    "kind": "label",
-   "name": "prg32_cart_get_slot_info",
+   "name": "prg32_cart_set_default_slot",
    "size": 0
   },
   {
    "address": 1082131272,
    "kind": "label",
-   "name": "prg32_cart_select_slot",
+   "name": "prg32_cart_select_default",
    "size": 0
   },
   {
    "address": 1082131290,
    "kind": "label",
-   "name": "prg32_cart_default_slot",
+   "name": "prg32_console_clear",
    "size": 0
   },
   {
    "address": 1082131308,
    "kind": "label",
-   "name": "prg32_cart_set_default_slot",
+   "name": "prg32_console_putc",
    "size": 0
   },
   {
    "address": 1082131326,
    "kind": "label",
-   "name": "prg32_cart_select_default",
+   "name": "prg32_console_write",
    "size": 0
   },
   {
    "address": 1082131344,
    "kind": "label",
-   "name": "prg32_console_clear",
+   "name": "prg32_console_hex32",
    "size": 0
   },
   {
    "address": 1082131362,
    "kind": "label",
-   "name": "prg32_console_putc",
+   "name": "prg32_gfx_clear",
    "size": 0
   },
   {
    "address": 1082131380,
    "kind": "label",
-   "name": "prg32_console_write",
+   "name": "prg32_gfx_present",
    "size": 0
   },
   {
    "address": 1082131398,
    "kind": "label",
-   "name": "prg32_console_hex32",
+   "name": "prg32_gfx_set_fullscreen",
    "size": 0
   },
   {
    "address": 1082131416,
    "kind": "label",
-   "name": "prg32_gfx_clear",
+   "name": "prg32_gfx_fullscreen_enabled",
    "size": 0
   },
   {
    "address": 1082131434,
    "kind": "label",
-   "name": "prg32_gfx_present",
+   "name": "prg32_gfx_pixel",
    "size": 0
   },
   {
    "address": 1082131452,
    "kind": "label",
-   "name": "prg32_gfx_set_fullscreen",
+   "name": "prg32_gfx_rect",
    "size": 0
   },
   {
    "address": 1082131470,
    "kind": "label",
-   "name": "prg32_gfx_fullscreen_enabled",
+   "name": "prg32_gfx_text8",
    "size": 0
   },
   {
    "address": 1082131488,
    "kind": "label",
-   "name": "prg32_gfx_pixel",
+   "name": "prg32_gfx_snapshot_row_rgb565",
    "size": 0
   },
   {
    "address": 1082131506,
    "kind": "label",
-   "name": "prg32_gfx_rect",
+   "name": "prg32_band_set_mode",
    "size": 0
   },
   {
    "address": 1082131524,
    "kind": "label",
-   "name": "prg32_gfx_text8",
+   "name": "prg32_band_mode",
    "size": 0
   },
   {
    "address": 1082131542,
    "kind": "label",
-   "name": "prg32_gfx_snapshot_row_rgb565",
+   "name": "prg32_band_mode_name",
    "size": 0
   },
   {
    "address": 1082131560,
    "kind": "label",
-   "name": "prg32_band_set_mode",
+   "name": "prg32_band_set_text",
    "size": 0
   },
   {
    "address": 1082131578,
    "kind": "label",
-   "name": "prg32_band_mode",
+   "name": "prg32_band_set_game_info",
    "size": 0
   },
   {
    "address": 1082131596,
    "kind": "label",
-   "name": "prg32_band_mode_name",
+   "name": "prg32_band_log",
    "size": 0
   },
   {
    "address": 1082131614,
    "kind": "label",
-   "name": "prg32_band_set_text",
+   "name": "prg32_band_set_colors",
    "size": 0
   },
   {
    "address": 1082131632,
    "kind": "label",
-   "name": "prg32_band_set_game_info",
+   "name": "prg32_band_use_default_colors",
    "size": 0
   },
   {
    "address": 1082131650,
    "kind": "label",
-   "name": "prg32_band_log",
+   "name": "prg32_band_load_config",
    "size": 0
   },
   {
    "address": 1082131668,
    "kind": "label",
-   "name": "prg32_band_set_colors",
+   "name": "prg32_band_save_config",
    "size": 0
   },
   {
    "address": 1082131686,
    "kind": "label",
-   "name": "prg32_band_use_default_colors",
+   "name": "prg32_splash_draw",
    "size": 0
   },
   {
    "address": 1082131704,
    "kind": "label",
-   "name": "prg32_band_load_config",
+   "name": "prg32_splash_show",
    "size": 0
   },
   {
    "address": 1082131722,
    "kind": "label",
-   "name": "prg32_band_save_config",
+   "name": "prg32_splash_draw_game",
    "size": 0
   },
   {
    "address": 1082131740,
    "kind": "label",
-   "name": "prg32_splash_draw",
+   "name": "prg32_splash_show_game",
    "size": 0
   },
   {
    "address": 1082131758,
    "kind": "label",
-   "name": "prg32_splash_show",
+   "name": "prg32_splash_show_default",
    "size": 0
   },
   {
    "address": 1082131776,
    "kind": "label",
-   "name": "prg32_splash_draw_game",
+   "name": "prg32_debug_overlay_draw",
    "size": 0
   },
   {
    "address": 1082131794,
    "kind": "label",
-   "name": "prg32_splash_show_game",
+   "name": "prg32_input_wait_released",
    "size": 0
   },
   {
    "address": 1082131812,
    "kind": "label",
-   "name": "prg32_splash_show_default",
+   "name": "prg32_keyboard_init",
    "size": 0
   },
   {
    "address": 1082131830,
    "kind": "label",
-   "name": "prg32_debug_overlay_draw",
+   "name": "prg32_keyboard_update",
    "size": 0
   },
   {
    "address": 1082131848,
    "kind": "label",
-   "name": "prg32_input_wait_released",
+   "name": "prg32_keyboard_draw",
    "size": 0
   },
   {
    "address": 1082131866,
    "kind": "label",
-   "name": "prg32_keyboard_init",
+   "name": "prg32_text_input",
    "size": 0
   },
   {
    "address": 1082131884,
    "kind": "label",
-   "name": "prg32_keyboard_update",
+   "name": "prg32_tile_clear",
    "size": 0
   },
   {
    "address": 1082131902,
    "kind": "label",
-   "name": "prg32_keyboard_draw",
+   "name": "prg32_tile_define",
    "size": 0
   },
   {
    "address": 1082131920,
    "kind": "label",
-   "name": "prg32_text_input",
+   "name": "prg32_tile_put",
    "size": 0
   },
   {
    "address": 1082131938,
    "kind": "label",
-   "name": "prg32_tile_clear",
+   "name": "prg32_tile_present",
    "size": 0
   },
   {
    "address": 1082131956,
    "kind": "label",
-   "name": "prg32_tile_define",
+   "name": "prg32_playfield_clear",
    "size": 0
   },
   {
    "address": 1082131974,
    "kind": "label",
-   "name": "prg32_tile_put",
+   "name": "prg32_playfield_put",
    "size": 0
   },
   {
    "address": 1082131992,
    "kind": "label",
-   "name": "prg32_tile_present",
+   "name": "prg32_playfield_get",
    "size": 0
   },
   {
    "address": 1082132010,
    "kind": "label",
-   "name": "prg32_playfield_clear",
+   "name": "prg32_playfield_scroll",
    "size": 0
   },
   {
    "address": 1082132028,
    "kind": "label",
-   "name": "prg32_playfield_put",
+   "name": "prg32_playfield_scroll_by",
    "size": 0
   },
   {
    "address": 1082132046,
    "kind": "label",
-   "name": "prg32_playfield_get",
+   "name": "prg32_playfield_parallax",
    "size": 0
   },
   {
    "address": 1082132064,
    "kind": "label",
-   "name": "prg32_playfield_scroll",
+   "name": "prg32_playfield_camera",
    "size": 0
   },
   {
    "address": 1082132082,
    "kind": "label",
-   "name": "prg32_playfield_scroll_by",
+   "name": "prg32_playfield_camera_x",
    "size": 0
   },
   {
    "address": 1082132100,
    "kind": "label",
-   "name": "prg32_playfield_parallax",
+   "name": "prg32_playfield_camera_y",
    "size": 0
   },
   {
    "address": 1082132118,
    "kind": "label",
-   "name": "prg32_playfield_camera",
+   "name": "prg32_playfield_draw",
    "size": 0
   },
   {
    "address": 1082132136,
    "kind": "label",
-   "name": "prg32_playfield_camera_x",
+   "name": "prg32_playfield_draw_dual",
    "size": 0
   },
   {
    "address": 1082132154,
    "kind": "label",
-   "name": "prg32_playfield_camera_y",
+   "name": "prg32_playfield_present",
    "size": 0
   },
   {
    "address": 1082132172,
    "kind": "label",
-   "name": "prg32_playfield_draw",
+   "name": "prg32_platform_tile_flags",
    "size": 0
   },
   {
    "address": 1082132190,
    "kind": "label",
-   "name": "prg32_playfield_draw_dual",
+   "name": "prg32_platform_tile_flags_get",
    "size": 0
   },
   {
    "address": 1082132208,
    "kind": "label",
-   "name": "prg32_playfield_present",
+   "name": "prg32_platform_tile_at",
    "size": 0
   },
   {
    "address": 1082132226,
    "kind": "label",
-   "name": "prg32_platform_tile_flags",
+   "name": "prg32_platform_solid_at",
    "size": 0
   },
   {
    "address": 1082132244,
    "kind": "label",
-   "name": "prg32_platform_tile_flags_get",
+   "name": "prg32_platform_actor_init",
    "size": 0
   },
   {
    "address": 1082132262,
    "kind": "label",
-   "name": "prg32_platform_tile_at",
+   "name": "prg32_platform_actor_move",
    "size": 0
   },
   {
    "address": 1082132280,
    "kind": "label",
-   "name": "prg32_platform_solid_at",
+   "name": "prg32_platform_actor_step",
    "size": 0
   },
   {
    "address": 1082132298,
    "kind": "label",
-   "name": "prg32_platform_actor_init",
+   "name": "prg32_platform_camera_follow",
    "size": 0
   },
   {
    "address": 1082132316,
    "kind": "label",
-   "name": "prg32_platform_actor_move",
+   "name": "prg32_sprite_hitbox",
    "size": 0
   },
   {
    "address": 1082132334,
    "kind": "label",
-   "name": "prg32_platform_actor_step",
+   "name": "prg32_sprite_draw_8x8",
    "size": 0
   },
   {
    "address": 1082132352,
    "kind": "label",
-   "name": "prg32_platform_camera_follow",
+   "name": "prg32_sprite_draw_16x16",
    "size": 0
   },
   {
    "address": 1082132370,
    "kind": "label",
-   "name": "prg32_sprite_hitbox",
+   "name": "prg32_sprite_anim_frame",
    "size": 0
   },
   {
    "address": 1082132388,
    "kind": "label",
-   "name": "prg32_sprite_draw_8x8",
+   "name": "prg32_sprite_draw_frame",
    "size": 0
   },
   {
    "address": 1082132406,
    "kind": "label",
-   "name": "prg32_sprite_draw_16x16",
+   "name": "prg32_sprite_anim_init",
    "size": 0
   },
   {
    "address": 1082132424,
    "kind": "label",
-   "name": "prg32_sprite_anim_frame",
+   "name": "prg32_sprite_anim_update",
    "size": 0
   },
   {
    "address": 1082132442,
    "kind": "label",
-   "name": "prg32_sprite_draw_frame",
+   "name": "prg32_sprite_anim_draw",
    "size": 0
   },
   {
    "address": 1082132460,
    "kind": "label",
-   "name": "prg32_sprite_anim_init",
+   "name": "prg32_score_submit",
    "size": 0
   },
   {
    "address": 1082132478,
    "kind": "label",
-   "name": "prg32_sprite_anim_update",
+   "name": "prg32_sprite_draw_24x24",
    "size": 0
   },
   {
    "address": 1082132496,
    "kind": "label",
-   "name": "prg32_sprite_anim_draw",
+   "name": "prg32_score_player_get",
    "size": 0
   },
   {
    "address": 1082132514,
    "kind": "label",
-   "name": "prg32_score_submit",
+   "name": "prg32_score_player_set",
    "size": 0
   },
   {
    "address": 1082132532,
    "kind": "label",
-   "name": "prg32_sprite_draw_24x24",
+   "name": "prg32_score_player_prompt",
    "size": 0
   },
   {
    "address": 1082132550,
    "kind": "label",
-   "name": "prg32_score_player_get",
+   "name": "prg32_score_submit_current_player",
    "size": 0
   },
   {
    "address": 1082132568,
    "kind": "label",
-   "name": "prg32_score_player_set",
+   "name": "prg32_score_sync_remote",
    "size": 0
   },
   {
    "address": 1082132586,
    "kind": "label",
-   "name": "prg32_score_player_prompt",
+   "name": "prg32_score_count",
    "size": 0
   },
   {
    "address": 1082132604,
    "kind": "label",
-   "name": "prg32_score_submit_current_player",
+   "name": "prg32_score_get",
    "size": 0
   },
   {
    "address": 1082132622,
    "kind": "label",
-   "name": "prg32_score_sync_remote",
+   "name": "prg32_scoreboard_show",
    "size": 0
   },
   {
    "address": 1082132640,
    "kind": "label",
-   "name": "prg32_score_count",
+   "name": "prg32_sprite_draw_indexed",
    "size": 0
   },
   {
    "address": 1082132658,
    "kind": "label",
-   "name": "prg32_score_get",
+   "name": "prg32_sprite_draw_bitplanes",
    "size": 0
   },
   {
    "address": 1082132676,
    "kind": "label",
-   "name": "prg32_scoreboard_show",
+   "name": "prg32_perf_now_us",
    "size": 0
   },
   {
    "address": 1082132694,
    "kind": "label",
-   "name": "prg32_sprite_draw_indexed",
+   "name": "prg32_perf_begin",
    "size": 0
   },
   {
    "address": 1082132712,
    "kind": "label",
-   "name": "prg32_sprite_draw_bitplanes",
+   "name": "prg32_perf_case_begin",
    "size": 0
   },
   {
    "address": 1082132730,
    "kind": "label",
-   "name": "prg32_perf_now_us",
+   "name": "prg32_perf_record",
    "size": 0
   },
   {
    "address": 1082132748,
    "kind": "label",
-   "name": "prg32_perf_begin",
+   "name": "prg32_perf_case_end",
    "size": 0
   },
   {
    "address": 1082132766,
    "kind": "label",
-   "name": "prg32_perf_case_begin",
+   "name": "prg32_perf_end",
    "size": 0
   },
   {
    "address": 1082132784,
    "kind": "label",
-   "name": "prg32_perf_record",
+   "name": "prg32_perf_abort",
    "size": 0
   },
   {
    "address": 1082132802,
    "kind": "label",
-   "name": "prg32_perf_case_end",
+   "name": "prg32_perf_get_state",
    "size": 0
   },
   {
    "address": 1082132820,
    "kind": "label",
-   "name": "prg32_perf_end",
+   "name": "prg32_perf_get_summary",
    "size": 0
   },
   {
    "address": 1082132838,
    "kind": "label",
-   "name": "prg32_perf_abort",
+   "name": "prg32_palette_set",
    "size": 0
   },
   {
    "address": 1082132856,
    "kind": "label",
-   "name": "prg32_perf_get_state",
+   "name": "prg32_palette_get",
    "size": 0
   },
   {
    "address": 1082132874,
    "kind": "label",
-   "name": "prg32_perf_get_summary",
+   "name": "prg32_gfx_pixel_indexed",
    "size": 0
   },
   {
    "address": 1082132892,
    "kind": "label",
-   "name": "prg32_palette_set",
+   "name": "prg32_gfx_rect_indexed",
    "size": 0
   },
   {
    "address": 1082132910,
    "kind": "label",
-   "name": "prg32_palette_get",
+   "name": "prg32_gfx_clear_indexed",
    "size": 0
   },
   {
    "address": 1082132928,
    "kind": "label",
-   "name": "prg32_gfx_pixel_indexed",
+   "name": "prg32_random_number",
    "size": 0
   },
   {
    "address": 1082132946,
    "kind": "label",
-   "name": "prg32_gfx_rect_indexed",
+   "name": "prg32_multiplayer_local_player_id",
    "size": 0
   },
   {
    "address": 1082132964,
    "kind": "label",
-   "name": "prg32_gfx_clear_indexed",
+   "name": "prg32_input_axis_x",
    "size": 0
   },
   {
    "address": 1082132982,
    "kind": "label",
-   "name": "prg32_random_number",
+   "name": "prg32_input_axis_y",
    "size": 0
   },
   {
    "address": 1082133000,
    "kind": "label",
-   "name": "prg32_multiplayer_local_player_id",
+   "name": "prg32_input_axes_raw",
    "size": 0
   },
   {
    "address": 1082133018,
    "kind": "label",
-   "name": "prg32_input_axis_x",
+   "name": "prg32_input_has_analog",
    "size": 0
   },
   {
    "address": 1082133036,
    "kind": "label",
-   "name": "prg32_input_axis_y",
+   "name": "prg32_save_write",
    "size": 0
   },
   {
    "address": 1082133054,
    "kind": "label",
-   "name": "prg32_input_axes_raw",
+   "name": "prg32_save_read",
    "size": 0
   },
   {
    "address": 1082133072,
    "kind": "label",
-   "name": "prg32_input_has_analog",
+   "name": "prg32_save_exists",
    "size": 0
   },
   {
    "address": 1082133090,
    "kind": "label",
-   "name": "prg32_entry_init",
+   "name": "prg32_save_size",
    "size": 0
   },
   {
-   "address": 1082133120,
+   "address": 1082133108,
    "kind": "label",
-   "name": "prg32_entry_update",
+   "name": "prg32_save_delete",
    "size": 0
   },
   {
-   "address": 1082133150,
+   "address": 1082133126,
    "kind": "label",
-   "name": "prg32_entry_draw",
+   "name": "prg32_save_info",
+   "size": 0
+  },
+  {
+   "address": 1082133144,
+   "kind": "label",
+   "name": "prg32_save_caps",
+   "size": 0
+  },
+  {
+   "address": 1082133162,
+   "kind": "label",
+   "name": "prg32_audio_set_bus_volume",
    "size": 0
   },
   {
    "address": 1082133180,
    "kind": "label",
+   "name": "prg32_audio_set_channel_bus",
+   "size": 0
+  },
+  {
+   "address": 1082133198,
+   "kind": "label",
+   "name": "prg32_audio_loss_count",
+   "size": 0
+  },
+  {
+   "address": 1082133216,
+   "kind": "label",
+   "name": "prg32_audio_free_voices",
+   "size": 0
+  },
+  {
+   "address": 1082133234,
+   "kind": "label",
+   "name": "prg32_audio_clock_ms",
+   "size": 0
+  },
+  {
+   "address": 1082133252,
+   "kind": "label",
+   "name": "prg32_audio_note_at",
+   "size": 0
+  },
+  {
+   "address": 1082133270,
+   "kind": "label",
+   "name": "prg32_audio_note_off_at",
+   "size": 0
+  },
+  {
+   "address": 1082133288,
+   "kind": "label",
+   "name": "prg32_audio_play_sample_at",
+   "size": 0
+  },
+  {
+   "address": 1082133306,
+   "kind": "label",
+   "name": "prg32_audio_voice_count",
+   "size": 0
+  },
+  {
+   "address": 1082133324,
+   "kind": "label",
+   "name": "prg32_audio_reserve_voices",
+   "size": 0
+  },
+  {
+   "address": 1082133342,
+   "kind": "label",
+   "name": "prg32_audio_bus_voices",
+   "size": 0
+  },
+  {
+   "address": 1082133360,
+   "kind": "label",
+   "name": "prg32_audio_mod_play",
+   "size": 0
+  },
+  {
+   "address": 1082133378,
+   "kind": "label",
+   "name": "prg32_audio_mod_stop",
+   "size": 0
+  },
+  {
+   "address": 1082133396,
+   "kind": "label",
+   "name": "prg32_audio_mod_position",
+   "size": 0
+  },
+  {
+   "address": 1082133414,
+   "kind": "label",
+   "name": "prg32_audio_set_mix_mode",
+   "size": 0
+  },
+  {
+   "address": 1082133432,
+   "kind": "label",
+   "name": "prg32_audio_set_channel_volume_at",
+   "size": 0
+  },
+  {
+   "address": 1082133450,
+   "kind": "label",
+   "name": "prg32_audio_set_channel_pan_at",
+   "size": 0
+  },
+  {
+   "address": 1082133468,
+   "kind": "label",
+   "name": "prg32_audio_set_bus_volume_at",
+   "size": 0
+  },
+  {
+   "address": 1082133486,
+   "kind": "label",
+   "name": "prg32_audio_set_tempo_at",
+   "size": 0
+  },
+  {
+   "address": 1082133504,
+   "kind": "label",
+   "name": "prg32_audio_play_sample_handle",
+   "size": 0
+  },
+  {
+   "address": 1082133522,
+   "kind": "label",
+   "name": "prg32_audio_note_handle",
+   "size": 0
+  },
+  {
+   "address": 1082133540,
+   "kind": "label",
+   "name": "prg32_audio_voice_playing",
+   "size": 0
+  },
+  {
+   "address": 1082133558,
+   "kind": "label",
+   "name": "prg32_audio_voice_stop",
+   "size": 0
+  },
+  {
+   "address": 1082133576,
+   "kind": "label",
+   "name": "prg32_audio_voice_release",
+   "size": 0
+  },
+  {
+   "address": 1082133594,
+   "kind": "label",
+   "name": "prg32_audio_voice_set_volume",
+   "size": 0
+  },
+  {
+   "address": 1082133612,
+   "kind": "label",
+   "name": "prg32_audio_voice_set_pan",
+   "size": 0
+  },
+  {
+   "address": 1082133630,
+   "kind": "label",
+   "name": "prg32_audio_voice_set_pitch",
+   "size": 0
+  },
+  {
+   "address": 1082133648,
+   "kind": "label",
+   "name": "prg32_audio_release_sample",
+   "size": 0
+  },
+  {
+   "address": 1082133666,
+   "kind": "label",
+   "name": "prg32_read_key",
+   "size": 0
+  },
+  {
+   "address": 1082133684,
+   "kind": "label",
+   "name": "prg32_read_mouse",
+   "size": 0
+  },
+  {
+   "address": 1082133702,
+   "kind": "label",
+   "name": "prg32_debug",
+   "size": 0
+  },
+  {
+   "address": 1082133720,
+   "kind": "label",
+   "name": "prg32_entry_init",
+   "size": 0
+  },
+  {
+   "address": 1082133750,
+   "kind": "label",
+   "name": "prg32_entry_update",
+   "size": 0
+  },
+  {
+   "address": 1082133780,
+   "kind": "label",
+   "name": "prg32_entry_draw",
+   "size": 0
+  },
+  {
+   "address": 1082133812,
+   "kind": "label",
    "name": "__prg32_abi",
    "size": 0
   },
   {
-   "address": 1082133184,
+   "address": 1082133816,
    "kind": "label",
    "name": "__cart_load_end",
    "size": 0
   },
   {
-   "address": 1082133184,
+   "address": 1082133816,
    "kind": "label",
    "name": "counter",
    "size": 0
   },
   {
-   "address": 1082133188,
+   "address": 1082133820,
    "kind": "label",
    "name": "__cart_end",
    "size": 0

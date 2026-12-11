@@ -275,14 +275,27 @@ PATCHED = ROOT / "docs" / "evidence" / "qemu-audio" / "2026-10-21-patched"
 # 2026-10-21-frame-clock: the patch with the audio frame clock (ADR-0021), now in PRG32 main
 # (01663b7): whole recordings equal sample for sample, in every run. Kept as history.
 FRAME_CLOCK = ROOT / "docs" / "evidence" / "qemu-audio" / "2026-10-21-frame-clock"
-# 2026-12-08-main: PRG32 main 79428bb, unpatched, against the browser core built from it.
-MAIN = ROOT / "docs" / "evidence" / "qemu-audio" / "2026-12-08-main"
+# 2026-12-08-main: PRG32 main 79428bb (ABI 1.17), unpatched, against the browser core built from it.
+# Kept as history; the same sound as 2026-12-11.
+MAIN_1_17 = ROOT / "docs" / "evidence" / "qemu-audio" / "2026-12-08-main"
+# 2026-12-11-main: PRG32 main b5a0cfe (ABI 1.18), unpatched, against the browser core built from it.
+MAIN = ROOT / "docs" / "evidence" / "qemu-audio" / "2026-12-11-main"
 
 
 def test_the_earlier_patched_recordings_are_intact():
     for name in ("conformance", "audio_check-qemu-phase-a", "audio_check-qemu-phase-b"):
         report = _intact(PATCHED, name)
         assert not report["aligned"]["whole_recording_equal"]          # what the frame clock fixed
+
+
+@pytest.mark.parametrize("name", sorted(QEMU_CARTRIDGES))
+def test_the_abi_1_17_recordings_are_intact_and_sound_the_same(name):
+    """2026-12-08-main (PRG32 79428bb, ABI 1.17): kept as history. The SDK's audio engine did not change
+    up to b5a0cfe, and the 2026-12-11 recording of the same cartridge has the same whole-recording hash."""
+    old = _intact(MAIN_1_17, name, QEMU_CARTRIDGES[name])
+    new = json.loads((MAIN / name / "comparison.json").read_text())
+    assert old["firmware"]["sdk_revision"].startswith("79428bb") and old["aligned"]["whole_recording_equal"]
+    assert old["aligned"]["firmware_aligned_sha256"] == new["aligned"]["firmware_aligned_sha256"]
 
 
 @pytest.mark.parametrize("name", sorted(QEMU_CARTRIDGES))
@@ -304,7 +317,7 @@ def test_the_frame_clock_recordings_are_intact(name):
 @needs_node
 @pytest.mark.parametrize("name", sorted(QEMU_CARTRIDGES))
 def test_qemu_firmware_equals_the_browser_core_over_the_whole_recording(name, tmp_path):
-    """docs/evidence/qemu-audio/2026-12-08-main: PRG32 main, the SDK revision the browser core is built
+    """docs/evidence/qemu-audio/2026-12-11-main: PRG32 main, the SDK revision the browser core is built
     from (static/wasm/BUILD.json), with no kit patch, in QEMU. The firmware recording is intact; this
     browser core renders the recorded browser side; at the recorded shift every 20 ms chunk is equal,
     so the aligned firmware PCM has the browser PCM's SHA-256. Three runs."""

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### PRG32 ABI 1.18: the buzzer is gone from the SDK too
+
+- **Aligned with PRG32 `main` `b5a0cfe`** (ABI 1.18, `0x09996dc8`) and PRG32-QT `main` `3b30c80`.
+  The SDK took the kit's proposal (riscv-prg32/PRG32#61): the three buzzer calls are retired.
+  Cartridges compiled by the kit carry ABI 1.18; older cartridges, ABI 1.17 included, still run,
+  and any buzzer call they make stays silent, as in the kit since ADR-0021.
+- The browser core is rebuilt from both; the sound is unchanged (the SDK's audio engine did not
+  change): recorded again from PRG32 `main` in QEMU, three runs per cartridge, with the same
+  whole-recording hashes as before (`docs/evidence/qemu-audio/2026-12-11-main/`). Code completion
+  knows the 1.18 table, without the buzzer.
+
 ### Checked on the ESP32-P4 in Chrome: five fixes
 
 - **Opening a Blocks project no longer saves it.** The IDE took the blocks it had just loaded

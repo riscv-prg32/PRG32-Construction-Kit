@@ -436,7 +436,7 @@
  "player.or": "oder",
  "player.select_start": "Select / Start",
  "player.what_is_running": "Was läuft hier?",
- "player.the_same_rv32imac_interpreter_and_prg32": "Derselbe RV32IMAC-Interpreter und dieselbe PRG32-ABI 1.17 wie PRG32-QT, nach WebAssembly kompiliert. Die Spielzeit zählt 33 ms pro Frame, egal wie schnell, also läuft ein Spiel bei 0,1× und 4× gleich.",
+ "player.the_same_rv32imac_interpreter_and_prg32": "Derselbe RV32IMAC-Interpreter und dieselbe PRG32-ABI 1.18 wie PRG32-QT, nach WebAssembly kompiliert. Die Spielzeit zählt 33 ms pro Frame, egal wie schnell, also läuft ein Spiel bei 0,1× und 4× gleich.",
  "player.sound_is_an_approximation_of_prg32": "Der Klang ist eine Annäherung an den Mixer von PRG32-QT. Siehe",
  "player.the_guide": "die Anleitung",
  "privacy.your_data": "Deine Daten - {name}",

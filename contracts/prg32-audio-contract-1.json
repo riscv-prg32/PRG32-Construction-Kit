@@ -3,7 +3,7 @@
   "description": "The PRG32 audio engine as the firmware implements it: what the Construction Kit's browser runtime, AudioStudio and packager must match. Every value comes from the PRG32 SDK sources named below; tests/test_audio_contract.py checks them against a checkout. docs/audio_engine.md explains them.",
   "reference": {
     "repository": "riscv-prg32/PRG32",
-    "checked_against": "79428bb52853ee7a5296c8b1eea1cf2517a73e3b",
+    "checked_against": "b5a0cfe47a9a3d71643a63accfcc187a920b977f",
     "code": [
       "components/prg32_audio/include/prg32_audio.h",
       "components/prg32_audio/audio_config.h",
@@ -123,7 +123,7 @@
   },
   "legacy_buzzer": {
     "portable_table_indices": {"prg32_buzzer_tone": 5, "prg32_buzzer_play_notes": 7, "prg32_buzzer_sample_u8": 8},
-    "firmware": "PWM on PRG32_PIN_BUZZER; nothing when the board has no buzzer pin",
-    "kit_policy": "obsolete and unsupported: never offered (blocks, completions, examples), refused in Advanced C and handwritten assembly with an explanation, and silent in the browser runtime for old cartridges (counted, like a board without a buzzer). Its removal from the SDK's portable ABI is proposed upstream."
+    "firmware": "retired from the portable ABI in 1.18 (riscv-prg32/PRG32#61): the three slots keep their indices (PRG32_ABI_FN_RETIRED_<index>), have no import name and run a silent stub, so older cartridges still load and stay silent; before 1.18, PWM on PRG32_PIN_BUZZER",
+    "kit_policy": "obsolete and unsupported: never offered (blocks, completions, examples), refused in Advanced C and handwritten assembly with an explanation, and silent in the browser runtime for old cartridges (counted, like a board without a buzzer). The SDK retired it from the portable ABI in 1.18 (PRG32#61, e763b3d), as the kit proposed."
   }
 }
