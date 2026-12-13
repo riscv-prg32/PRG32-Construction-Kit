@@ -24,7 +24,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
-ABI_HASH = 0x09996DC8   # PRG32 ABI 1.18, project_format.SDK_ABI
+ABI_HASH = 0x23D9DDA4   # PRG32 ABI 1.19, project_format.SDK_ABI
 
 
 class FakePrg32:

@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### PRG32 ABI 1.19: files on the microSD card
+
+- **Aligned with PRG32 `development` `c234566`** (ABI 1.19, `0x23d9dda4`) and PRG32-QT
+  `e65ec0a` (branch `abi-1.19-sd-files` from its `development`). Neither is in its `main` yet, so
+  this alignment stays on the kit's branch `align/prg32-abi-1.19` until both are.
+- ABI 1.19 adds nine calls a cartridge can use to keep files in its own folder of a microSD card
+  (`prg32_sd_open`, `_read`, `_write` and the others; feature `sd_files`). Only the ESP32-P4 has a
+  card; the ESP32-C6, QEMU, PRG32-QT and the browser answer *no card*. Code completion knows the
+  calls ([prg32_feature_coverage.md](prg32_feature_coverage.md)); no block uses them.
+- Cartridges compiled by the kit carry ABI 1.19; older cartridges, ABI 1.18 included, still run.
+- The browser core is rebuilt from both; the sound is unchanged (the engine sources it compiles did
+  not change): recorded again in QEMU from PRG32 `c234566`, three runs per cartridge, with the same
+  whole-recording hashes as before (`docs/evidence/qemu-audio/2026-12-13-development/`).
+
 ### PRG32 ABI 1.18: the buzzer is gone from the SDK too
 
 - **Aligned with PRG32 `main` `b5a0cfe`** (ABI 1.18, `0x09996dc8`) and PRG32-QT `main` `3b30c80`.

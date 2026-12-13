@@ -57,19 +57,20 @@ def test_the_generated_abi_files_match_the_table(sdk):
 
 def test_the_buzzer_slots_are_retired_and_every_other_slot_keeps_its_index(sdk):
     table = json.loads((sdk / "prg32/abi/prg32_abi.json").read_text())
-    assert (table["major"], table["minor"]) == (1, 18)      # PRG32#61: the minor after 1.17
+    # PRG32#61 retired them in 1.18; 1.19 (the microSD file calls) only appended entries 182-190.
+    assert (table["major"], table["minor"]) == (1, 19)
     assert all(fn["retired"]["since"] == "1.18" for fn in table["functions"] if fn.get("retired"))
-    assert len(table["functions"]) == 182                   # no slot removed: every index stays
+    assert len(table["functions"]) == 191                   # no slot removed: every index stays
     retired = {index: fn["name"] for index, fn in enumerate(table["functions"]) if fn.get("retired")}
     # the slot's history stays readable in the table
     assert retired == {5: "prg32_buzzer_tone", 7: "prg32_buzzer_play_notes", 8: "prg32_buzzer_sample_u8"}
     names = generated(sdk)["IMPORT_NAMES"]
     assert [index for index, name in enumerate(names) if name is None] == [5, 7, 8]
     assert not any(name and "buzzer" in name for name in names)
-    # every earlier compatible hash, ending with 1.17's, still loads
+    # every earlier compatible hash, 1.17's and then 1.18's last, still loads
     hashes = generated(sdk)["COMPATIBLE_ABI_HASHES"]
     assert hashes[:5] == [0x006427C2, 0x6BE6E8D0, 0x260F6136, 0xB3845925, 0x71B93E23]
-    assert hashes[-1] == 0xFE1F7DA3
+    assert hashes[-2:] == [0xFE1F7DA3, 0x09996DC8]
     c_table = (sdk / "components/prg32/prg32_abi_table.c").read_text()
     assert c_table.count("(const void *)prg32_abi_retired_silent") == 3 and "buzzer" not in c_table
 

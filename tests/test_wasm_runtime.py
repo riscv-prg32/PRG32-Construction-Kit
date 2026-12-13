@@ -21,6 +21,7 @@ from pathlib import Path
 import pytest
 
 from prg32_construction_kit.build_check import check_command
+from prg32_construction_kit.project_format import SDK_ABI
 from prg32_construction_kit.sample_data import default_blocks
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -106,7 +107,8 @@ DEBUG_SCRIPT = ("step:500", "stepi:50", "over:40", "out:3", "break:update", "bre
 def test_committed_module_matches_its_build_record():
     record = json.loads((STATIC_WASM / "BUILD.json").read_text())
     assert record["schema"] == "prg32-kit-wasm-build-1"
-    assert record["abi"] == {"major": 1, "minor": 17, "hash": "0xfe1f7da3"}
+    # The ABI the kit builds for (project_format.SDK_ABI), so a cartridge it compiles loads in this core.
+    assert record["abi"] == {key: SDK_ABI[key] for key in ("major", "minor", "hash")}
     assert len(record["core"]["revision"]) == 40 and record["core"]["license"] == "MIT"
     for name, expected in record["files"].items():
         data = (STATIC_WASM / name).read_bytes()

@@ -33,6 +33,7 @@ which ones also have blocks.
 | Wi-Fi (`wifi`) | - | - | `wifi_start_mode`, setup, status |
 | Metrics and performance (`metrics`) | - | - | `perf_*` measurement API |
 | Console and cartridge slots | - | - | `console_*`, `cart_*` slot services |
+| Files on the microSD card (`sd_files`, ABI 1.19) | - | no card: `prg32_sd_available()` is 0, the other calls return `PRG32_SD_ERR_UNAVAILABLE` | `prg32_sd_open/read/write/seek/close`, `sd_size`, `sd_delete`, `sd_list`, in the cartridge's own folder of the card |
 
 ## Feature bits
 

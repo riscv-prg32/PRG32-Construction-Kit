@@ -2,30 +2,30 @@
   "schema": "prg32-kit-wasm-build-1",
   "core": {
     "repository": "https://github.com/riscv-prg32/PRG32-QT",
-    "revision": "3b30c806a2adb7ee81b7c4640e0444daca9663ca",
+    "revision": "e65ec0a282c36d8a7277cefd50622f5fdba2ccf0",
     "version": "0.4.1",
     "license": "MIT"
   },
   "audio": {
     "repository": "https://github.com/riscv-prg32/PRG32",
-    "revision": "b5a0cfe47a9a3d71643a63accfcc187a920b977f",
+    "revision": "c2345667da40addd275f75d73be2f4fba907a2a3",
     "sources": "components/prg32_audio (audio.c, audio_assets.c, audio_mixer.c, audio_synth.c, audio_tracker.c)",
     "license": "MIT"
   },
   "abi": {
     "major": 1,
-    "minor": 17,
-    "hash": "0xfe1f7da3"
+    "minor": 19,
+    "hash": "0x23d9dda4"
   },
-  "emscripten": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 7.0.2-git",
+  "emscripten": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 7.0.5-git",
   "files": {
     "prg32-core.js": {
       "sha256": "eda802a94f2dd9bc4e4d4dd134626f6a51d51ca7ad5739cc0d001e90ea570b5f",
       "bytes": 15933
     },
     "prg32-core.wasm": {
-      "sha256": "30ced27bb7f4a92a5188f0cb8bc4a1c2e45e5c77a3005a952bfe818d56f0244e",
-      "bytes": 182727
+      "sha256": "e53917bb1dca22e41a76cd58ed9ca95c2c032a24dcbeab8f15756107a39bcc47",
+      "bytes": 182785
     }
   }
 }

@@ -59,7 +59,8 @@ The browser runs PRG32-QT's own core (`docs/wasm_runtime.md`).
 
 | Area | PRG32-QT | Browser (`/player`) |
 | --- | --- | --- |
-| RV32IMAC interpreter, ABI 1.18 (182 calls, 3 of them retired buzzer calls kept silent) | Yes | Same code; identical state in golden tests |
+| RV32IMAC interpreter, ABI 1.19 (191 calls, 3 of them retired buzzer calls kept silent) | Yes | Same code; identical state in golden tests |
+| microSD file calls (ABI 1.19): no card, as a console without a card slot | Yes | Same code: `prg32_sd_available()` is 0, the others return `PRG32_SD_ERR_UNAVAILABLE` |
 | Accurate ESP32-C6 timing (virtual clock) | Yes (default) | Yes (default) |
 | 320 × 200 RGB565 framebuffer | Yes | Yes; identical frames to `prg32qt-headless` |
 | Buttons (keyboard map, latch of quick taps) | Yes | Yes, same keys; on-screen buttons |
