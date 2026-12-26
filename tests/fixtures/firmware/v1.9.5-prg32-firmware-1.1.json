@@ -1,0 +1,257 @@
+{
+  "format": "prg32-firmware-release-1.1",
+  "name": "PRG32 resident firmware",
+  "version": "v1.9.5",
+  "commit": "2e5a3cd25db48609edcf3bc426595bd76b99654a",
+  "esp_idf": "v5.5.6",
+  "chips": [
+    "esp32c6",
+    "esp32p4"
+  ],
+  "abi": {
+    "major": 1,
+    "minor": 22,
+    "hash": "0x28080967"
+  },
+  "preserves": [
+    "nvs",
+    "phy_init",
+    "cart0",
+    "cart1",
+    "cart2",
+    "cart3",
+    "cart4",
+    "cart5",
+    "cart6",
+    "cart7",
+    "scores",
+    "saves",
+    "cart8",
+    "cart9",
+    "cart10",
+    "cart11",
+    "cart12",
+    "cart13",
+    "cart14",
+    "cart15",
+    "cart16",
+    "cart17",
+    "cart18",
+    "cart19",
+    "cart20",
+    "cart21",
+    "cart22",
+    "cart23",
+    "cart24",
+    "cart25",
+    "cart26",
+    "cart27",
+    "cart28",
+    "cart29",
+    "cart30",
+    "cart31"
+  ],
+  "profiles": [
+    {
+      "name": "prg32_breadboard1_esp32c6devkit_ili9341_max98357a",
+      "description": "First breadboard (formerly breadboard1): 5-way digital joystick, buttons A, B, C, D, MAX98357A",
+      "parts": [
+        {
+          "role": "bootloader",
+          "offset": "0x0",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_breadboard1_esp32c6devkit_ili9341_max98357a-bootloader.bin",
+          "size": 21824,
+          "sha256": "c067194044362c1987ae5be64c91c2211d5995af00d8c866853031bc7b5b686f"
+        },
+        {
+          "role": "partition-table",
+          "offset": "0x8000",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_breadboard1_esp32c6devkit_ili9341_max98357a-partition-table.bin",
+          "size": 3072,
+          "sha256": "9ac3256853ce331e3d300de85485271964ee7965df75895f49872d41be415465"
+        },
+        {
+          "role": "app",
+          "offset": "0x10000",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_breadboard1_esp32c6devkit_ili9341_max98357a-app.bin",
+          "size": 1781088,
+          "sha256": "82c1c4e78bacb3a0cd087fb96d315b1fc9db988f7c4c840548399f9782f23ea4"
+        }
+      ],
+      "chip": "esp32c6",
+      "flash": {
+        "flash_mode": "dio",
+        "flash_size": "4MB",
+        "flash_freq": "80m"
+      }
+    },
+    {
+      "name": "prg32_breadboard2_esp32c6devkit_ili9341_max98357a",
+      "description": "Second breadboard (formerly breadboard2): analog thumbstick, buttons A, B, C, D, L, R, MAX98357A",
+      "parts": [
+        {
+          "role": "bootloader",
+          "offset": "0x0",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_breadboard2_esp32c6devkit_ili9341_max98357a-bootloader.bin",
+          "size": 21824,
+          "sha256": "8cecedf60e750be06c547229c1d29719356d1853425e0838ba3f75552a047b84"
+        },
+        {
+          "role": "partition-table",
+          "offset": "0x8000",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_breadboard2_esp32c6devkit_ili9341_max98357a-partition-table.bin",
+          "size": 3072,
+          "sha256": "9ac3256853ce331e3d300de85485271964ee7965df75895f49872d41be415465"
+        },
+        {
+          "role": "app",
+          "offset": "0x10000",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_breadboard2_esp32c6devkit_ili9341_max98357a-app.bin",
+          "size": 1792928,
+          "sha256": "eab292979044deca796d1335db5088d44721994fe1e966adab88f312277edc9c"
+        }
+      ],
+      "chip": "esp32c6",
+      "flash": {
+        "flash_mode": "dio",
+        "flash_size": "4MB",
+        "flash_freq": "80m"
+      }
+    },
+    {
+      "name": "prg32_pad_esp32c6devkit_ili9341_max98357a",
+      "description": "Soldered PRG32-pad handheld (formerly prg32-pad): analog thumbstick, A, B, C, D, L, R, stereo, RGB LED",
+      "parts": [
+        {
+          "role": "bootloader",
+          "offset": "0x0",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_pad_esp32c6devkit_ili9341_max98357a-bootloader.bin",
+          "size": 21824,
+          "sha256": "3f8b76d1b0c3a1615619a1b73bc351e10feb548cdec575dd03b08067dd5a87f9"
+        },
+        {
+          "role": "partition-table",
+          "offset": "0x8000",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_pad_esp32c6devkit_ili9341_max98357a-partition-table.bin",
+          "size": 3072,
+          "sha256": "9ac3256853ce331e3d300de85485271964ee7965df75895f49872d41be415465"
+        },
+        {
+          "role": "app",
+          "offset": "0x10000",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_pad_esp32c6devkit_ili9341_max98357a-app.bin",
+          "size": 1792928,
+          "sha256": "5a563e04a8e82f67960aa9f7955cf3c8da3e430044414d0c0bed676d654d903a"
+        }
+      ],
+      "chip": "esp32c6",
+      "flash": {
+        "flash_mode": "dio",
+        "flash_size": "4MB",
+        "flash_freq": "80m"
+      }
+    },
+    {
+      "name": "prg32_pcb1_esp32c6devkit_ili9341_max98357a",
+      "description": "Soldered PRG32 PCB 0.1 (formerly pcb1): 5-way digital joystick, buttons A and B, MAX98357A",
+      "parts": [
+        {
+          "role": "bootloader",
+          "offset": "0x0",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_pcb1_esp32c6devkit_ili9341_max98357a-bootloader.bin",
+          "size": 21824,
+          "sha256": "ec98c16dff674e669d41a68b1f04e2334df744dbbc8a91473ae04793c857b3aa"
+        },
+        {
+          "role": "partition-table",
+          "offset": "0x8000",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_pcb1_esp32c6devkit_ili9341_max98357a-partition-table.bin",
+          "size": 3072,
+          "sha256": "9ac3256853ce331e3d300de85485271964ee7965df75895f49872d41be415465"
+        },
+        {
+          "role": "app",
+          "offset": "0x10000",
+          "file": "prg32-firmware-v1.9.5-esp32c6-prg32_pcb1_esp32c6devkit_ili9341_max98357a-app.bin",
+          "size": 1781296,
+          "sha256": "2ebfc3b65cd689f0f393e51e5fe080caf3baec7d45999bda3a3f4b1ae58f9be0"
+        }
+      ],
+      "warning": "pcb1 uses GPIO13 (USB D+) for the joystick: the native USB port stops answering after this firmware boots. Flash it only on a pcb1 board; a later reflash needs BOOT+RESET pressed by hand.",
+      "chip": "esp32c6",
+      "flash": {
+        "flash_mode": "dio",
+        "flash_size": "4MB",
+        "flash_freq": "80m"
+      }
+    },
+    {
+      "name": "olimex_none_esp32p4pc_lt8912b_es8311",
+      "description": "ESP32-P4: Olimex ESP32-P4-PC (formerly p4pc_olimex_hdmi), HDMI monitor, USB keyboard and mouse, ES8311 on the headphone jack, no Wi-Fi",
+      "parts": [
+        {
+          "role": "bootloader",
+          "offset": "0x2000",
+          "file": "prg32-firmware-v1.9.5-esp32p4-olimex_none_esp32p4pc_lt8912b_es8311-bootloader.bin",
+          "size": 22592,
+          "sha256": "9be9d7a27dbb59d06445172e0abe65f972a55bacc3077e8604bbd8cad4fc69c1"
+        },
+        {
+          "role": "partition-table",
+          "offset": "0x8000",
+          "file": "prg32-firmware-v1.9.5-esp32p4-olimex_none_esp32p4pc_lt8912b_es8311-partition-table.bin",
+          "size": 3072,
+          "sha256": "b416777f3418b0223c39c8ce3b88a1c7941fb9a01d8b2d7348ce2009ab05f71b"
+        },
+        {
+          "role": "app",
+          "offset": "0x10000",
+          "file": "prg32-firmware-v1.9.5-esp32p4-olimex_none_esp32p4pc_lt8912b_es8311-app.bin",
+          "size": 1805392,
+          "sha256": "acec87ad8f5facff8443d1888b95d9037f99cfc964044b9d7ab1a5161063c562"
+        }
+      ],
+      "note": "Connect the board's USB-C port (the ESP32-P4's USB Serial/JTAG) and give it with --port. A board that ran other firmware before may hold anything in the cartridge and save region: flash it once with --erase-all (docs/usage/esp32p4.md#find-the-port-and-flash).",
+      "chip": "esp32p4",
+      "flash": {
+        "flash_mode": "dio",
+        "flash_size": "16MB",
+        "flash_freq": "80m"
+      }
+    },
+    {
+      "name": "waveshare_none_esp32p4devkit_ili9341_es8311",
+      "description": "ESP32-P4: Waveshare ESP32-P4-Module DEV-KIT (formerly p4devkit1_ili9341), ILI9341, analog joystick, A, B, C, D, ES8311 codec",
+      "parts": [
+        {
+          "role": "bootloader",
+          "offset": "0x2000",
+          "file": "prg32-firmware-v1.9.5-esp32p4-waveshare_none_esp32p4devkit_ili9341_es8311-bootloader.bin",
+          "size": 22592,
+          "sha256": "19ded81df6737bc4533d94b089aa9f8b234c128bc1a1482dc98447920a4c26e7"
+        },
+        {
+          "role": "partition-table",
+          "offset": "0x8000",
+          "file": "prg32-firmware-v1.9.5-esp32p4-waveshare_none_esp32p4devkit_ili9341_es8311-partition-table.bin",
+          "size": 3072,
+          "sha256": "b416777f3418b0223c39c8ce3b88a1c7941fb9a01d8b2d7348ce2009ab05f71b"
+        },
+        {
+          "role": "app",
+          "offset": "0x10000",
+          "file": "prg32-firmware-v1.9.5-esp32p4-waveshare_none_esp32p4devkit_ili9341_es8311-app.bin",
+          "size": 1796544,
+          "sha256": "c45c405eb6d0cb478bffa2ca387d16593ad436c6b70b768d433be742b3b5452c"
+        }
+      ],
+      "note": "Connect the DEV-KIT's USB-UART port and give it with --port. A board that ran other firmware before may hold anything in the cartridge and save region: flash it once with --erase-all (docs/usage/esp32p4.md#find-the-port-and-flash).",
+      "chip": "esp32p4",
+      "flash": {
+        "flash_mode": "dio",
+        "flash_size": "16MB",
+        "flash_freq": "80m"
+      }
+    }
+  ]
+}

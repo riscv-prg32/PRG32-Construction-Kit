@@ -56,11 +56,11 @@ PYTHON_LANGUAGE_VERSION = 1
 
 # The portable PRG32 cartridge ABI the kit builds for. These copy
 # prg32/abi/abi_generated.py in the PRG32 SDK (tests check they still match).
-SDK_ABI = {"name": "prg32-portable-abi", "major": 1, "minor": 19, "hash": "0x23d9dda4"}
+SDK_ABI = {"name": "prg32-portable-abi", "major": 1, "minor": 22, "hash": "0x28080967"}
 # Older ABI hashes a firmware with SDK_ABI still runs (COMPATIBLE_ABI_HASHES there).
 SDK_COMPATIBLE_ABI_HASHES = (6563778, 1810294992, 638542134, 3011795237, 1907965475, 929398244, 210671594,
                              2772992999, 1414365762, 586275502, 3916664684, 539850119, 1640843061, 4263476643,
-                             161050056)
+                             161050056, 601480612, 1520689117, 3900678340)
 
 # Limits for archives coming from outside. They are far above any classroom
 # project and stop a "zip bomb" from filling the server's memory.

@@ -75,8 +75,8 @@ MANIFEST_NAMES = (MANIFEST_1_1_NAME, MANIFEST_NAME)   # the first one a release 
 CHIP = "esp32c6"                                      # the chip of every format 1.0 manifest
 SUPPORTED_CHIPS = ("esp32c6", "esp32p4")
 
-# Where each part may be written (PRG32 profiles/partitions_prg32.csv, the same table on both
-# chips). A part must start at its offset and end before the next region, so NVS (0x9000),
+# Where each part may be written (PRG32 profiles/partitions_prg32.csv; the ESP32-P4's
+# partitions_prg32_p4.csv starts with the same rows and adds cart8 to cart31 after them). A part must start at its offset and end before the next region, so NVS (0x9000),
 # phy_init (0xf000), the cartridge slots (0x210000), scores (0x310000) and saves (0x330000) are
 # never written by a release. Only the bootloader moves: the ESP32-P4 ROM loads it from 0x2000.
 PART_PLACES = {
@@ -92,7 +92,10 @@ CHIP_PART_PLACES = {
 TAG_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$")
 FILE_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,159}\.bin$")
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
-PROFILE_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
+# A short name (pcb1) up to v1.9.1, since then a profile ID: brand_carrier_board_video_audio (PRG32
+# docs/usage/profiles.md). The firmware reports at most 63 characters of it.
+PROFILE_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,62}$")
+MAX_PRESERVED = 64                        # names shown from "preserves": 36 since the ESP32-P4 has 32 slots
 
 MAX_LIST_BYTES = 4 * 1024 * 1024          # the GitHub releases API answer
 MAX_MANIFEST_BYTES = 256 * 1024
@@ -307,7 +310,7 @@ def validate_manifest(manifest: Any) -> dict[str, Any]:
         "esp_idf": str(manifest.get("esp_idf") or "")[:32],
         "chips": [chip for chip in SUPPORTED_CHIPS if any(item["chip"] == chip for item in checked)],
         "abi": {"major": abi.get("major"), "minor": abi.get("minor"), "hash": str(abi.get("hash") or "")[:24]},
-        "preserves": [str(item)[:32] for item in manifest.get("preserves") or [] if isinstance(item, str)][:32],
+        "preserves": [str(item)[:32] for item in manifest.get("preserves") or [] if isinstance(item, str)][:MAX_PRESERVED],
         "profiles": checked,
     }
     if form == RELEASE_FORMAT:              # kept for pages written for format 1.0

@@ -147,7 +147,7 @@ def test_a_full_erase_must_be_confirmed_and_is_the_only_erase(browser, firmware_
     choose(page, "breadboard2")
     assert not page.is_visible("#firmwareEraseWarning")
     page.check("#firmwareEraseAll")
-    assert page.is_visible("#firmwareEraseWarning") and "ALL eight cartridges" in page.text_content("#firmwareEraseWarning")
+    assert page.is_visible("#firmwareEraseWarning") and "ALL cartridges" in page.text_content("#firmwareEraseWarning")
     assert page.is_disabled("#firmwareFlash")
     page.check("#firmwareEraseConfirm")
     page.click("#firmwareFlash")

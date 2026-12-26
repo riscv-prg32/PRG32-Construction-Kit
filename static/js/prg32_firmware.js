@@ -12,8 +12,8 @@ export const RELEASE_FORMAT_1_1 = 'prg32-firmware-release-1.1';
 export const RELEASE_FORMATS = Object.freeze([RELEASE_FORMAT, RELEASE_FORMAT_1_1]);
 export const CHIP = 'esp32c6';           // the chip of every format 1.0 manifest
 
-// Where each part may be written (PRG32 profiles/partitions_prg32.csv, the same table on both
-// chips). Each part starts at its offset and ends before the next region: NVS (0x9000, Wi-Fi
+// Where each part may be written (PRG32 profiles/partitions_prg32.csv; the ESP32-P4's
+// partitions_prg32_p4.csv starts with the same rows and adds cart8 to cart31 after them). Each part starts at its offset and ends before the next region: NVS (0x9000, Wi-Fi
 // settings and calibration), the cartridge slots (0x210000), scores and saves are never written by
 // a release. These are the ESP32-C6 places; the ESP32-P4 ROM loads its bootloader from 0x2000.
 export const PART_PLACES = Object.freeze({
@@ -53,6 +53,18 @@ export function chipMatches(reported, chip) {
 export function usbFilters(chip) {
   if (chip) return CHIPS[chip] ? [...CHIPS[chip].usb] : [];
   return Object.values(CHIPS).flatMap(known => known.usb);
+}
+
+// Boards whose USB device is not their chip's usual one. A profile ID names its board in the third
+// of five fields (brand_carrier_board_video_audio, PRG32 docs/usage/profiles.md): the Olimex
+// ESP32-P4-PC is flashed through the ESP32-P4's own USB Serial/JTAG, not through a CH343 bridge.
+const BOARD_USB = Object.freeze({ esp32p4pc: CHIPS.esp32c6.usb });
+
+// The USB devices to offer for a profile: its board's, else its chip's.
+export function profileUsbFilters(chip, name) {
+  const fields = String(name || '').split('_');
+  const board = fields.length === 5 ? BOARD_USB[fields[2]] : undefined;
+  return board ? [...board] : usbFilters(chip);
 }
 
 // The ROM bootloader is reached at this speed; esptool-js changes it after loading its stub.

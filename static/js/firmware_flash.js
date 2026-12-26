@@ -14,7 +14,7 @@ import { ESPLoader, Transport } from '../vendor/esptool-js/0.7.0/bundle.js';
 import { ProtocolSession } from './prg32_usb_protocol.js';
 import {
   CHIPS, FLASH_BAUD, FirmwareError, chipMatches, findProfile, manifestProblems, orderedParts, overallProgress,
-  profileChip, sameVersion, usbFilters, verifiedImages, writeFlashOptions
+  profileChip, profileUsbFilters, sameVersion, usbFilters, verifiedImages, writeFlashOptions
 } from './prg32_firmware.js';
 
 const $release = $('#firmwareRelease');
@@ -304,7 +304,7 @@ async function allowedPorts(filters) {
 }
 
 // The board's port: the one allowed port of that USB device, else the browser's chooser offering
-// only that device (an ESP32-C6's USB Serial/JTAG, an ESP32-P4 DEV-KIT's CH343). Called before any
+// only that device (the USB Serial/JTAG of an ESP32-C6 or an Olimex ESP32-P4-PC, an ESP32-P4 DEV-KIT's CH343). Called before any
 // other await of the click, so the click still counts as the gesture Web Serial needs.
 async function choosePortFor(filters) {
   const allowed = await allowedPorts(filters);
@@ -312,13 +312,14 @@ async function choosePortFor(filters) {
   return navigator.serial.requestPort({ filters });
 }
 
-async function authorizedPrg32(previous, chip) {
-  const ports = await allowedPorts(usbFilters(chip));
+async function authorizedPrg32(previous, filters) {
+  const ports = await allowedPorts(filters);
   return ports.includes(previous) ? previous : (ports.length === 1 ? ports[0] : null);
 }
 
-function choosePortMessage(chip) {
-  return chip === 'esp32p4'
+function choosePortMessage(filters) {
+  const bridge = usbFilters('esp32p4')[0];
+  return filters.length === 1 && filters[0].usbVendorId === bridge.usbVendorId
     ? tr('js.firmware.choose_port_uart', 'Choose the USB-UART device of the ESP32-P4 DEV-KIT (WCH CH343).')
     : tr('js.firmware.choose_port', 'Choose the PRG32 USB device (the connector labelled USB).');
 }
@@ -328,11 +329,11 @@ function wait(milliseconds) {
 }
 
 // After the reset, ask the new firmware who it is (HELLO); without an answer, ask for RESET.
-async function confirmVersion(port, expected, chip) {
+async function confirmVersion(port, expected, filters) {
   say(tr('js.firmware.asking', 'Asking the PRG32 for its firmware version…'));
   for (let attempt = 0; attempt < HELLO_ATTEMPTS; attempt += 1) {
     await wait(BOOT_WAIT_MS);
-    const current = await authorizedPrg32(port, chip);
+    const current = await authorizedPrg32(port, filters);
     if (!current) continue;
     try {
       const hello = await readVersion(current);
@@ -360,6 +361,7 @@ async function flashFirmware() {
   if (eraseAll && !$eraseConfirm.is(':checked')) return;
   const chip = chipOf(profile);
   if (!CHIPS[chip]) return;
+  const filters = profileUsbFilters(chip, profile.name);
   state.busy = true;
   ready();
   $log.text('').addClass('d-none');
@@ -368,9 +370,9 @@ async function flashFirmware() {
   let transport = null;
   let port = null;
   try {
-    say(choosePortMessage(chip));
+    say(choosePortMessage(filters));
     // choosePortFor() runs before any other await, so the click still counts as the user gesture.
-    port = await choosePortFor(usbFilters(chip));
+    port = await choosePortFor(filters);
     await releasePort(port);
     // Checked again right before writing: exactly the bytes the manifest names.
     const images = await verifiedImages(profile, state.downloads);
@@ -385,7 +387,7 @@ async function flashFirmware() {
     transport = new Transport(port, false);
     const terminal = { clean() {}, writeLine(text) { appendLog(text); }, write(text) { appendLog(text); } };
     const loader = new ESPLoader({ transport, baudrate: FLASH_BAUD, terminal, debugLogging: false });
-    // esptool-js's own reset sequence (USB Serial/JTAG on the ESP32-C6, the DTR/RTS auto-reset of
+    // esptool-js's own reset sequence (USB Serial/JTAG on the ESP32-C6 and the Olimex ESP32-P4-PC, the DTR/RTS auto-reset of
     // the DEV-KIT's USB-UART bridge on the ESP32-P4) puts the chip into its ROM bootloader.
     const reported = await loader.main('default_reset');
     appendLog('Chip: ' + reported);
@@ -412,7 +414,7 @@ async function flashFirmware() {
     try { await transport.disconnect(); } catch (_error) { /* the board restarted */ }
     transport = null;
     phase = 'checking';
-    await confirmVersion(port, manifest.version, chip);
+    await confirmVersion(port, manifest.version, filters);
   } catch (error) {
     const message = phase === 'checking' ? firmwareMessage(error) : serialMessage(error, phase, chip);
     say(message, 'danger');
@@ -432,10 +434,10 @@ async function readFirmwareVersion() {
   let phase = 'opening';
   // The chosen profile's chip, else any board the page knows (an ESP32-C6 or an ESP32-P4 DEV-KIT).
   const profile = chosenProfile();
-  const chip = profile ? chipOf(profile) : '';
+  const filters = profile ? profileUsbFilters(chipOf(profile), profile.name) : usbFilters();
   try {
-    say(chip ? choosePortMessage(chip) : tr('js.firmware.choose_port', 'Choose the PRG32 USB device (the connector labelled USB).'));
-    const port = await choosePortFor(usbFilters(chip));
+    say(choosePortMessage(filters));
+    const port = await choosePortFor(filters);
     phase = 'open';
     say(tr('js.firmware.asking', 'Asking the PRG32 for its firmware version…'));
     const hello = await readVersion(port);

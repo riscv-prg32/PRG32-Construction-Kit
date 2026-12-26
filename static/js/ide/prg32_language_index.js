@@ -2,9 +2,9 @@
 // Do not edit: run  python3 tools/build_language_index.py  (ADR-0014).
 (function (root) { 'use strict'; root.PRG32LanguageIndex = {
  "abi": {
-  "hash": "0x23d9dda4",
+  "hash": "0x28080967",
   "major": 1,
-  "minor": 19,
+  "minor": 22,
   "name": "prg32-portable-abi"
  },
  "asm": {
@@ -1109,1225 +1109,1344 @@
    {
     "doc": "",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 478,
+    "line": 506,
     "name": "PRG32_AUDIO_BLOCK_MAGIC",
     "value": "\"AUD0\""
    },
    {
     "doc": "",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 479,
+    "line": 507,
     "name": "PRG32_AUDIO_BLOCK_VERSION",
     "value": "1"
    },
    {
     "doc": "Music and SFX buses and lost voices (Phase D increment 6, feature PRG32_FEATURE_AUDIO_BUSES; docs/software/audio_engine.md#buses-and-lost-voices). Voices the tracker starts play on the music bus; voices a cartridge starts play on the bus of their channel (SFX unless prg32_audio_set_channel_bus moved it), and play_sample always on the SFX bus. A bus volume of 255 is unity, so a cartridge that never sets one sounds as before.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 480,
+    "line": 508,
     "name": "PRG32_AUDIO_BUS_COUNT",
     "value": "2u"
    },
    {
     "doc": "Music and SFX buses and lost voices (Phase D increment 6, feature PRG32_FEATURE_AUDIO_BUSES; docs/software/audio_engine.md#buses-and-lost-voices). Voices the tracker starts play on the music bus; voices a cartridge starts play on the bus of their channel (SFX unless prg32_audio_set_channel_bus moved it), and play_sample always on the SFX bus. A bus volume of 255 is unity, so a cartridge that never sets one sounds as before.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 481,
+    "line": 509,
     "name": "PRG32_AUDIO_BUS_MUSIC",
     "value": "0u"
    },
    {
     "doc": "Music and SFX buses and lost voices (Phase D increment 6, feature PRG32_FEATURE_AUDIO_BUSES; docs/software/audio_engine.md#buses-and-lost-voices). Voices the tracker starts play on the music bus; voices a cartridge starts play on the bus of their channel (SFX unless prg32_audio_set_channel_bus moved it), and play_sample always on the SFX bus. A bus volume of 255 is unity, so a cartridge that never sets one sounds as before.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 482,
+    "line": 510,
     "name": "PRG32_AUDIO_BUS_SFX",
     "value": "1u"
    },
    {
     "doc": "Kinds for prg32_audio_loss_count: a voice taken from another sound because every voice was busy (play_sample takes voice 0); a sounding voice cut by a start from the other bus on its channel; a requested note or sample that did not start (channel past the voices, unregistered instrument, missing sample).",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 483,
+    "line": 511,
     "name": "PRG32_AUDIO_LOSS_DROPPED",
     "value": "2u"
    },
    {
     "doc": "Increment 14 (voice handles): a handle call on a voice that has ended or now plays another sound; the call does nothing.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 484,
+    "line": 512,
     "name": "PRG32_AUDIO_LOSS_KINDS",
     "value": "7u"
    },
    {
     "doc": "Increment 7 (scheduled commands): a scheduled call whose time had already come when it was queued (it acts at the next millisecond), and a scheduled call refused because the queue was full.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 485,
+    "line": 513,
     "name": "PRG32_AUDIO_LOSS_LATE",
     "value": "3u"
    },
    {
     "doc": "Kinds for prg32_audio_loss_count: a voice taken from another sound because every voice was busy (play_sample takes voice 0); a sounding voice cut by a start from the other bus on its channel; a requested note or sample that did not start (channel past the voices, unregistered instrument, missing sample).",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 486,
+    "line": 514,
     "name": "PRG32_AUDIO_LOSS_OVERRIDDEN",
     "value": "1u"
    },
    {
     "doc": "Increment 7 (scheduled commands): a scheduled call whose time had already come when it was queued (it acts at the next millisecond), and a scheduled call refused because the queue was full.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 487,
+    "line": 515,
     "name": "PRG32_AUDIO_LOSS_QUEUE_FULL",
     "value": "4u"
    },
    {
     "doc": "Increment 8 (voice reserves): a start refused because it would take a voice the other bus has reserved.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 488,
+    "line": 516,
     "name": "PRG32_AUDIO_LOSS_RESERVED",
     "value": "5u"
    },
    {
     "doc": "Increment 14 (voice handles): a handle call on a voice that has ended or now plays another sound; the call does nothing.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 489,
+    "line": 517,
     "name": "PRG32_AUDIO_LOSS_STALE",
     "value": "6u"
    },
    {
     "doc": "Kinds for prg32_audio_loss_count: a voice taken from another sound because every voice was busy (play_sample takes voice 0); a sounding voice cut by a start from the other bus on its channel; a requested note or sample that did not start (channel past the voices, unregistered instrument, missing sample).",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 490,
+    "line": 518,
     "name": "PRG32_AUDIO_LOSS_STOLEN",
     "value": "0u"
    },
    {
     "doc": "Channel mix per bus and scheduled mix calls (Phase D increment 13, feature PRG32_FEATURE_AUDIO_MIX; docs/software/audio_engine.md#channel-mix-per-bus). In the shared mix mode, the default, every channel has one volume and pan, used by whatever voice plays on it: a track's SET_VOLUME changes a sound effect on that channel, and a sound effect's volume becomes the volume of the track's next notes there (findings 4 and 9). In the per-bus mode each channel has one mix for the music bus (the tracker, the MOD player, notes on channels moved to it) and one for the SFX bus; a voice uses and its start writes its own bus's mix, and prg32_audio_set_channel_volume and _pan set the mix of the channel's bus (prg32_audio_set_channel_bus). Switching to the per-bus mode copies the shared mix to the SFX mix, so no voice changes at the switch. Every cartridge load returns to the shared mode. prg32_audio_set_mix_mode returns 0, or -1 for an unknown mode (nothing changes). The _at calls queue the immediate call for engine millisecond at_ms, as prg32_audio_note_at does (same queue, return values, and late and queue-full counts); an argument the immediate call ignores is found when the call runs and ignored then.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 491,
+    "line": 519,
     "name": "PRG32_AUDIO_MIX_PER_BUS",
     "value": "1u"
    },
    {
     "doc": "Channel mix per bus and scheduled mix calls (Phase D increment 13, feature PRG32_FEATURE_AUDIO_MIX; docs/software/audio_engine.md#channel-mix-per-bus). In the shared mix mode, the default, every channel has one volume and pan, used by whatever voice plays on it: a track's SET_VOLUME changes a sound effect on that channel, and a sound effect's volume becomes the volume of the track's next notes there (findings 4 and 9). In the per-bus mode each channel has one mix for the music bus (the tracker, the MOD player, notes on channels moved to it) and one for the SFX bus; a voice uses and its start writes its own bus's mix, and prg32_audio_set_channel_volume and _pan set the mix of the channel's bus (prg32_audio_set_channel_bus). Switching to the per-bus mode copies the shared mix to the SFX mix, so no voice changes at the switch. Every cartridge load returns to the shared mode. prg32_audio_set_mix_mode returns 0, or -1 for an unknown mode (nothing changes). The _at calls queue the immediate call for engine millisecond at_ms, as prg32_audio_note_at does (same queue, return values, and late and queue-full counts); an argument the immediate call ignores is found when the call runs and ignored then.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 492,
+    "line": 520,
     "name": "PRG32_AUDIO_MIX_SHARED",
     "value": "0u"
    },
    {
     "doc": "MOD playback (Phase D increment 9, feature PRG32_FEATURE_AUDIO_MOD; docs/software/audio_engine.md#mod-playback). A 4-channel ProTracker module (\"M.K.\", \"M!K!\", \"4CHN\" or \"FLT4\") plays from the cartridge's own memory, which must stay valid while it plays, on voices 0 to 3 and the music bus. With PRG32_FEATURE_AUDIO_MOD_EXTENDED (increment 12) a module may have 1 to 32 channels (\"6CHN\", \"8CHN\", \"16CH\", ...), channel c on voice c, up to the engine's voice count (prg32_audio_voice_count), and the E commands, 8xx and E8x panning play; older firmware refuses such a module with PRG32_AUDIO_MOD_ERR_FORMAT and ignores the E commands it lacks. With PRG32_FEATURE_AUDIO_MOD_INVERT_LOOP (increment 19) EFx inverts the bytes of a sample's loop, kept in RAM: the module's memory is still only read. It replaces a playing AUD0 track, and prg32_audio_play_track stops it. prg32_audio_mod_play returns 0, or a PRG32_AUDIO_MOD_ERR_* value and plays nothing. prg32_audio_mod_position is (order << 8) | row while it plays, PRG32_AUDIO_MOD_STOPPED otherwise.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 493,
+    "line": 521,
     "name": "PRG32_AUDIO_MOD_ERR_ARGS",
     "value": "(-1)"
    },
    {
     "doc": "More channels than the engine has voices (increment 12).",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 494,
+    "line": 522,
     "name": "PRG32_AUDIO_MOD_ERR_CHANNELS",
     "value": "(-5)"
    },
    {
     "doc": "MOD playback (Phase D increment 9, feature PRG32_FEATURE_AUDIO_MOD; docs/software/audio_engine.md#mod-playback). A 4-channel ProTracker module (\"M.K.\", \"M!K!\", \"4CHN\" or \"FLT4\") plays from the cartridge's own memory, which must stay valid while it plays, on voices 0 to 3 and the music bus. With PRG32_FEATURE_AUDIO_MOD_EXTENDED (increment 12) a module may have 1 to 32 channels (\"6CHN\", \"8CHN\", \"16CH\", ...), channel c on voice c, up to the engine's voice count (prg32_audio_voice_count), and the E commands, 8xx and E8x panning play; older firmware refuses such a module with PRG32_AUDIO_MOD_ERR_FORMAT and ignores the E commands it lacks. With PRG32_FEATURE_AUDIO_MOD_INVERT_LOOP (increment 19) EFx inverts the bytes of a sample's loop, kept in RAM: the module's memory is still only read. It replaces a playing AUD0 track, and prg32_audio_play_track stops it. prg32_audio_mod_play returns 0, or a PRG32_AUDIO_MOD_ERR_* value and plays nothing. prg32_audio_mod_position is (order << 8) | row while it plays, PRG32_AUDIO_MOD_STOPPED otherwise.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 495,
+    "line": 523,
     "name": "PRG32_AUDIO_MOD_ERR_FORMAT",
     "value": "(-2)"
    },
    {
     "doc": "Returned only by firmware without PRG32_FEATURE_AUDIO_LONG_SAMPLES, for a sample over 65535 bytes; since increment 10 every sample length plays.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 496,
+    "line": 524,
     "name": "PRG32_AUDIO_MOD_ERR_SAMPLE",
     "value": "(-4)"
    },
    {
     "doc": "MOD playback (Phase D increment 9, feature PRG32_FEATURE_AUDIO_MOD; docs/software/audio_engine.md#mod-playback). A 4-channel ProTracker module (\"M.K.\", \"M!K!\", \"4CHN\" or \"FLT4\") plays from the cartridge's own memory, which must stay valid while it plays, on voices 0 to 3 and the music bus. With PRG32_FEATURE_AUDIO_MOD_EXTENDED (increment 12) a module may have 1 to 32 channels (\"6CHN\", \"8CHN\", \"16CH\", ...), channel c on voice c, up to the engine's voice count (prg32_audio_voice_count), and the E commands, 8xx and E8x panning play; older firmware refuses such a module with PRG32_AUDIO_MOD_ERR_FORMAT and ignores the E commands it lacks. With PRG32_FEATURE_AUDIO_MOD_INVERT_LOOP (increment 19) EFx inverts the bytes of a sample's loop, kept in RAM: the module's memory is still only read. It replaces a playing AUD0 track, and prg32_audio_play_track stops it. prg32_audio_mod_play returns 0, or a PRG32_AUDIO_MOD_ERR_* value and plays nothing. prg32_audio_mod_position is (order << 8) | row while it plays, PRG32_AUDIO_MOD_STOPPED otherwise.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 497,
+    "line": 525,
     "name": "PRG32_AUDIO_MOD_ERR_TRUNCATED",
     "value": "(-3)"
    },
    {
     "doc": "MOD playback (Phase D increment 9, feature PRG32_FEATURE_AUDIO_MOD; docs/software/audio_engine.md#mod-playback). A 4-channel ProTracker module (\"M.K.\", \"M!K!\", \"4CHN\" or \"FLT4\") plays from the cartridge's own memory, which must stay valid while it plays, on voices 0 to 3 and the music bus. With PRG32_FEATURE_AUDIO_MOD_EXTENDED (increment 12) a module may have 1 to 32 channels (\"6CHN\", \"8CHN\", \"16CH\", ...), channel c on voice c, up to the engine's voice count (prg32_audio_voice_count), and the E commands, 8xx and E8x panning play; older firmware refuses such a module with PRG32_AUDIO_MOD_ERR_FORMAT and ignores the E commands it lacks. With PRG32_FEATURE_AUDIO_MOD_INVERT_LOOP (increment 19) EFx inverts the bytes of a sample's loop, kept in RAM: the module's memory is still only read. It replaces a playing AUD0 track, and prg32_audio_play_track stops it. prg32_audio_mod_play returns 0, or a PRG32_AUDIO_MOD_ERR_* value and plays nothing. prg32_audio_mod_position is (order << 8) | row while it plays, PRG32_AUDIO_MOD_STOPPED otherwise.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 498,
+    "line": 526,
     "name": "PRG32_AUDIO_MOD_LOOP",
     "value": "(1u << 0)"
    },
    {
     "doc": "More channels than the engine has voices (increment 12).",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 499,
+    "line": 527,
     "name": "PRG32_AUDIO_MOD_STOPPED",
     "value": "0xffffffffu"
    },
    {
     "doc": "",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 500,
+    "line": 528,
     "name": "PRG32_AUDIO_PAN_CENTER",
     "value": "0"
    },
    {
     "doc": "",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 501,
+    "line": 529,
     "name": "PRG32_AUDIO_PAN_LEFT",
     "value": "(-64)"
    },
    {
     "doc": "",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 502,
+    "line": 530,
     "name": "PRG32_AUDIO_PAN_RIGHT",
     "value": "63"
    },
    {
     "doc": "Phase D increment 5 (docs/software/audio_engine.md#16-bit-samples-and-interpolation). PCM16: the data is signed 16-bit little-endian, two bytes per sample; length, loop_start, and loop_end still count samples. A cartridge whose AUDIO block holds one requires PRG32_FEATURE_AUDIO_PCM16: older firmware would read the bytes as 8-bit samples. INTERPOLATE: linear interpolation between neighbouring samples instead of the nearest one, for 8-bit and 16-bit data; older firmware ignores it and plays the nearest sample. Samples with neither flag play exactly as before.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 503,
+    "line": 531,
     "name": "PRG32_AUDIO_SAMPLE_INTERPOLATE",
     "value": "(1u << 2)"
    },
    {
     "doc": "",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 504,
+    "line": 532,
     "name": "PRG32_AUDIO_SAMPLE_LOOP",
     "value": "(1u << 0)"
    },
    {
     "doc": "Phase D increment 5 (docs/software/audio_engine.md#16-bit-samples-and-interpolation). PCM16: the data is signed 16-bit little-endian, two bytes per sample; length, loop_start, and loop_end still count samples. A cartridge whose AUDIO block holds one requires PRG32_FEATURE_AUDIO_PCM16: older firmware would read the bytes as 8-bit samples. INTERPOLATE: linear interpolation between neighbouring samples instead of the nearest one, for 8-bit and 16-bit data; older firmware ignores it and plays the nearest sample. Samples with neither flag play exactly as before.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 505,
+    "line": 533,
     "name": "PRG32_AUDIO_SAMPLE_PCM16",
     "value": "(1u << 1)"
    },
    {
     "doc": "Scheduled commands (Phase D increment 7, feature PRG32_FEATURE_AUDIO_SCHEDULE; docs/software/audio_engine.md#scheduled-commands). prg32_audio_clock_ms is engine time: the whole milliseconds the engine has rendered. A call scheduled for engine millisecond `at_ms` acts from the first frame of that millisecond, as a tracker event does, whatever the buffer size and whenever the cartridge's frame runs. The queue holds PRG32_AUDIO_SCHEDULE_SLOTS calls; the _at calls return 0 when queued and -1 when the queue is full.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 506,
+    "line": 534,
     "name": "PRG32_AUDIO_SCHEDULE_SLOTS",
     "value": "32u"
    },
    {
     "doc": "Values 0..63 remain ordinary PCM sample slots.  Bit 15 selects a procedural instrument without changing prg32_instrument_desc_t.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 507,
+    "line": 535,
     "name": "PRG32_AUDIO_SYNTH_MARKER",
     "value": "0x8000u"
    },
    {
     "doc": "Values 0..63 remain ordinary PCM sample slots.  Bit 15 selects a procedural instrument without changing prg32_instrument_desc_t.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 508,
+    "line": 536,
     "name": "PRG32_AUDIO_SYNTH_WAVE_NOISE",
     "value": "3u"
    },
    {
     "doc": "Values 0..63 remain ordinary PCM sample slots.  Bit 15 selects a procedural instrument without changing prg32_instrument_desc_t.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 509,
+    "line": 537,
     "name": "PRG32_AUDIO_SYNTH_WAVE_PULSE",
     "value": "2u"
    },
    {
     "doc": "Values 0..63 remain ordinary PCM sample slots.  Bit 15 selects a procedural instrument without changing prg32_instrument_desc_t.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 510,
+    "line": 538,
     "name": "PRG32_AUDIO_SYNTH_WAVE_SAW",
     "value": "1u"
    },
    {
     "doc": "Values 0..63 remain ordinary PCM sample slots.  Bit 15 selects a procedural instrument without changing prg32_instrument_desc_t.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 511,
+    "line": 539,
     "name": "PRG32_AUDIO_SYNTH_WAVE_TRIANGLE",
     "value": "0u"
    },
    {
     "doc": "Voice handles and sample release (Phase D increment 14, feature PRG32_FEATURE_AUDIO_HANDLES; docs/software/audio_engine.md#voice-handles). play_sample and note_on name a voice by its number, and that number soon plays something else: the sample ends and the voice starts another sound, or the tracker takes it. A handle names one start of one voice: each voice counts its starts (its generation), and a handle is (generation << 8) | voice, always above 0. A handle call acts only while that voice still plays that start (a synth note's release included); otherwise it does nothing, returns PRG32_AUDIO_VOICE_ERR_STALE and counts PRG32_AUDIO_LOSS_STALE. prg32_audio_voice_playing asks without counting. The volume and pan calls change the voice alone, never its channel's mix. prg32_audio_play_sample_handle is play_sample_pan; prg32_audio_note_handle is prg32_audio_note (duration_ms 0: until released), except that a note that does not start sets no timer (finding 3). Both return the handle, or -1 (nothing started) or -2 (refused for the other bus's reserve). prg32_audio_release_sample stops every voice playing a registered sample and forgets it; once it returns, the engine never reads the sample's memory again, so the cartridge may reuse it. It returns the number of voices it stopped, or -1 for a sample number past the table.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 512,
+    "line": 540,
     "name": "PRG32_AUDIO_VOICE_ERR_KIND",
     "value": "(-3)"
    },
    {
     "doc": "Voice handles and sample release (Phase D increment 14, feature PRG32_FEATURE_AUDIO_HANDLES; docs/software/audio_engine.md#voice-handles). play_sample and note_on name a voice by its number, and that number soon plays something else: the sample ends and the voice starts another sound, or the tracker takes it. A handle names one start of one voice: each voice counts its starts (its generation), and a handle is (generation << 8) | voice, always above 0. A handle call acts only while that voice still plays that start (a synth note's release included); otherwise it does nothing, returns PRG32_AUDIO_VOICE_ERR_STALE and counts PRG32_AUDIO_LOSS_STALE. prg32_audio_voice_playing asks without counting. The volume and pan calls change the voice alone, never its channel's mix. prg32_audio_play_sample_handle is play_sample_pan; prg32_audio_note_handle is prg32_audio_note (duration_ms 0: until released), except that a note that does not start sets no timer (finding 3). Both return the handle, or -1 (nothing started) or -2 (refused for the other bus's reserve). prg32_audio_release_sample stops every voice playing a registered sample and forgets it; once it returns, the engine never reads the sample's memory again, so the cartridge may reuse it. It returns the number of voices it stopped, or -1 for a sample number past the table.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 513,
+    "line": 541,
     "name": "PRG32_AUDIO_VOICE_ERR_RESERVED",
     "value": "(-2)"
    },
    {
     "doc": "Voice handles and sample release (Phase D increment 14, feature PRG32_FEATURE_AUDIO_HANDLES; docs/software/audio_engine.md#voice-handles). play_sample and note_on name a voice by its number, and that number soon plays something else: the sample ends and the voice starts another sound, or the tracker takes it. A handle names one start of one voice: each voice counts its starts (its generation), and a handle is (generation << 8) | voice, always above 0. A handle call acts only while that voice still plays that start (a synth note's release included); otherwise it does nothing, returns PRG32_AUDIO_VOICE_ERR_STALE and counts PRG32_AUDIO_LOSS_STALE. prg32_audio_voice_playing asks without counting. The volume and pan calls change the voice alone, never its channel's mix. prg32_audio_play_sample_handle is play_sample_pan; prg32_audio_note_handle is prg32_audio_note (duration_ms 0: until released), except that a note that does not start sets no timer (finding 3). Both return the handle, or -1 (nothing started) or -2 (refused for the other bus's reserve). prg32_audio_release_sample stops every voice playing a registered sample and forgets it; once it returns, the engine never reads the sample's memory again, so the cartridge may reuse it. It returns the number of voices it stopped, or -1 for a sample number past the table.",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 514,
+    "line": 542,
     "name": "PRG32_AUDIO_VOICE_ERR_STALE",
     "value": "(-1)"
    },
    {
     "doc": "Firmware-owned status-band identifiers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 515,
+    "line": 543,
     "name": "PRG32_BAND_BOTTOM",
     "value": "1"
    },
    {
     "doc": "Firmware-owned status-band identifiers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 516,
+    "line": 544,
     "name": "PRG32_BAND_TOP",
     "value": "0"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 517,
+    "line": 545,
     "name": "PRG32_BTN_A",
     "value": "(1u << 4)"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 518,
+    "line": 546,
     "name": "PRG32_BTN_B",
     "value": "(1u << 5)"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 519,
+    "line": 547,
     "name": "PRG32_BTN_C",
     "value": "(1u << 7)"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 520,
+    "line": 548,
     "name": "PRG32_BTN_D",
     "value": "(1u << 8)"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 521,
+    "line": 549,
     "name": "PRG32_BTN_DOWN",
     "value": "(1u << 3)"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 522,
+    "line": 550,
     "name": "PRG32_BTN_L",
     "value": "(1u << 9)"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 523,
+    "line": 551,
     "name": "PRG32_BTN_LEFT",
     "value": "(1u << 0)"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 524,
+    "line": 552,
     "name": "PRG32_BTN_R",
     "value": "(1u << 10)"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 525,
+    "line": 553,
     "name": "PRG32_BTN_RIGHT",
     "value": "(1u << 1)"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 526,
+    "line": 554,
     "name": "PRG32_BTN_SELECT",
     "value": "PRG32_BTN_START"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 527,
+    "line": 555,
     "name": "PRG32_BTN_START",
     "value": "(1u << 6)"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 528,
+    "line": 556,
     "name": "PRG32_BTN_UP",
     "value": "(1u << 2)"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 529,
+    "line": 557,
     "name": "PRG32_CART_ABI_MAJOR",
     "value": "1"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 530,
+    "line": 558,
     "name": "PRG32_CART_ABI_MINOR",
     "value": "1"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 531,
+    "line": 559,
     "name": "PRG32_CART_ARCH_ESP32C6",
     "value": "\"esp32c6\""
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 532,
+    "line": 560,
     "name": "PRG32_CART_ARCH_QEMU",
     "value": "\"qemu\""
    },
    {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 561,
+    "name": "PRG32_CART_CARD_NAME_MAX",
+    "value": "64u /* bytes of a name buffer, with the NUL */"
+   },
+   {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 533,
+    "line": 562,
     "name": "PRG32_CART_COLOPHON_ABI",
     "value": "\"prg32-colophon-1.0\""
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 534,
+    "line": 563,
     "name": "PRG32_CART_FLAG_ABI_TABLE",
     "value": "(1u << 2)"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 535,
+    "line": 564,
     "name": "PRG32_CART_FLAG_AUDIO_BLOCK",
     "value": "(1u << 0)"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 536,
+    "line": 565,
     "name": "PRG32_CART_FLAG_MULTIPLAYER",
     "value": "(1u << 1)"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 537,
+    "line": 566,
     "name": "PRG32_CART_FLAG_RELOCATABLE",
     "value": "(1u << 3)"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 538,
+    "line": 567,
     "name": "PRG32_CART_LOAD_ADDR",
     "value": "0x40800000u"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 539,
+    "line": 568,
     "name": "PRG32_CART_MAGIC",
     "value": "\"PRG2\""
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 540,
+    "line": 569,
     "name": "PRG32_CART_MAX_SIZE",
     "value": "((uint32_t)CONFIG_PRG32_CART_MAX_KIB * 1024u)"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 541,
+    "line": 570,
     "name": "PRG32_CART_META_ABI",
     "value": "\"prg32-metadata-1.0\""
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 542,
+    "line": 571,
     "name": "PRG32_CART_META_BLOCK_COLOPHON",
     "value": "\"COLO\""
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 543,
+    "line": 572,
     "name": "PRG32_CART_META_BLOCK_ICON",
     "value": "\"ICON\""
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 544,
+    "line": 573,
     "name": "PRG32_CART_META_BLOCK_META",
     "value": "\"META\""
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 545,
+    "line": 574,
     "name": "PRG32_CART_META_BLOCK_SCREENSHOT",
     "value": "\"SCRN\""
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 546,
+    "line": 575,
     "name": "PRG32_CART_META_BLOCK_SIGNATURE",
     "value": "\"SIGN\""
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 547,
+    "line": 576,
     "name": "PRG32_CART_META_MAGIC",
     "value": "\"PRG32META\""
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 548,
+    "line": 577,
     "name": "PRG32_CART_META_VERSION",
     "value": "1"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 549,
+    "line": 578,
     "name": "PRG32_CART_NAME_LEN",
     "value": "32"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 550,
+    "line": 579,
     "name": "PRG32_CART_RAM_SIZE",
     "value": "((uint32_t)CONFIG_PRG32_CART_RAM_KIB * 1024u)"
    },
    {
-    "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
+    "doc": "Cartridge slots cart0..cartN-1: 8 on ESP32-C6 and QEMU, 32 on the ESP32-P4 (CONFIG_PRG32_CART_SLOT_COUNT, profiles/partitions_prg32_p4.csv). Not part of the cartridge ABI; hosts read the count from HELLO's \"slots\" field (docs/software/usb_protocol.md).",
     "header": "components/prg32/include/prg32.h",
-    "line": 551,
+    "line": 580,
     "name": "PRG32_CART_SLOT_COUNT",
-    "value": "8"
+    "value": "CONFIG_PRG32_CART_SLOT_COUNT"
+   },
+   {
+    "doc": "The most slots any build has: the slot-name tables are this long.",
+    "header": "components/prg32/include/prg32.h",
+    "line": 581,
+    "name": "PRG32_CART_SLOT_COUNT_MAX",
+    "value": "32"
    },
    {
     "doc": "Common RGB565 colors. Custom colors use RRRRRGGGGGGBBBBB packing.",
     "header": "components/prg32/include/prg32.h",
-    "line": 552,
+    "line": 582,
     "name": "PRG32_COLOR_BLACK",
     "value": "0x0000"
    },
    {
     "doc": "Common RGB565 colors. Custom colors use RRRRRGGGGGGBBBBB packing.",
     "header": "components/prg32/include/prg32.h",
-    "line": 553,
+    "line": 583,
     "name": "PRG32_COLOR_BLUE",
     "value": "0x001f"
    },
    {
     "doc": "Common RGB565 colors. Custom colors use RRRRRGGGGGGBBBBB packing.",
     "header": "components/prg32/include/prg32.h",
-    "line": 554,
+    "line": 584,
     "name": "PRG32_COLOR_CYAN",
     "value": "0x07ff"
    },
    {
     "doc": "Common RGB565 colors. Custom colors use RRRRRGGGGGGBBBBB packing.",
     "header": "components/prg32/include/prg32.h",
-    "line": 555,
+    "line": 585,
     "name": "PRG32_COLOR_GREEN",
     "value": "0x07e0"
    },
    {
     "doc": "Common RGB565 colors. Custom colors use RRRRRGGGGGGBBBBB packing.",
     "header": "components/prg32/include/prg32.h",
-    "line": 556,
+    "line": 586,
     "name": "PRG32_COLOR_MAGENTA",
     "value": "0xf81f"
    },
    {
     "doc": "Common RGB565 colors. Custom colors use RRRRRGGGGGGBBBBB packing.",
     "header": "components/prg32/include/prg32.h",
-    "line": 557,
+    "line": 587,
     "name": "PRG32_COLOR_RED",
     "value": "0xf800"
    },
    {
     "doc": "Common RGB565 colors. Custom colors use RRRRRGGGGGGBBBBB packing.",
     "header": "components/prg32/include/prg32.h",
-    "line": 558,
+    "line": 588,
     "name": "PRG32_COLOR_WHITE",
     "value": "0xffff"
    },
    {
     "doc": "Common RGB565 colors. Custom colors use RRRRRGGGGGGBBBBB packing.",
     "header": "components/prg32/include/prg32.h",
-    "line": 559,
+    "line": 589,
     "name": "PRG32_COLOR_YELLOW",
     "value": "0xffe0"
    },
    {
     "doc": "",
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 560,
+    "line": 590,
     "name": "PRG32_DEFAULT_INSTRUMENT_ID",
     "value": "0"
    },
    {
-    "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
+    "doc": "The most slots any build has: the slot-name tables are this long.",
     "header": "components/prg32/include/prg32.h",
-    "line": 561,
+    "line": 591,
     "name": "PRG32_FIRMWARE_VERSION",
     "value": "\"dev\""
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 562,
+    "line": 592,
     "name": "PRG32_GAME_H",
     "value": "200"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 563,
+    "line": 593,
     "name": "PRG32_GAME_W",
     "value": "320"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 564,
+    "line": 594,
     "name": "PRG32_IMPORT_MODEL_ABI_TABLE",
     "value": "1u"
    },
    {
     "doc": "Cartridge binary-format constants. These values are consumed by packaging tools and the runtime loader; changing one invalidates stored binaries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 565,
+    "line": 595,
     "name": "PRG32_IMPORT_MODEL_LEGACY_ABSOLUTE",
     "value": "0u"
    },
    {
     "doc": "Controller bitmask, bits 0..10. SELECT and START are names for the same physical input. L and R are the left and right bumpers.",
     "header": "components/prg32/include/prg32.h",
-    "line": 566,
+    "line": 596,
     "name": "PRG32_INPUT_BUTTONS_MASK",
     "value": "0x7ffu"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 567,
+    "line": 597,
     "name": "PRG32_KEY_BACKSPACE",
     "value": "8u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 568,
+    "line": 598,
+    "name": "PRG32_KEY_CHAR_MASK",
+    "value": "0x00FFu /* the character of a typed key */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 599,
     "name": "PRG32_KEY_DELETE",
     "value": "127u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 569,
+    "line": 600,
     "name": "PRG32_KEY_ENTER",
     "value": "10u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 570,
+    "line": 601,
     "name": "PRG32_KEY_ESCAPE",
     "value": "27u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 571,
+    "line": 602,
+    "name": "PRG32_KEY_MOD_ALT",
+    "value": "0x0200u   /* Left or Right Alt was held */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 603,
+    "name": "PRG32_KEY_MOD_CTRL",
+    "value": "0x0100u  /* Left or Right Ctrl was held */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 604,
     "name": "PRG32_KEY_NONE",
     "value": "0u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 572,
+    "line": 605,
     "name": "PRG32_KEY_TAB",
     "value": "9u"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 573,
+    "line": 606,
     "name": "PRG32_LCD_H",
     "value": "240"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 574,
+    "line": 607,
     "name": "PRG32_LCD_W",
     "value": "320"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 575,
+    "line": 608,
     "name": "PRG32_MOUSE_BACK",
     "value": "0x08u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 576,
+    "line": 609,
     "name": "PRG32_MOUSE_FORWARD",
     "value": "0x10u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 577,
+    "line": 610,
     "name": "PRG32_MOUSE_LEFT",
     "value": "0x01u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 578,
+    "line": 611,
     "name": "PRG32_MOUSE_MIDDLE",
     "value": "0x04u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 579,
+    "line": 612,
     "name": "PRG32_MOUSE_RIGHT",
     "value": "0x02u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32_multiplayer.h",
-    "line": 580,
+    "line": 613,
     "name": "PRG32_MP_FLAG_ENABLE",
     "value": "(1u << 0)"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32_multiplayer.h",
-    "line": 581,
+    "line": 614,
     "name": "PRG32_MP_MAX_PEERS",
     "value": "8"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 582,
+    "line": 615,
     "name": "PRG32_PARALLAX_1X",
     "value": "256"
    },
    {
     "doc": "Public, append-only performance broker ABI. Every descriptor starts with a contract version and byte size so future firmware can extend it safely.",
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 583,
+    "line": 616,
     "name": "PRG32_PERF_ABI_VERSION",
     "value": "1u"
    },
    {
     "doc": "Public, append-only performance broker ABI. Every descriptor starts with a contract version and byte size so future firmware can extend it safely.",
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 584,
+    "line": 617,
     "name": "PRG32_PERF_COLOR_CUSTOM",
     "value": "2u"
    },
    {
     "doc": "Public, append-only performance broker ABI. Every descriptor starts with a contract version and byte size so future firmware can extend it safely.",
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 585,
+    "line": 618,
     "name": "PRG32_PERF_COLOR_INDEXED",
     "value": "1u"
    },
    {
     "doc": "Public, append-only performance broker ABI. Every descriptor starts with a contract version and byte size so future firmware can extend it safely.",
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 586,
+    "line": 619,
     "name": "PRG32_PERF_COLOR_RGB565",
     "value": "0u"
    },
    {
     "doc": "Public, append-only performance broker ABI. Every descriptor starts with a contract version and byte size so future firmware can extend it safely.",
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 587,
+    "line": 620,
     "name": "PRG32_PERF_STATE_ABORTED",
     "value": "3u"
    },
    {
     "doc": "Public, append-only performance broker ABI. Every descriptor starts with a contract version and byte size so future firmware can extend it safely.",
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 588,
+    "line": 621,
     "name": "PRG32_PERF_STATE_COMPLETE",
     "value": "2u"
    },
    {
     "doc": "Public, append-only performance broker ABI. Every descriptor starts with a contract version and byte size so future firmware can extend it safely.",
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 589,
+    "line": 622,
     "name": "PRG32_PERF_STATE_IDLE",
     "value": "0u"
    },
    {
     "doc": "Public, append-only performance broker ABI. Every descriptor starts with a contract version and byte size so future firmware can extend it safely.",
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 590,
+    "line": 623,
     "name": "PRG32_PERF_STATE_RUNNING",
     "value": "1u"
    },
    {
     "doc": "Stable byte offsets for assembly cartridges. They mirror prg32_platform_actor_t exactly and must not be changed independently.",
     "header": "components/prg32/include/prg32.h",
-    "line": 591,
+    "line": 624,
     "name": "PRG32_PLATFORM_ACTOR_H_OFFSET",
     "value": "18"
    },
    {
     "doc": "Stable byte offsets for assembly cartridges. They mirror prg32_platform_actor_t exactly and must not be changed independently.",
     "header": "components/prg32/include/prg32.h",
-    "line": 592,
+    "line": 625,
     "name": "PRG32_PLATFORM_ACTOR_LAYER_OFFSET",
     "value": "22"
    },
    {
     "doc": "Stable byte offsets for assembly cartridges. They mirror prg32_platform_actor_t exactly and must not be changed independently.",
     "header": "components/prg32/include/prg32.h",
-    "line": 593,
+    "line": 626,
     "name": "PRG32_PLATFORM_ACTOR_SIZE",
     "value": "24"
    },
    {
     "doc": "Stable byte offsets for assembly cartridges. They mirror prg32_platform_actor_t exactly and must not be changed independently.",
     "header": "components/prg32/include/prg32.h",
-    "line": 594,
+    "line": 627,
     "name": "PRG32_PLATFORM_ACTOR_STATE_OFFSET",
     "value": "20"
    },
    {
     "doc": "Stable byte offsets for assembly cartridges. They mirror prg32_platform_actor_t exactly and must not be changed independently.",
     "header": "components/prg32/include/prg32.h",
-    "line": 595,
+    "line": 628,
     "name": "PRG32_PLATFORM_ACTOR_VX_OFFSET",
     "value": "8"
    },
    {
     "doc": "Stable byte offsets for assembly cartridges. They mirror prg32_platform_actor_t exactly and must not be changed independently.",
     "header": "components/prg32/include/prg32.h",
-    "line": 596,
+    "line": 629,
     "name": "PRG32_PLATFORM_ACTOR_VY_OFFSET",
     "value": "12"
    },
    {
     "doc": "Stable byte offsets for assembly cartridges. They mirror prg32_platform_actor_t exactly and must not be changed independently.",
     "header": "components/prg32/include/prg32.h",
-    "line": 597,
+    "line": 630,
     "name": "PRG32_PLATFORM_ACTOR_W_OFFSET",
     "value": "16"
    },
    {
     "doc": "Stable byte offsets for assembly cartridges. They mirror prg32_platform_actor_t exactly and must not be changed independently.",
     "header": "components/prg32/include/prg32.h",
-    "line": 598,
+    "line": 631,
     "name": "PRG32_PLATFORM_ACTOR_X_OFFSET",
     "value": "0"
    },
    {
     "doc": "Stable byte offsets for assembly cartridges. They mirror prg32_platform_actor_t exactly and must not be changed independently.",
     "header": "components/prg32/include/prg32.h",
-    "line": 599,
+    "line": 632,
     "name": "PRG32_PLATFORM_ACTOR_Y_OFFSET",
     "value": "4"
    },
    {
     "doc": "Result bits returned by actor movement/step calls. More than one contact can be reported by one move (for example, ground plus a collectible).",
     "header": "components/prg32/include/prg32.h",
-    "line": 600,
+    "line": 633,
     "name": "PRG32_PLATFORM_COLLECT",
     "value": "(1u << 5)"
    },
    {
     "doc": "Result bits returned by actor movement/step calls. More than one contact can be reported by one move (for example, ground plus a collectible).",
     "header": "components/prg32/include/prg32.h",
-    "line": 601,
+    "line": 634,
     "name": "PRG32_PLATFORM_HAZARD",
     "value": "(1u << 4)"
    },
    {
     "doc": "Result bits returned by actor movement/step calls. More than one contact can be reported by one move (for example, ground plus a collectible).",
     "header": "components/prg32/include/prg32.h",
-    "line": 602,
+    "line": 635,
     "name": "PRG32_PLATFORM_HIT_HEAD",
     "value": "(1u << 3)"
    },
    {
     "doc": "Result bits returned by actor movement/step calls. More than one contact can be reported by one move (for example, ground plus a collectible).",
     "header": "components/prg32/include/prg32.h",
-    "line": 603,
+    "line": 636,
     "name": "PRG32_PLATFORM_HIT_LEFT",
     "value": "(1u << 1)"
    },
    {
     "doc": "Result bits returned by actor movement/step calls. More than one contact can be reported by one move (for example, ground plus a collectible).",
     "header": "components/prg32/include/prg32.h",
-    "line": 604,
+    "line": 637,
     "name": "PRG32_PLATFORM_HIT_RIGHT",
     "value": "(1u << 2)"
    },
    {
     "doc": "Result bits returned by actor movement/step calls. More than one contact can be reported by one move (for example, ground plus a collectible).",
     "header": "components/prg32/include/prg32.h",
-    "line": 605,
+    "line": 638,
     "name": "PRG32_PLATFORM_ON_GROUND",
     "value": "(1u << 0)"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 606,
+    "line": 639,
     "name": "PRG32_PLAYFIELD_COLS",
     "value": "64"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 607,
+    "line": 640,
     "name": "PRG32_PLAYFIELD_LAYERS",
     "value": "2"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 608,
+    "line": 641,
     "name": "PRG32_PLAYFIELD_ROWS",
     "value": "32"
    },
    {
     "doc": "Remote keys sent through the device protocol KEY message. They join the physical buttons in prg32_controller_read(). Firmware only, not cartridge ABI. Adding a button: see docs/agents/device_protocol_consistency.md.",
     "header": "components/prg32/include/prg32.h",
-    "line": 609,
+    "line": 642,
     "name": "PRG32_REMOTE_KEY_COUNT",
     "value": "11"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 610,
+    "line": 643,
     "name": "PRG32_SAVE_APP_ID_SIZE",
     "value": "64u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 611,
+    "line": 644,
     "name": "PRG32_SAVE_APP_QUOTA",
     "value": "65536u"
    },
    {
     "doc": "Since Phase F increment 12 (feature PRG32_FEATURE_SAVE_MIN_INTERVAL): a write that changes a slot less than PRG32_SAVE_MIN_INTERVAL_MS after this cartridge last changed it is refused, so that the flash is not worn out; nothing is written, the previous save is kept, and a later call succeeds. A write equal to the stored save is never refused (it writes nothing).",
     "header": "components/prg32/include/prg32.h",
-    "line": 612,
+    "line": 645,
     "name": "PRG32_SAVE_ERR_BUSY",
     "value": "(-8)"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 613,
+    "line": 646,
     "name": "PRG32_SAVE_ERR_FULL",
     "value": "(-5)"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 614,
+    "line": 647,
     "name": "PRG32_SAVE_ERR_INVALID",
     "value": "(-1)"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 615,
+    "line": 648,
     "name": "PRG32_SAVE_ERR_IO",
     "value": "(-6)"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 616,
+    "line": 649,
     "name": "PRG32_SAVE_ERR_NOT_FOUND",
     "value": "(-2)"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 617,
+    "line": 650,
     "name": "PRG32_SAVE_ERR_QUOTA",
     "value": "(-4)"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 618,
+    "line": 651,
     "name": "PRG32_SAVE_ERR_TOO_SMALL",
     "value": "(-3)"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 619,
+    "line": 652,
     "name": "PRG32_SAVE_ERR_UNAVAILABLE",
     "value": "(-7)"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 620,
+    "line": 653,
     "name": "PRG32_SAVE_MAX_SIZE",
     "value": "16384u"
    },
    {
     "doc": "Since Phase F increment 12 (feature PRG32_FEATURE_SAVE_MIN_INTERVAL): a write that changes a slot less than PRG32_SAVE_MIN_INTERVAL_MS after this cartridge last changed it is refused, so that the flash is not worn out; nothing is written, the previous save is kept, and a later call succeeds. A write equal to the stored save is never refused (it writes nothing).",
     "header": "components/prg32/include/prg32.h",
-    "line": 621,
+    "line": 654,
     "name": "PRG32_SAVE_MIN_INTERVAL_MS",
     "value": "1000u"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 622,
+    "line": 655,
     "name": "PRG32_SAVE_SLOT_COUNT",
     "value": "9u"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 623,
+    "line": 656,
     "name": "PRG32_SCOREBOARD_TOP_MAX",
     "value": "5"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 624,
+    "line": 657,
     "name": "PRG32_SD_APPEND",
     "value": "2u           /* create, or write after the end */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 625,
+    "line": 658,
     "name": "PRG32_SD_ERR_FULL",
     "value": "(-7)        /* the card is full */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 626,
+    "line": 659,
     "name": "PRG32_SD_ERR_HANDLE",
     "value": "(-4)      /* not an open file of this cartridge */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 627,
+    "line": 660,
     "name": "PRG32_SD_ERR_INVALID",
     "value": "(-8)     /* a NULL buffer, an unknown mode, a read on a write file */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 628,
+    "line": 661,
     "name": "PRG32_SD_ERR_IO",
     "value": "(-6)          /* the card failed, or was taken out */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 629,
+    "line": 662,
     "name": "PRG32_SD_ERR_NAME",
     "value": "(-2)        /* a name outside the rules above */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 630,
+    "line": 663,
     "name": "PRG32_SD_ERR_NOT_FOUND",
     "value": "(-3)   /* no such file (or past the last, for list) */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 631,
+    "line": 664,
     "name": "PRG32_SD_ERR_TOO_MANY",
     "value": "(-5)    /* PRG32_SD_MAX_OPEN files already open */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 632,
+    "line": 665,
     "name": "PRG32_SD_ERR_UNAVAILABLE",
     "value": "(-1) /* no card, or no card slot on this target */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 633,
+    "line": 666,
     "name": "PRG32_SD_MAX_OPEN",
     "value": "4u         /* files a cartridge may have open */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 634,
+    "line": 667,
     "name": "PRG32_SD_NAME_MAX",
     "value": "32u        /* bytes of a name buffer, with the NUL */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 635,
+    "line": 668,
     "name": "PRG32_SD_READ",
     "value": "0u             /* open an existing file to read */"
    },
    {
     "doc": "",
     "header": "components/prg32/include/prg32.h",
-    "line": 636,
+    "line": 669,
     "name": "PRG32_SD_WRITE",
     "value": "1u            /* create, or empty an existing file, to write */"
    },
    {
     "doc": "Supported packed palette-index widths. Rows are densely packed, most significant index first; palettes contain RGB565 entries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 637,
+    "line": 670,
     "name": "PRG32_SPRITE_BPP_1",
     "value": "1"
    },
    {
     "doc": "Supported packed palette-index widths. Rows are densely packed, most significant index first; palettes contain RGB565 entries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 638,
+    "line": 671,
     "name": "PRG32_SPRITE_BPP_2",
     "value": "2"
    },
    {
     "doc": "Supported packed palette-index widths. Rows are densely packed, most significant index first; palettes contain RGB565 entries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 639,
+    "line": 672,
     "name": "PRG32_SPRITE_BPP_4",
     "value": "4"
    },
    {
     "doc": "Supported packed palette-index widths. Rows are densely packed, most significant index first; palettes contain RGB565 entries.",
     "header": "components/prg32/include/prg32.h",
-    "line": 640,
+    "line": 673,
     "name": "PRG32_SPRITE_BPP_8",
     "value": "8"
    },
    {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 674,
+    "name": "PRG32_STORE_TO_CARD",
+    "value": "(-1)      /* prg32_store_install(): PRG32/CARTS on the card */"
+   },
+   {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 641,
+    "line": 675,
     "name": "PRG32_TEXT_COLS",
     "value": "40"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 642,
+    "line": 676,
     "name": "PRG32_TEXT_ROWS",
     "value": "25"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 643,
+    "line": 677,
     "name": "PRG32_TILE_COLS",
     "value": "40"
    },
    {
     "doc": "Per-tile collision properties used by the platform helpers. Applications may combine flags; unknown bits must remain clear for forward compatibility.",
     "header": "components/prg32/include/prg32.h",
-    "line": 644,
+    "line": 678,
     "name": "PRG32_TILE_FLAG_COLLECT",
     "value": "(1u << 3)"
    },
    {
     "doc": "Per-tile collision properties used by the platform helpers. Applications may combine flags; unknown bits must remain clear for forward compatibility.",
     "header": "components/prg32/include/prg32.h",
-    "line": 645,
+    "line": 679,
     "name": "PRG32_TILE_FLAG_HAZARD",
     "value": "(1u << 2)"
    },
    {
     "doc": "Per-tile collision properties used by the platform helpers. Applications may combine flags; unknown bits must remain clear for forward compatibility.",
     "header": "components/prg32/include/prg32.h",
-    "line": 646,
+    "line": 680,
     "name": "PRG32_TILE_FLAG_PLATFORM",
     "value": "(1u << 1)"
    },
    {
     "doc": "Per-tile collision properties used by the platform helpers. Applications may combine flags; unknown bits must remain clear for forward compatibility.",
     "header": "components/prg32/include/prg32.h",
-    "line": 647,
+    "line": 681,
     "name": "PRG32_TILE_FLAG_SOLID",
     "value": "(1u << 0)"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 648,
+    "line": 682,
     "name": "PRG32_TILE_H",
     "value": "8"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 649,
+    "line": 683,
     "name": "PRG32_TILE_ROWS",
     "value": "25"
    },
    {
     "doc": "Physical framebuffer and cartridge-visible game viewport dimensions. The 320x200 game viewport is centered vertically in the 320x240 framebuffer; the remaining 20-pixel bands are owned by the resident firmware.",
     "header": "components/prg32/include/prg32.h",
-    "line": 650,
+    "line": 684,
     "name": "PRG32_TILE_W",
     "value": "8"
    },
    {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 685,
+    "name": "PRG32_WEB_BODY_MAX",
+    "value": "(48u * 1024u)  /* and without, if the heap has room */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 686,
+    "name": "PRG32_WEB_ERR_BUSY",
+    "value": "(-3)       /* the last request is still being given up: try again */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 687,
+    "name": "PRG32_WEB_ERR_CARTRIDGE",
+    "value": "(-9)  /* the Store's cartridge was refused */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 688,
+    "name": "PRG32_WEB_ERR_CONNECT",
+    "value": "(-4)    /* no network, no such host, no answer */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 689,
+    "name": "PRG32_WEB_ERR_IDLE",
+    "value": "(-1)       /* no request, or not finished yet */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 690,
+    "name": "PRG32_WEB_ERR_IO",
+    "value": "(-5)         /* the answer broke off */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 691,
+    "name": "PRG32_WEB_ERR_MEMORY",
+    "value": "(-7)     /* the console is out of memory */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 692,
+    "name": "PRG32_WEB_ERR_SLOT",
+    "value": "(-8)       /* the slot is not empty, or no card is there */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 693,
+    "name": "PRG32_WEB_ERR_TOO_LARGE",
+    "value": "(-6)  /* more than PRG32_WEB_BODY_MAX, or than capacity */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 694,
+    "name": "PRG32_WEB_ERR_URL",
+    "value": "(-2)        /* not an address (or Store id) these calls take */"
+   },
+   {
+    "doc": "",
+    "header": "components/prg32/include/prg32.h",
+    "line": 695,
+    "name": "PRG32_WEB_URL_MAX",
+    "value": "256u        /* bytes of an address, with the NUL */"
+   },
+   {
     "doc": "Resident-firmware network management used by the setup menu and the device protocol. These functions are not in the cartridge ABI: cartridges cannot list, change, or forget stored networks.",
     "header": "components/prg32/include/prg32.h",
-    "line": 651,
+    "line": 696,
     "name": "PRG32_WIFI_KNOWN_MAX",
     "value": "4 /* most recently connected networks kept */"
    },
    {
     "doc": "Resident-firmware network management used by the setup menu and the device protocol. These functions are not in the cartridge ABI: cartridges cannot list, change, or forget stored networks.",
     "header": "components/prg32/include/prg32.h",
-    "line": 652,
+    "line": 697,
     "name": "PRG32_WIFI_SCAN_MAX",
     "value": "16 /* networks reported by one scan */"
    }
@@ -5958,12 +6077,215 @@
     "returns": "int",
     "signature": "int prg32_sd_list(uint32_t index, char *name, uint32_t capacity)",
     "summary": "Copy the name of the cartridge's file number index (directory order) into name (capacity bytes) and return its size, or PRG32_SD_ERR_NOT_FOUND past the last file."
+   },
+   {
+    "feature": "sd_files",
+    "group": "Files on the microSD card (ABI 1.19, feature PRG32_FEATURE_SD_FILES)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 441,
+    "name": "prg32_sd_eof",
+    "params": [
+     {
+      "name": "handle",
+      "type": "int"
+     }
+    ],
+    "returns": "int",
+    "signature": "int prg32_sd_eof(int handle)",
+    "summary": "Return 1 when a read of the file open for reading stopped at its end (as C's feof), 0 otherwise, or a negative PRG32_SD_ERR_* value; prg32_sd_seek clears it."
+   },
+   {
+    "feature": "sd_carts",
+    "group": "Cartridges on the microSD card (ABI 1.21, feature PRG32_FEATURE_SD_CARTS)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 445,
+    "name": "prg32_cart_card_list",
+    "params": [
+     {
+      "name": "index",
+      "type": "uint32_t"
+     },
+     {
+      "name": "name",
+      "type": "char *"
+     },
+     {
+      "name": "capacity",
+      "type": "uint32_t"
+     }
+    ],
+    "returns": "int",
+    "signature": "int prg32_cart_card_list(uint32_t index, char *name, uint32_t capacity)",
+    "summary": "Copy the file name of the card's cartridge number index (directory order) into name (capacity bytes) and return its size, or a negative PRG32_SD_ERR_* value; index 0 first mounts a card inserted later."
+   },
+   {
+    "feature": "sd_carts",
+    "group": "Cartridges on the microSD card (ABI 1.21, feature PRG32_FEATURE_SD_CARTS)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 447,
+    "name": "prg32_cart_card_run",
+    "params": [
+     {
+      "name": "name",
+      "type": "const char *"
+     }
+    ],
+    "returns": "int",
+    "signature": "int prg32_cart_card_run(const char *name)",
+    "summary": "Read and check a cartridge of the microSD card by file name and run it once the calling entry point returns; return 0 or a negative PRG32_SD_ERR_* value."
+   },
+   {
+    "feature": "web",
+    "group": "Web requests (ABI 1.21, feature PRG32_FEATURE_WEB)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 451,
+    "name": "prg32_web_get",
+    "params": [
+     {
+      "name": "url",
+      "type": "const char *"
+     }
+    ],
+    "returns": "int",
+    "signature": "int prg32_web_get(const char *url)",
+    "summary": "Start one background GET of an http://, https:// or store:/ address, closing the earlier request; return 0 or a negative PRG32_WEB_ERR_* value."
+   },
+   {
+    "feature": "web",
+    "group": "Web requests (ABI 1.21, feature PRG32_FEATURE_WEB)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 453,
+    "name": "prg32_web_status",
+    "params": [],
+    "returns": "int",
+    "signature": "int prg32_web_status(void)",
+    "summary": "Return 0 while the request runs, then its HTTP status or a negative PRG32_WEB_ERR_* value."
+   },
+   {
+    "feature": "web",
+    "group": "Web requests (ABI 1.21, feature PRG32_FEATURE_WEB)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 455,
+    "name": "prg32_web_size",
+    "params": [],
+    "returns": "int",
+    "signature": "int prg32_web_size(void)",
+    "summary": "Return the size in bytes of the finished request's body, or a negative PRG32_WEB_ERR_* value."
+   },
+   {
+    "feature": "web",
+    "group": "Web requests (ABI 1.21, feature PRG32_FEATURE_WEB)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 457,
+    "name": "prg32_web_read",
+    "params": [
+     {
+      "name": "offset",
+      "type": "uint32_t"
+     },
+     {
+      "name": "buffer",
+      "type": "void *"
+     },
+     {
+      "name": "size",
+      "type": "uint32_t"
+     }
+    ],
+    "returns": "int",
+    "signature": "int prg32_web_read(uint32_t offset, void *buffer, uint32_t size)",
+    "summary": "Copy up to size bytes of the finished body from offset into buffer and return how many, 0 past its end."
+   },
+   {
+    "feature": "web",
+    "group": "Web requests (ABI 1.21, feature PRG32_FEATURE_WEB)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 459,
+    "name": "prg32_web_url",
+    "params": [
+     {
+      "name": "url",
+      "type": "char *"
+     },
+     {
+      "name": "capacity",
+      "type": "uint32_t"
+     }
+    ],
+    "returns": "int",
+    "signature": "int prg32_web_url(char *url, uint32_t capacity)",
+    "summary": "Copy the address the finished body came from, after redirects, and return its length, or a negative PRG32_WEB_ERR_* value."
+   },
+   {
+    "feature": "web",
+    "group": "Web requests (ABI 1.21, feature PRG32_FEATURE_WEB)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 461,
+    "name": "prg32_web_close",
+    "params": [],
+    "returns": "void",
+    "signature": "void prg32_web_close(void)",
+    "summary": "Forget the request and free its body."
+   },
+   {
+    "feature": "web",
+    "group": "Web requests (ABI 1.21, feature PRG32_FEATURE_WEB)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 463,
+    "name": "prg32_store_install",
+    "params": [
+     {
+      "name": "id",
+      "type": "const char *"
+     },
+     {
+      "name": "version",
+      "type": "const char *"
+     },
+     {
+      "name": "slot",
+      "type": "int"
+     }
+    ],
+    "returns": "int",
+    "signature": "int prg32_store_install(const char *id, const char *version, int slot)",
+    "summary": "Start downloading a Cartridge Store game (id, version) into an empty slot, or onto the microSD card with slot -1, followed with prg32_web_status; return 0 or a negative PRG32_WEB_ERR_* value."
+   },
+   {
+    "feature": "cart_icon",
+    "group": "Icons of stored cartridges (ABI 1.22, feature PRG32_FEATURE_CART_ICON)",
+    "header": "components/prg32/include/prg32.h",
+    "line": 467,
+    "name": "prg32_cart_icon_read",
+    "params": [
+     {
+      "name": "slot",
+      "type": "uint8_t"
+     },
+     {
+      "name": "offset",
+      "type": "uint32_t"
+     },
+     {
+      "name": "buffer",
+      "type": "void *"
+     },
+     {
+      "name": "size",
+      "type": "uint32_t"
+     }
+    ],
+    "returns": "int",
+    "signature": "int prg32_cart_icon_read(uint8_t slot, uint32_t offset, void *buffer, uint32_t size)",
+    "summary": "Copy up to size bytes of the icon file (PNG or JPEG) packaged with the cartridge in a slot, from offset, into buffer and return how many, 0 past its end, or -1 when the slot is empty or has no icon."
    }
   ],
   "groups": {
    "Basic audio and RGB indicator": "Basic audio calls are safe when an output is unavailable: they become no-ops. Frequencies are Hz, durations are ms, MIDI notes use 0..127, and sample_u8 consumes unsigned 8-bit PCM centered on 128 for the duration of the call. The resident runtime owns audio initialization and master volume; portable cartridges do not initialize hardware directly.",
    "Cartridge loader and slots": "Slot numbers are 0..PRG32_CART_SLOT_COUNT-1. Install/load functions validate magic, ABI, feature bits, sizes, CRC, and portable imports before publishing a new generation. Stream writes must be ordered, non-overlapping chunks and concluded with the exact total size. Error-returning calls leave diagnostic text available through prg32_cart_last_error().",
+   "Cartridges on the microSD card (ABI 1.21, feature PRG32_FEATURE_SD_CARTS)": "The cartridges a player copied to PRG32/CARTS of the card (docs/hardware/sd_card.md), for a cartridge that starts others. Both calls return a negative PRG32_SD_ERR_* value on failure and may take tens of milliseconds. docs/software/abi.md#cartridges-on-the-microsd-card.",
    "Files on the microSD card (ABI 1.19, feature PRG32_FEATURE_SD_FILES)": "A cartridge's own files on the card: a FAT file system that any computer reads and writes, folder PRG32/DATA/<application>/ of the card, one folder per application identity (docs/software/save_abi.md#application-identity), so a cartridge sees only its own files. A name is 1 to 31 bytes of A-Z, a-z, 0-9, '.', '_' and '-', not starting with '.' and not a Windows device name (CON, NUL, COM1, ...); FAT ignores case, so \"Map.dat\" and \"map.dat\" are one file. Every call returns a negative PRG32_SD_ERR_* value on failure. Targets without a card slot (the ESP32-C6 boards, QEMU) and a board with no card return PRG32_SD_ERR_UNAVAILABLE. Data written reaches the card at prg32_sd_close(); the firmware also closes a cartridge's files when another cartridge loads. A call may take tens of milliseconds: read and write in init or between levels, not every frame. docs/software/abi.md#files-on-the-microsd-card.",
+   "Icons of stored cartridges (ABI 1.22, feature PRG32_FEATURE_CART_ICON)": "The picture packaged with a cartridge, its ICON metadata block, for a cartridge that shows others. docs/software/abi.md#icons-of-stored-cartridges.",
    "Immediate-mode graphics and status bands": "Cartridge coordinates address the 320x200 viewport unless fullscreen mode is enabled by resident UI. Drawing is clipped; non-positive rectangle sizes draw nothing. `present` publishes the completed back buffer. Cartridge draw callbacks are already serialized by the runtime and normally should not acquire the graphics lock themselves. Snapshot rows copy RGB565 pixels into caller storage and return the number copied or a negative error. Band text is copied by the runtime. Fullscreen, persistent band configuration, and lock management are primarily resident firmware services and should be used cautiously by cartridges.",
    "Network setup and score service": "Functions returning int use 0 for success unless their name returns a count or boolean. Output buffers always include their capacity; pass a nonzero size. Network operations can fail or be compiled as harmless stubs, so a cartridge must retain a complete offline path.",
    "On-screen text entry": "Initialize once with caller-owned storage, then update once per frame and draw as needed. `update` returns nonzero when editing completes; inspect the descriptor's done/cancelled fields to distinguish the outcome.",
@@ -5972,7 +6294,8 @@
    "Runtime and input": "`prg32_init()` is firmware-owned; cartridges normally implement their own init/update/draw callbacks and must not call it. Time values use the wrapping 32-bit millisecond clock, so compare elapsed differences rather than absolute deadlines. Input readers return PRG32_BTN_* masks; edge detection remains the caller's responsibility.",
    "Saves (ABI 1.9, feature PRG32_FEATURE_SAVES)": "Data a cartridge keeps across power cycles, per application and slot. Slot 0 is the autosave, 1..8 are manual saves. Every call returns a negative PRG32_SAVE_ERR_* value on failure; a failed write keeps the previous save. Writes return only once the save is committed to storage. Format, limits, and guarantees: docs/software/save_abi.md.",
    "Sprites and animation": "Hitboxes use half-open rectangles and return a boolean intersection. RGB565 sprite functions consume row-major pixels. A pixel equal to the transparent key is skipped. Indexed frame data remains packed in cartridge memory and is expanded at draw time; frame indices wrap by frame_count. PRG32_SPRITE_INDEXED/PRG32_SPRITE_BITPLANES are tagged-pointer adapters for legacy RGB565 sprite entry points. Use only naturally aligned static asset descriptors, never arbitrary or dynamically byte-aligned pointers.",
-   "Tiles and scrolling playfields": "Tiles are 8x8 one-bit masks expanded with RGB565 foreground/background colors. Playfield maps contain tile IDs; layer, tile, and map coordinates outside their documented ranges are ignored (getters return zero). Scroll and camera positions use pixels. Parallax factors are Q8 fixed point, where PRG32_PARALLAX_1X means one screen pixel per camera pixel. `transparent_zero` treats tile ID zero as transparent. The present helper draws the configured playfield composition and publishes it."
+   "Tiles and scrolling playfields": "Tiles are 8x8 one-bit masks expanded with RGB565 foreground/background colors. Playfield maps contain tile IDs; layer, tile, and map coordinates outside their documented ranges are ignored (getters return zero). Scroll and camera positions use pixels. Parallax factors are Q8 fixed point, where PRG32_PARALLAX_1X means one screen pixel per camera pixel. `transparent_zero` treats tile ID zero as transparent. The present helper draws the configured playfield composition and publishes it.",
+   "Web requests (ABI 1.21, feature PRG32_FEATURE_WEB)": "One HTTP or HTTPS GET at a time, done in the background: start it, ask prg32_web_status() once a frame, then read the body. HTTPS certificates are checked. A request ends with the cartridge that made it. docs/software/abi.md#web-requests."
   },
   "headers": [
    "prg32.h",
@@ -6599,6 +6922,11 @@
    },
    {
     "group": "Cartridge Store integration",
+    "name": "prg32_store_download",
+    "signature": "int prg32_store_download(const char *base_url, const char *id, const char *version, int slot, char *status, size_t status_len)"
+   },
+   {
+    "group": "Cartridge Store integration",
     "name": "prg32_store_ping",
     "signature": "int prg32_store_ping(const char *base_url, char *out_name, size_t name_len)"
    },
@@ -6686,172 +7014,172 @@
   "types": [
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 442,
+    "line": 470,
     "name": "prg32_anim_sprite_t"
    },
    {
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 443,
+    "line": 471,
     "name": "prg32_audio_block_header_t"
    },
    {
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 444,
+    "line": 472,
     "name": "prg32_audio_command_t"
    },
    {
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 445,
+    "line": 473,
     "name": "prg32_audio_config_t"
    },
    {
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 446,
+    "line": 474,
     "name": "prg32_audio_event_t"
    },
    {
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 447,
+    "line": 475,
     "name": "prg32_audio_mode_t"
    },
    {
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 448,
+    "line": 476,
     "name": "prg32_audio_track_desc_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 449,
+    "line": 477,
     "name": "prg32_band_mode_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 450,
+    "line": 478,
     "name": "prg32_cart_header_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 451,
+    "line": 479,
     "name": "prg32_cart_header_v2_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 452,
+    "line": 480,
     "name": "prg32_cart_info_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 453,
+    "line": 481,
     "name": "prg32_indexed_sprite_t"
    },
    {
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 454,
+    "line": 482,
     "name": "prg32_instrument_desc_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 455,
+    "line": 483,
     "name": "prg32_joystick_calibration_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 456,
+    "line": 484,
     "name": "prg32_keyboard_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 457,
+    "line": 485,
     "name": "prg32_memory_stats_t"
    },
    {
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 458,
+    "line": 486,
     "name": "prg32_metric_sample_t"
    },
    {
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 459,
+    "line": 487,
     "name": "prg32_metrics_config_t"
    },
    {
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 460,
+    "line": 488,
     "name": "prg32_midi_note_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 461,
+    "line": 489,
     "name": "prg32_mouse_t"
    },
    {
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 462,
+    "line": 490,
     "name": "prg32_perf_case_desc_t"
    },
    {
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 463,
+    "line": 491,
     "name": "prg32_perf_sample_t"
    },
    {
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 464,
+    "line": 492,
     "name": "prg32_perf_state_t"
    },
    {
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 465,
+    "line": 493,
     "name": "prg32_perf_suite_desc_t"
    },
    {
     "header": "components/prg32/include/prg32_metrics.h",
-    "line": 466,
+    "line": 494,
     "name": "prg32_performance_summary_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 467,
+    "line": 495,
     "name": "prg32_platform_actor_t"
    },
    {
     "header": "components/prg32/include/prg32_multiplayer.h",
-    "line": 468,
+    "line": 496,
     "name": "prg32_player_state_t"
    },
    {
     "header": "components/prg32_audio/include/prg32_audio.h",
-    "line": 469,
+    "line": 497,
     "name": "prg32_sample_desc_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 470,
+    "line": 498,
     "name": "prg32_save_caps_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 471,
+    "line": 499,
     "name": "prg32_save_info_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 472,
+    "line": 500,
     "name": "prg32_score_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 473,
+    "line": 501,
     "name": "prg32_wifi_config_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 474,
+    "line": 502,
     "name": "prg32_wifi_mode_t"
    },
    {
     "header": "components/prg32/include/prg32.h",
-    "line": 475,
+    "line": 503,
     "name": "prg32_wifi_network_t"
    }
   ]
@@ -6859,7 +7187,7 @@
  "generated_by": "tools/build_language_index.py",
  "header": {
   "name": "prg32.h (portable API)",
-  "text": "/* PRG32 portable cartridge API: ABI 1.19 (hash 0x23d9dda4).\n * Generated by tools/build_language_index.py from the PRG32 SDK at c234566.\n * Read-only, for learning. Your game still writes  #include \"prg32.h\".\n * A PRG32 cartridge can call exactly the functions listed here. */\n\n\n/* ==== Runtime and input ==== */\n/* Milliseconds since the console started. Compare differences, not absolute times.  [feature: core] */\nuint32_t prg32_ticks_ms(void);\n/* Read the buttons held down now. Test one with  & PRG32_BTN_LEFT  and so on.  [feature: core] */\nuint32_t prg32_input_read(void);\n/* Read the buttons of player 1 or 2.  [feature: core] */\nuint32_t prg32_input_read_player(uint8_t player);\n/* Return the button mask used by resident menus, limited to the defined PRG32_BTN_* bits.  [feature: core] */\nuint32_t prg32_input_read_menu(void);\n/* Return the raw combined controller mask before any per-player filtering.  [feature: core] */\nuint32_t prg32_controller_read(void);\n\n/* ==== Basic audio and RGB indicator ==== */\n/* Play a MIDI note (0-127) on a channel for duration_ms milliseconds.  [feature: audio] */\nvoid prg32_audio_note(uint8_t channel, uint8_t instrument, uint8_t note, uint8_t volume, uint32_t duration_ms);\n\n/* ==== Audio engine ==== */\n/* Initialize the audio runtime; the resident firmware normally owns this call.  [feature: audio] */\nbool prg32_audio_init(const prg32_audio_config_t *config);\n/* Stop the audio runtime and release its output.  [feature: audio] */\nvoid prg32_audio_shutdown(void);\n/* Return PRG32_AUDIO_MODE_MONO or PRG32_AUDIO_MODE_STEREO.  [feature: audio] */\nprg32_audio_mode_t prg32_audio_get_mode(void);\n/* Play a registered sample centred; return the voice channel or a negative error.  [feature: audio] */\nint prg32_audio_play_sample(uint16_t sample_id, uint8_t volume, uint16_t pitch);\n/* Play a registered sample with a pan of -128 (left) to 127 (right); return the channel or a negative error.  [feature: audio] */\nint prg32_audio_play_sample_pan(uint16_t sample_id, uint8_t volume, uint16_t pitch, int8_t pan);\n/* Stop one voice channel.  [feature: audio] */\nvoid prg32_audio_stop_channel(int channel);\n/* Stop every sound.  [feature: audio] */\nvoid prg32_audio_stop_all(void);\n/* Start a PCM or synth instrument note on a channel until note_off.  [feature: audio] */\nvoid prg32_audio_note_on(uint8_t channel, uint8_t instrument, uint8_t note, uint8_t volume);\n/* Start a PCM or synth instrument note with pan on a channel until note_off.  [feature: audio] */\nvoid prg32_audio_note_on_pan(uint8_t channel, uint8_t instrument, uint8_t note, uint8_t volume, int8_t pan);\n\n/* ==== Basic audio and RGB indicator ==== */\n/* Stop the note on a channel.  [feature: audio] */\nvoid prg32_audio_note_off(uint8_t channel);\n/* Play a blocking sequence of MIDI notes on one channel; use tracks for asynchronous music.  [feature: audio] */\nvoid prg32_audio_notes(uint8_t channel, uint8_t instrument, uint8_t volume, const prg32_midi_note_t *notes, size_t count);\n\n/* ==== Audio engine ==== */\n/* Start a registered tracker stream.  [feature: audio] */\nvoid prg32_audio_play_track(uint16_t track_id);\n/* Stop the tracker stream.  [feature: audio] */\nvoid prg32_audio_stop_track(void);\n/* Set the tracker tempo in beats per minute.  [feature: audio] */\nvoid prg32_audio_set_tempo(uint16_t bpm);\n/* Set the global audio volume.  [feature: audio] */\nvoid prg32_audio_set_master_volume(uint8_t volume);\n/* Set the volume of one voice channel.  [feature: audio] */\nvoid prg32_audio_set_channel_volume(uint8_t channel, uint8_t volume);\n/* Set the pan of one voice channel, -128 (left) to 127 (right).  [feature: audio] */\nvoid prg32_audio_set_channel_pan(uint8_t channel, int8_t pan);\n\n/* ==== Network setup and score service ==== */\n/* Start Wi-Fi in the configured mode; return 0 on success. Cartridges must keep an offline path.  [feature: wifi] */\nint prg32_wifi_start_mode(const prg32_wifi_config_t *config);\n/* Return the active Wi-Fi mode.  [feature: wifi] */\nprg32_wifi_mode_t prg32_wifi_current_mode(void);\n/* Return the current IP address as text, owned by the firmware.  [feature: wifi] */\nconst char *prg32_wifi_current_ip(void);\n/* Return the current network name, owned by the firmware.  [feature: wifi] */\nconst char *prg32_wifi_current_ssid(void);\n/* Return nonzero while the setup button is held; 0 when the profile has no setup button.  [feature: wifi] */\nint prg32_wifi_setup_requested(void);\n/* Run the resident Wi-Fi setup screens; return 0 on success.  [feature: wifi] */\nint prg32_wifi_setup_run(void);\n\n/* ==== Multiplayer ==== */\n/* Prepare the Wi-Fi multiplayer frame exchange.  [feature: multiplayer] */\nvoid prg32_multiplayer_init(void);\n/* Return true when multiplayer networking can be used.  [feature: multiplayer] */\nbool prg32_multiplayer_available(void);\n/* Join a multiplayer room with a timeout in milliseconds; return 0 on success.  [feature: multiplayer] */\nint prg32_multiplayer_join(const char *cartridge_signature, uint32_t flags);\n/* Leave the current multiplayer room; return 0 on success.  [feature: multiplayer] */\nint prg32_multiplayer_leave(void);\n/* Exchange pending multiplayer frames; call once per update.  [feature: multiplayer] */\nvoid prg32_multiplayer_tick(void);\n/* Publish this player's position and two state words to peers; return 0 on success.  [feature: multiplayer] */\nint prg32_multiplayer_set_local_state(int16_t x, int16_t y, uint16_t sprite, uint16_t flags);\n/* Publish this player's input mask to peers; return 0 on success.  [feature: multiplayer] */\nint prg32_multiplayer_set_input(uint32_t input);\n/* Return the number of known peers.  [feature: multiplayer] */\nint prg32_multiplayer_get_peer_count(void);\n/* Copy the state of peer index into caller storage; return 0 on success.  [feature: multiplayer] */\nint prg32_multiplayer_get_peer(int index, prg32_player_state_t *out);\n\n/* ==== Cartridge loader and slots ==== */\n/* Return the number of valid cartridges stored in slots.  [feature: core] */\nint prg32_cart_stored_count(void);\n/* Copy the header information of one slot into caller storage; return 0 on success.  [feature: core] */\nint prg32_cart_get_slot_info(uint8_t slot, prg32_cart_info_t *info);\n/* Request loading the cartridge in a slot; return 0 on success.  [feature: core] */\nint prg32_cart_select_slot(uint8_t slot);\n/* Return the saved default slot, or a negative value when none is saved.  [feature: core] */\nint prg32_cart_default_slot(void);\n/* Save the default slot; return 0 on success.  [feature: core] */\nint prg32_cart_set_default_slot(int slot);\n/* Request loading the default slot; return 0 on success.  [feature: core] */\nint prg32_cart_select_default(void);\n\n/* ==== Resident setup and host transport ==== */\n/* Clear the 40x25 text console.  [feature: core] */\nvoid prg32_console_clear(void);\n/* Write one character to the text console.  [feature: core] */\nvoid prg32_console_putc(int ch);\n/* Write text on the 40x25 text console.  [feature: core] */\nvoid prg32_console_write(const char *s);\n/* Write a 32-bit value as hexadecimal to the text console.  [feature: core] */\nvoid prg32_console_hex32(uint32_t value);\n\n/* ==== Immediate-mode graphics and status bands ==== */\n/* Fill the whole game screen with one colour. Call it first in your draw function.  [feature: core] */\nvoid prg32_gfx_clear(uint16_t color);\n/* Show the finished frame. The kit's runtime does this for you after draw.  [feature: core] */\nvoid prg32_gfx_present(void);\n/* Enable or disable fullscreen drawing; mainly a resident firmware service.  [feature: core] */\nvoid prg32_gfx_set_fullscreen(int enabled);\n/* Return nonzero when fullscreen drawing is enabled.  [feature: core] */\nint prg32_gfx_fullscreen_enabled(void);\n/* Colour one pixel at (x, y).  [feature: core] */\nvoid prg32_gfx_pixel(int x, int y, uint16_t color);\n/* Draw a filled rectangle: top-left corner (x, y), width w, height h, colour.  [feature: core] */\nvoid prg32_gfx_rect(int x, int y, int w, int h, uint16_t color);\n/* Write text with the 8x8 font, top-left corner at (x, y).  [feature: core] */\nvoid prg32_gfx_text8(int x, int y, const char *s, uint16_t fg, uint16_t bg);\n/* Copy one screen row of RGB565 pixels; return the count copied or a negative error.  [feature: core] */\nint prg32_gfx_snapshot_row_rgb565(int y, uint16_t *out, size_t pixels);\n/* Set what a status band above or below the viewport shows.  [feature: core] */\nvoid prg32_band_set_mode(uint8_t band, prg32_band_mode_t mode);\n/* Return the mode of a status band.  [feature: core] */\nprg32_band_mode_t prg32_band_mode(uint8_t band);\n/* Return the display name of a band mode.  [feature: core] */\nconst char *prg32_band_mode_name(prg32_band_mode_t mode);\n/* Set the text of a status band; the runtime copies it.  [feature: core] */\nvoid prg32_band_set_text(uint8_t band, const char *text);\n/* Set the game information text shown in the bands.  [feature: core] */\nvoid prg32_band_set_game_info(const char *text);\n/* Append a message to the log band.  [feature: core] */\nvoid prg32_band_log(const char *message);\n/* Set the RGB565 foreground and background colors of a band.  [feature: core] */\nvoid prg32_band_set_colors(uint8_t band, uint16_t fg, uint16_t bg);\n/* Restore the default colors of a band.  [feature: core] */\nvoid prg32_band_use_default_colors(uint8_t band);\n/* Load the saved band configuration; mainly a resident firmware service.  [feature: core] */\nvoid prg32_band_load_config(void);\n/* Save the band configuration to flash; mainly a resident firmware service.  [feature: core] */\nvoid prg32_band_save_config(void);\n/* Draw a title and subtitle splash screen in the given colors.  [feature: core] */\nvoid prg32_splash_draw(const char *title, const char *subtitle, uint16_t bg, uint16_t fg, uint16_t accent);\n/* Show a splash screen for duration_ms, then return.  [feature: core] */\nvoid prg32_splash_show(const char *title, const char *subtitle, uint32_t duration_ms, uint16_t bg, uint16_t fg, uint16_t accent);\n/* Draw a game title splash screen in the given colors.  [feature: core] */\nvoid prg32_splash_draw_game(const char *title, const char *subtitle, uint16_t bg, uint16_t fg, uint16_t accent);\n/* Show a game title splash screen for duration_ms, then return.  [feature: core] */\nvoid prg32_splash_show_game(const char *title, const char *subtitle, uint32_t duration_ms, uint16_t bg, uint16_t fg, uint16_t accent);\n/* Show the default PRG32 splash screen.  [feature: core] */\nvoid prg32_splash_show_default(void);\n/* Draw the input and frame debug overlay at a position when enabled.  [feature: core] */\nvoid prg32_debug_overlay_draw(int enabled, int x, int y, uint32_t input_mask, uint32_t frame);\n\n/* ==== Runtime and input ==== */\n/* Block until every button in mask has been released.  [feature: core] */\nvoid prg32_input_wait_released(uint32_t mask);\n\n/* ==== On-screen text entry ==== */\n/* Initialize an on-screen keyboard that edits caller-owned text storage.  [feature: keyboard] */\nvoid prg32_keyboard_init(prg32_keyboard_t *keyboard, char *buffer, size_t capacity);\n/* Apply one frame of input to the keyboard; return nonzero when editing completes.  [feature: keyboard] */\nint prg32_keyboard_update(prg32_keyboard_t *keyboard, uint32_t input_mask);\n/* Draw the on-screen keyboard at a position.  [feature: keyboard] */\nvoid prg32_keyboard_draw(const prg32_keyboard_t *keyboard, int x, int y);\n/* Run a modal on-screen text entry; return the text length, or -1 when cancelled.  [feature: keyboard] */\nint prg32_text_input(char *buffer, size_t capacity, const char *title);\n\n/* ==== Tiles and scrolling playfields ==== */\n/* Clear the tile screen to an RGB565 color.  [feature: tilemap] */\nvoid prg32_tile_clear(uint16_t color);\n/* Define an 8x8 one-bit tile with RGB565 foreground and background colors.  [feature: tilemap] */\nvoid prg32_tile_define(uint8_t id, const uint8_t *bitmap8x8, uint16_t fg, uint16_t bg);\n/* Place a tile ID at tile coordinates.  [feature: tilemap] */\nvoid prg32_tile_put(uint8_t tx, uint8_t ty, uint8_t id);\n/* Draw the tile screen and publish it.  [feature: tilemap] */\nvoid prg32_tile_present(void);\n/* Fill a playfield layer with one tile ID.  [feature: tilemap] */\nvoid prg32_playfield_clear(uint8_t layer, uint8_t tile_id);\n/* Place a tile ID in a playfield layer.  [feature: tilemap] */\nvoid prg32_playfield_put(uint8_t layer, uint8_t tx, uint8_t ty, uint8_t id);\n/* Return the tile ID at a playfield position, or 0 outside the map.  [feature: tilemap] */\nuint8_t prg32_playfield_get(uint8_t layer, uint8_t tx, uint8_t ty);\n/* Set the scroll position of a layer in pixels.  [feature: tilemap] */\nvoid prg32_playfield_scroll(uint8_t layer, int x, int y);\n/* Move the scroll position of a layer by a pixel delta.  [feature: tilemap] */\nvoid prg32_playfield_scroll_by(uint8_t layer, int dx, int dy);\n/* Set the Q8 parallax factors of a layer; PRG32_PARALLAX_1X follows the camera exactly.  [feature: tilemap] */\nvoid prg32_playfield_parallax(uint8_t layer, int x_q8, int y_q8);\n/* Set the camera position in pixels.  [feature: tilemap] */\nvoid prg32_playfield_camera(int x, int y);\n/* Return the camera x position in pixels.  [feature: tilemap] */\nint prg32_playfield_camera_x(void);\n/* Return the camera y position in pixels.  [feature: tilemap] */\nint prg32_playfield_camera_y(void);\n/* Draw one layer; transparent_zero skips tile ID 0.  [feature: tilemap] */\nvoid prg32_playfield_draw(uint8_t layer, int transparent_zero);\n/* Draw both playfield layers with parallax.  [feature: tilemap] */\nvoid prg32_playfield_draw_dual(void);\n/* Draw the configured playfield composition and publish it.  [feature: tilemap] */\nvoid prg32_playfield_present(void);\n\n/* ==== Platform collision helpers ==== */\n/* Set the collision flags of a tile ID.  [feature: tilemap] */\nvoid prg32_platform_tile_flags(uint8_t tile_id, uint8_t flags);\n/* Return the collision flags of a tile ID.  [feature: tilemap] */\nuint8_t prg32_platform_tile_flags_get(uint8_t tile_id);\n/* Return the tile ID under a pixel position in a layer.  [feature: tilemap] */\nuint8_t prg32_platform_tile_at(uint8_t layer, int pixel_x, int pixel_y);\n/* Return nonzero when the pixel position in a layer is solid.  [feature: platformer] */\nint prg32_platform_solid_at(uint8_t layer, int pixel_x, int pixel_y);\n/* Initialize a platform actor with a layer, position, and size.  [feature: platformer] */\nvoid prg32_platform_actor_init(prg32_platform_actor_t *actor, uint8_t layer, int x, int y, int w, int h);\n/* Move an actor by a delta with collision; return PRG32_PLATFORM_* contacts.  [feature: platformer] */\nuint16_t prg32_platform_actor_move(prg32_platform_actor_t *actor, int dx, int dy);\n/* Move an actor from an input mask with jump and gravity; return PRG32_PLATFORM_* contacts.  [feature: platformer] */\nuint16_t prg32_platform_actor_step(prg32_platform_actor_t *actor, uint32_t input_mask, int move_speed, int jump_speed, int gravity, int max_fall);\n/* Move the camera to keep an actor inside a deadzone.  [feature: platformer] */\nvoid prg32_platform_camera_follow(const prg32_platform_actor_t *actor, int deadzone_x, int deadzone_y);\n\n/* ==== Sprites and animation ==== */\n/* Check whether two rectangles overlap (for collisions).  [feature: sprites] */\nint prg32_sprite_hitbox(int ax, int ay, int aw, int ah, int bx, int by, int bw, int bh);\n/* Draw an 8x8 sprite (RGB565 pixels) at (x, y).  [feature: sprites] */\nvoid prg32_sprite_draw_8x8(int x, int y, const uint8_t *bits, uint16_t fg, uint16_t bg);\n/* Draw a 16x16 sprite (RGB565 pixels) at (x, y).  [feature: sprites] */\nvoid prg32_sprite_draw_16x16(int x, int y, const uint16_t *rgb565);\n/* Return the animation frame index for a time, frame count, and frame duration.  [feature: sprites] */\nuint32_t prg32_sprite_anim_frame(uint32_t now_ms, uint32_t frame_count, uint32_t frame_ms);\n/* Draw one frame of an RGB565 sprite strip, skipping the transparent color.  [feature: sprites] */\nvoid prg32_sprite_draw_frame(int x, int y, int w, int h, const uint16_t *frames, uint32_t frame, uint16_t transparent);\n/* Initialize an animated RGB565 sprite descriptor.  [feature: sprites] */\nvoid prg32_sprite_anim_init(prg32_anim_sprite_t *sprite, const uint16_t *frames, uint16_t width, uint16_t height, uint16_t frame_count, uint16_t frame_ms, uint16_t transparent);\n/* Advance an animated sprite to the given time.  [feature: sprites] */\nvoid prg32_sprite_anim_update(prg32_anim_sprite_t *sprite, uint32_t now_ms);\n/* Draw the current frame of an animated sprite.  [feature: sprites] */\nvoid prg32_sprite_anim_draw(const prg32_anim_sprite_t *sprite, int x, int y);\n\n/* ==== Network setup and score service ==== */\n/* Save a score for a game and a player.  [feature: core] */\nint prg32_score_submit(const char *game, const char *player, uint32_t score);\n\n/* ==== Sprites and animation ==== */\n/* Draw a 24x24 RGB565 sprite.  [feature: sprites] */\nvoid prg32_sprite_draw_24x24(int x, int y, const uint16_t *rgb565);\n\n/* ==== Network setup and score service ==== */\n/* Copy the current player name into caller storage; return 0 on success.  [feature: core] */\nint prg32_score_player_get(char *out_player, size_t max_len);\n/* Set the current player name; return 0 on success.  [feature: core] */\nint prg32_score_player_set(const char *player);\n/* Ask for the player name with the on-screen keyboard; return 0 on success.  [feature: core] */\nint prg32_score_player_prompt(void);\n/* Store a score for the current player; return 0 on success.  [feature: core] */\nint prg32_score_submit_current_player(const char *game, uint32_t score);\n/* Send stored scores to the score server; return 0 on success.  [feature: core] */\nint prg32_score_sync_remote(void);\n/* Return the number of stored scores for a game.  [feature: core] */\nint prg32_score_count(const char *game);\n/* Copy one stored score of a game into caller storage; return 0 on success.  [feature: core] */\nint prg32_score_get(const char *game, int index, prg32_score_t *out_score);\n/* Show the scoreboard of a game with a title.  [feature: core] */\nint prg32_scoreboard_show(const char *game, const char *title);\n\n/* ==== Sprites and animation ==== */\n/* Draw a packed indexed-color frame without expanding it in cartridge memory.  [feature: sprites] */\nvoid prg32_sprite_draw_indexed(int x, int y, const prg32_indexed_sprite_t *sprite, uint32_t frame);\n/* Draw a planar indexed-color frame without expanding it in cartridge memory.  [feature: sprites] */\nvoid prg32_sprite_draw_bitplanes(int x, int y, const prg32_indexed_sprite_t *sprite, uint32_t frame);\n\n/* ==== Performance metrics ==== */\n/* Return the monotonic device timestamp in microseconds.  [feature: metrics] */\nuint64_t prg32_perf_now_us(void);\n/* Begin a versioned pluggable measurement suite.  [feature: metrics] */\nint prg32_perf_begin(const prg32_perf_suite_desc_t *suite);\n/* Begin a named case and allocate its temporary percentile workspace.  [feature: metrics] */\nint prg32_perf_case_begin(const prg32_perf_case_desc_t *desc, uint32_t expected_samples);\n/* Record one caller-measured frame in the active case.  [feature: metrics] */\nint prg32_perf_record(const prg32_perf_sample_t *sample);\n/* Aggregate the active case and release its temporary workspace.  [feature: metrics] */\nint prg32_perf_case_end(void);\n/* Complete and publish the active suite.  [feature: metrics] */\nint prg32_perf_end(void);\n/* Abort safely and release all session workspace.  [feature: metrics] */\nint prg32_perf_abort(void);\n/* Copy versioned lifecycle and heap state.  [feature: metrics] */\nint prg32_perf_get_state(prg32_perf_state_t *out);\n/* Copy the compact completed-run summary.  [feature: metrics] */\nint prg32_perf_get_summary(prg32_performance_summary_t *out);\n\n/* ==== Immediate-mode graphics and status bands ==== */\n/* Set one system-palette entry from a native RGB565 value.  [feature: graphics] */\nvoid prg32_palette_set(uint8_t index, uint16_t rgb565);\n/* Read one system-palette entry as native RGB565.  [feature: graphics] */\nuint16_t prg32_palette_get(uint8_t index);\n/* Draw one system-palette index.  [feature: graphics] */\nvoid prg32_gfx_pixel_indexed(int x, int y, uint8_t index);\n/* Fill a clipped rectangle with one system-palette index.  [feature: graphics] */\nvoid prg32_gfx_rect_indexed(int x, int y, int w, int h, uint8_t index);\n/* Clear the game viewport to one system-palette index.  [feature: graphics] */\nvoid prg32_gfx_clear_indexed(uint8_t index);\n\n/* ==== More functions ==== */\n/* A random number. Use  % n  to get a number from 0 to n-1.  [feature: core] */\nuint32_t prg32_random_number(uint32_t min, uint32_t max);\n\n/* ==== Multiplayer ==== */\n/* Return the player ID the server confirmed for this session, or 0 before admission.  [feature: multiplayer] */\nuint32_t prg32_multiplayer_local_player_id(void);\n\n/* ==== Runtime and input ==== */\n/* Return the horizontal stick position, -127 (left) to 127 (right), 0 at rest; without an analog stick LEFT/RIGHT give -127/127.  [feature: core] */\nint32_t prg32_input_axis_x(void);\n/* Return the vertical stick position, -127 (up) to 127 (down), 0 at rest; without an analog stick UP/DOWN give -127/127.  [feature: core] */\nint32_t prg32_input_axis_y(void);\n/* Copy fresh 12-bit ADC readings (0 to 4095) of both axes; return 0, or -1 with 2048 when there is no analog stick.  [feature: core] */\nint prg32_input_axes_raw(int *out_x, int *out_y);\n/* Return 1 when an analog stick is sampled, 0 when axis values come from digital directions.  [feature: core] */\nint prg32_input_has_analog(void);\n\n/* ==== Saves (ABI 1.9, feature PRG32_FEATURE_SAVES) ==== */\n/* Store size bytes (0 to 16384) as save slot 0..8 of the running application with the cartridge's schema number; return 0 once committed, or a negative PRG32_SAVE_ERR_* value and the previous save is kept.  [feature: saves] */\nint prg32_save_write(uint32_t slot, uint32_t schema, const void *data, uint32_t size);\n/* Copy save slot 0..8 into the buffer; return the byte count, or a negative PRG32_SAVE_ERR_* value (TOO_SMALL copies nothing).  [feature: saves] */\nint prg32_save_read(uint32_t slot, void *buffer, uint32_t capacity);\n/* Return 1 when save slot 0..8 holds a save of the running application, 0 when not, or a negative PRG32_SAVE_ERR_* value.  [feature: saves] */\nint prg32_save_exists(uint32_t slot);\n/* Return the byte count of save slot 0..8, or a negative PRG32_SAVE_ERR_* value (NOT_FOUND when empty).  [feature: saves] */\nint prg32_save_size(uint32_t slot);\n/* Delete save slot 0..8 of the running application; return 0, also when it was empty, or a negative PRG32_SAVE_ERR_* value.  [feature: saves] */\nint prg32_save_delete(uint32_t slot);\n/* Fill size, schema, sequence, and timestamp of save slot 0..8; return 0 or a negative PRG32_SAVE_ERR_* value.  [feature: saves] */\nint prg32_save_info(uint32_t slot, prg32_save_info_t *info);\n/* Fill the slot count, largest save, the application's quota and use, and the free space; return 0 or a negative PRG32_SAVE_ERR_* value.  [feature: saves] */\nint prg32_save_caps(prg32_save_caps_t *caps);\n\n/* ==== Audio engine ==== */\n/* Set the volume of bus 0 (music: the tracker) or 1 (SFX: cartridge calls), 0 to 255; 255 is unity.  [feature: audio_buses] */\nvoid prg32_audio_set_bus_volume(uint8_t bus, uint8_t volume);\n/* Put the notes the cartridge starts on a channel from now on on bus 0 (music) or 1 (SFX, the default).  [feature: audio_buses] */\nvoid prg32_audio_set_channel_bus(uint8_t channel, uint8_t bus);\n/* Return how many voices were stolen (0), overridden by the other bus (1), or dropped (2) since the cartridge was loaded.  [feature: audio_buses] */\nuint32_t prg32_audio_loss_count(uint8_t kind);\n/* Return the number of voices not playing, so a cartridge can avoid stealing one.  [feature: audio_buses] */\nuint8_t prg32_audio_free_voices(void);\n/* Return engine time: the whole milliseconds of audio the engine has rendered.  [feature: audio_schedule] */\nuint32_t prg32_audio_clock_ms(void);\n/* Queue prg32_audio_note for engine millisecond at_ms (channel, instrument, note, volume, duration_ms); return 0, or -1 when the queue is full.  [feature: audio_schedule] */\nint prg32_audio_note_at(uint32_t at_ms, uint8_t channel, uint8_t instrument, uint8_t note, uint8_t volume, uint32_t duration_ms);\n/* Queue prg32_audio_note_off(channel) for engine millisecond at_ms; return 0, or -1 when the queue is full.  [feature: audio_schedule] */\nint prg32_audio_note_off_at(uint32_t at_ms, uint8_t channel);\n/* Queue prg32_audio_play_sample_pan for engine millisecond at_ms (sample, volume, pitch, pan); return 0, or -1 when the queue is full.  [feature: audio_schedule] */\nint prg32_audio_play_sample_at(uint32_t at_ms, uint16_t sample_id, uint8_t volume, uint16_t pitch, int8_t pan);\n/* Return the number of voices of this firmware (8 on the ESP32-C6 and QEMU, 32 on the ESP32-P4).  [feature: audio_voices] */\nuint8_t prg32_audio_voice_count(void);\n/* Guarantee count voices to a bus (0 music, 1 SFX); return 0, or -1 for a bad bus or when both reserves would exceed the voices.  [feature: audio_voices] */\nint prg32_audio_reserve_voices(uint8_t bus, uint8_t count);\n/* Return the number of voices playing on a bus (0 for a bad bus).  [feature: audio_voices] */\nuint8_t prg32_audio_bus_voices(uint8_t bus);\n/* Play a 4-channel ProTracker module of size bytes from cartridge memory on voices 0-3 and the music bus (flags bit 0: loop); return 0, or a negative PRG32_AUDIO_MOD_ERR_* value and nothing plays.  [feature: audio_mod] */\nint prg32_audio_mod_play(const uint8_t *mod, uint32_t size, uint8_t flags);\n/* Stop the playing module and its voices.  [feature: audio_mod] */\nvoid prg32_audio_mod_stop(void);\n/* Return (order << 8) | row of the playing module, or 0xffffffff when none plays.  [feature: audio_mod] */\nuint32_t prg32_audio_mod_position(void);\n/* Choose one channel mix for every voice (0, the default) or one mix per bus (1), so the tracker and the cartridge no longer set each other's channel volume and pan; return 0, or -1 for another mode.  [feature: audio_mix] */\nint prg32_audio_set_mix_mode(uint8_t mode);\n/* Queue prg32_audio_set_channel_volume(channel, volume) for engine millisecond at_ms; return 0, or -1 when the queue is full.  [feature: audio_mix] */\nint prg32_audio_set_channel_volume_at(uint32_t at_ms, uint8_t channel, uint8_t volume);\n/* Queue prg32_audio_set_channel_pan(channel, pan) for engine millisecond at_ms; return 0, or -1 when the queue is full.  [feature: audio_mix] */\nint prg32_audio_set_channel_pan_at(uint32_t at_ms, uint8_t channel, int8_t pan);\n/* Queue prg32_audio_set_bus_volume(bus, volume) for engine millisecond at_ms; return 0, or -1 when the queue is full.  [feature: audio_mix] */\nint prg32_audio_set_bus_volume_at(uint32_t at_ms, uint8_t bus, uint8_t volume);\n/* Queue prg32_audio_set_tempo(bpm) for engine millisecond at_ms; return 0, or -1 when the queue is full.  [feature: audio_mix] */\nint prg32_audio_set_tempo_at(uint32_t at_ms, uint16_t bpm);\n/* As prg32_audio_play_sample_pan on the SFX bus; return the voice's handle (above 0), -1 when nothing started, or -2 when the music bus's reserve refused it.  [feature: audio_handles] */\nint prg32_audio_play_sample_handle(uint16_t sample_id, uint8_t volume, uint16_t pitch, int8_t pan);\n/* Start a note on channel with instrument, note and volume (0 = the instrument's) on the channel's bus, for duration_ms (0 = until released); return its handle (above 0), -1 when it did not start, or -2 when the other bus's reserve refused it.  [feature: audio_handles] */\nint prg32_audio_note_handle(uint8_t channel, uint8_t instrument, uint8_t note, uint8_t volume, uint32_t duration_ms);\n/* Return 1 while the voice a handle names still plays the sound it was started for (its release included), 0 otherwise.  [feature: audio_handles] */\nint prg32_audio_voice_playing(int handle);\n/* Silence the voice of a handle at once; return 0, or -1 when the handle no longer names a playing voice (counted as PRG32_AUDIO_LOSS_STALE).  [feature: audio_handles] */\nint prg32_audio_voice_stop(int handle);\n/* Release the voice of a handle as a note-off does (a synth voice fades out, a sample stops); return 0, or -1 for a stale handle (counted).  [feature: audio_handles] */\nint prg32_audio_voice_release(int handle);\n/* Set the volume of the voice of a handle alone, not its channel's mix; return 0, or -1 for a stale handle (counted).  [feature: audio_handles] */\nint prg32_audio_voice_set_volume(int handle, uint8_t volume);\n/* Set the pan (-64..63, clamped) of the voice of a handle alone, not its channel's mix; return 0, or -1 for a stale handle (counted).  [feature: audio_handles] */\nint prg32_audio_voice_set_pan(int handle, int8_t pan);\n/* Set the pitch (1024 = the sample's own rate, 0 = 1024) of the sample voice of a handle; return 0, -1 for a stale handle (counted), or -3 for a synth voice.  [feature: audio_handles] */\nint prg32_audio_voice_set_pitch(int handle, uint16_t pitch);\n/* Stop every voice playing sample sample_id and forget the sample, so the engine never reads its memory again; return the voices stopped, or -1 for a sample number past the table.  [feature: audio_handles] */\nint prg32_audio_release_sample(uint16_t sample_id);\n\n/* ==== Runtime and input ==== */\n/* Return the next character typed on a keyboard (ASCII: 32..126, Enter 10, Backspace 8, Tab 9, Escape 27, Delete 127), oldest first, or 0 when none is waiting; never blocks.  [feature: read_key] */\nuint16_t prg32_read_key(void);\n/* Fill *mouse with the movement since the last call (dx, dy counts, +y down; wheel counts, + away from the user; any excess kept for the next call) and the PRG32_MOUSE_* buttons down; return 1 while a mouse is connected, 0 (and *mouse zeroed) otherwise; NULL only tests for a mouse.  [feature: read_mouse] */\nint prg32_read_mouse(prg32_mouse_t *mouse);\n\n/* ==== More functions ==== */\n/* Print one printf-style line from a cartridge to the serial console (ESP-IDF log level INFO, tag prg32_cartridge_debug); text past 255 bytes is cut and ends with ...; NULL prints nothing.  [feature: core] */\nvoid prg32_debug(const char *format, ... arg2);\n\n/* ==== Files on the microSD card (ABI 1.19, feature PRG32_FEATURE_SD_FILES) ==== */\n/* Return 1 when a microSD card is mounted and the prg32_sd_* file calls can work, 0 otherwise (always 0 on a target without a card slot).  [feature: sd_files] */\nint prg32_sd_available(void);\n/* Open the cartridge's own file name (1 to 31 bytes of A-Z a-z 0-9 . _ -) in its folder PRG32/DATA/<application>/ of the card in mode PRG32_SD_READ, PRG32_SD_WRITE or PRG32_SD_APPEND; return a handle (0 or more) or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_open(const char *name, uint32_t mode);\n/* Read up to size bytes of an open file at its position into buffer; return the bytes read (0 at the end) or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_read(int handle, void *buffer, uint32_t size);\n/* Write size bytes to an open write or append file at its position; return size, or a negative PRG32_SD_ERR_* value (PRG32_SD_ERR_FULL when the card has no room).  [feature: sd_files] */\nint prg32_sd_write(int handle, const void *data, uint32_t size);\n/* Move an open file's position to offset bytes from its start; return 0 or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_seek(int handle, uint32_t offset);\n/* Write an open file's data to the card and free its handle; return 0 or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_close(int handle);\n/* Return the size in bytes of the cartridge's own file name, or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_size(const char *name);\n/* Delete the cartridge's own file name, which must not be open; return 0 or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_delete(const char *name);\n/* Copy the name of the cartridge's file number index (directory order) into name (capacity bytes) and return its size, or PRG32_SD_ERR_NOT_FOUND past the last file.  [feature: sd_files] */\nint prg32_sd_list(uint32_t index, char *name, uint32_t capacity);\n\n/* ==== Types ==== */\n/* prg32_anim_sprite_t: see prg32.h in the PRG32 SDK. */\n/* prg32_audio_block_header_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_audio_command_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_audio_config_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_audio_event_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_audio_mode_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_audio_track_desc_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_band_mode_t: see prg32.h in the PRG32 SDK. */\n/* prg32_cart_header_t: see prg32.h in the PRG32 SDK. */\n/* prg32_cart_header_v2_t: see prg32.h in the PRG32 SDK. */\n/* prg32_cart_info_t: see prg32.h in the PRG32 SDK. */\n/* prg32_indexed_sprite_t: see prg32.h in the PRG32 SDK. */\n/* prg32_instrument_desc_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_joystick_calibration_t: see prg32.h in the PRG32 SDK. */\n/* prg32_keyboard_t: see prg32.h in the PRG32 SDK. */\n/* prg32_memory_stats_t: see prg32.h in the PRG32 SDK. */\n/* prg32_metric_sample_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_metrics_config_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_midi_note_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_mouse_t: see prg32.h in the PRG32 SDK. */\n/* prg32_perf_case_desc_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_perf_sample_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_perf_state_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_perf_suite_desc_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_performance_summary_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_platform_actor_t: see prg32.h in the PRG32 SDK. */\n/* prg32_player_state_t: see prg32_multiplayer.h in the PRG32 SDK. */\n/* prg32_sample_desc_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_save_caps_t: see prg32.h in the PRG32 SDK. */\n/* prg32_save_info_t: see prg32.h in the PRG32 SDK. */\n/* prg32_score_t: see prg32.h in the PRG32 SDK. */\n/* prg32_wifi_config_t: see prg32.h in the PRG32 SDK. */\n/* prg32_wifi_mode_t: see prg32.h in the PRG32 SDK. */\n/* prg32_wifi_network_t: see prg32.h in the PRG32 SDK. */\n\n/* ==== Constants ==== */\n#define PRG32_AUDIO_BLOCK_MAGIC \"AUD0\"\n#define PRG32_AUDIO_BLOCK_VERSION 1\n#define PRG32_AUDIO_BUS_COUNT 2u\n#define PRG32_AUDIO_BUS_MUSIC 0u\n#define PRG32_AUDIO_BUS_SFX 1u\n#define PRG32_AUDIO_LOSS_DROPPED 2u\n#define PRG32_AUDIO_LOSS_KINDS 7u\n#define PRG32_AUDIO_LOSS_LATE 3u\n#define PRG32_AUDIO_LOSS_OVERRIDDEN 1u\n#define PRG32_AUDIO_LOSS_QUEUE_FULL 4u\n#define PRG32_AUDIO_LOSS_RESERVED 5u\n#define PRG32_AUDIO_LOSS_STALE 6u\n#define PRG32_AUDIO_LOSS_STOLEN 0u\n#define PRG32_AUDIO_MIX_PER_BUS 1u\n#define PRG32_AUDIO_MIX_SHARED 0u\n#define PRG32_AUDIO_MOD_ERR_ARGS (-1)\n#define PRG32_AUDIO_MOD_ERR_CHANNELS (-5)\n#define PRG32_AUDIO_MOD_ERR_FORMAT (-2)\n#define PRG32_AUDIO_MOD_ERR_SAMPLE (-4)\n#define PRG32_AUDIO_MOD_ERR_TRUNCATED (-3)\n#define PRG32_AUDIO_MOD_LOOP (1u << 0)\n#define PRG32_AUDIO_MOD_STOPPED 0xffffffffu\n#define PRG32_AUDIO_PAN_CENTER 0\n#define PRG32_AUDIO_PAN_LEFT (-64)\n#define PRG32_AUDIO_PAN_RIGHT 63\n#define PRG32_AUDIO_SAMPLE_INTERPOLATE (1u << 2)\n#define PRG32_AUDIO_SAMPLE_LOOP (1u << 0)\n#define PRG32_AUDIO_SAMPLE_PCM16 (1u << 1)\n#define PRG32_AUDIO_SCHEDULE_SLOTS 32u\n#define PRG32_AUDIO_SYNTH_MARKER 0x8000u\n#define PRG32_AUDIO_SYNTH_WAVE_NOISE 3u\n#define PRG32_AUDIO_SYNTH_WAVE_PULSE 2u\n#define PRG32_AUDIO_SYNTH_WAVE_SAW 1u\n#define PRG32_AUDIO_SYNTH_WAVE_TRIANGLE 0u\n#define PRG32_AUDIO_VOICE_ERR_KIND (-3)\n#define PRG32_AUDIO_VOICE_ERR_RESERVED (-2)\n#define PRG32_AUDIO_VOICE_ERR_STALE (-1)\n#define PRG32_BAND_BOTTOM 1\n#define PRG32_BAND_TOP 0\n#define PRG32_BTN_A (1u << 4)\n#define PRG32_BTN_B (1u << 5)\n#define PRG32_BTN_C (1u << 7)\n#define PRG32_BTN_D (1u << 8)\n#define PRG32_BTN_DOWN (1u << 3)\n#define PRG32_BTN_L (1u << 9)\n#define PRG32_BTN_LEFT (1u << 0)\n#define PRG32_BTN_R (1u << 10)\n#define PRG32_BTN_RIGHT (1u << 1)\n#define PRG32_BTN_SELECT PRG32_BTN_START\n#define PRG32_BTN_START (1u << 6)\n#define PRG32_BTN_UP (1u << 2)\n#define PRG32_CART_ABI_MAJOR 1\n#define PRG32_CART_ABI_MINOR 1\n#define PRG32_CART_ARCH_ESP32C6 \"esp32c6\"\n#define PRG32_CART_ARCH_QEMU \"qemu\"\n#define PRG32_CART_COLOPHON_ABI \"prg32-colophon-1.0\"\n#define PRG32_CART_FLAG_ABI_TABLE (1u << 2)\n#define PRG32_CART_FLAG_AUDIO_BLOCK (1u << 0)\n#define PRG32_CART_FLAG_MULTIPLAYER (1u << 1)\n#define PRG32_CART_FLAG_RELOCATABLE (1u << 3)\n#define PRG32_CART_LOAD_ADDR 0x40800000u\n#define PRG32_CART_MAGIC \"PRG2\"\n#define PRG32_CART_MAX_SIZE ((uint32_t)CONFIG_PRG32_CART_MAX_KIB * 1024u)\n#define PRG32_CART_META_ABI \"prg32-metadata-1.0\"\n#define PRG32_CART_META_BLOCK_COLOPHON \"COLO\"\n#define PRG32_CART_META_BLOCK_ICON \"ICON\"\n#define PRG32_CART_META_BLOCK_META \"META\"\n#define PRG32_CART_META_BLOCK_SCREENSHOT \"SCRN\"\n#define PRG32_CART_META_BLOCK_SIGNATURE \"SIGN\"\n#define PRG32_CART_META_MAGIC \"PRG32META\"\n#define PRG32_CART_META_VERSION 1\n#define PRG32_CART_NAME_LEN 32\n#define PRG32_CART_RAM_SIZE ((uint32_t)CONFIG_PRG32_CART_RAM_KIB * 1024u)\n#define PRG32_CART_SLOT_COUNT 8\n#define PRG32_COLOR_BLACK 0x0000\n#define PRG32_COLOR_BLUE 0x001f\n#define PRG32_COLOR_CYAN 0x07ff\n#define PRG32_COLOR_GREEN 0x07e0\n#define PRG32_COLOR_MAGENTA 0xf81f\n#define PRG32_COLOR_RED 0xf800\n#define PRG32_COLOR_WHITE 0xffff\n#define PRG32_COLOR_YELLOW 0xffe0\n#define PRG32_DEFAULT_INSTRUMENT_ID 0\n#define PRG32_FIRMWARE_VERSION \"dev\"\n#define PRG32_GAME_H 200\n#define PRG32_GAME_W 320\n#define PRG32_IMPORT_MODEL_ABI_TABLE 1u\n#define PRG32_IMPORT_MODEL_LEGACY_ABSOLUTE 0u\n#define PRG32_INPUT_BUTTONS_MASK 0x7ffu\n#define PRG32_KEY_BACKSPACE 8u\n#define PRG32_KEY_DELETE 127u\n#define PRG32_KEY_ENTER 10u\n#define PRG32_KEY_ESCAPE 27u\n#define PRG32_KEY_NONE 0u\n#define PRG32_KEY_TAB 9u\n#define PRG32_LCD_H 240\n#define PRG32_LCD_W 320\n#define PRG32_MOUSE_BACK 0x08u\n#define PRG32_MOUSE_FORWARD 0x10u\n#define PRG32_MOUSE_LEFT 0x01u\n#define PRG32_MOUSE_MIDDLE 0x04u\n#define PRG32_MOUSE_RIGHT 0x02u\n#define PRG32_MP_FLAG_ENABLE (1u << 0)\n#define PRG32_MP_MAX_PEERS 8\n#define PRG32_PARALLAX_1X 256\n#define PRG32_PERF_ABI_VERSION 1u\n#define PRG32_PERF_COLOR_CUSTOM 2u\n#define PRG32_PERF_COLOR_INDEXED 1u\n#define PRG32_PERF_COLOR_RGB565 0u\n#define PRG32_PERF_STATE_ABORTED 3u\n#define PRG32_PERF_STATE_COMPLETE 2u\n#define PRG32_PERF_STATE_IDLE 0u\n#define PRG32_PERF_STATE_RUNNING 1u\n#define PRG32_PLATFORM_ACTOR_H_OFFSET 18\n#define PRG32_PLATFORM_ACTOR_LAYER_OFFSET 22\n#define PRG32_PLATFORM_ACTOR_SIZE 24\n#define PRG32_PLATFORM_ACTOR_STATE_OFFSET 20\n#define PRG32_PLATFORM_ACTOR_VX_OFFSET 8\n#define PRG32_PLATFORM_ACTOR_VY_OFFSET 12\n#define PRG32_PLATFORM_ACTOR_W_OFFSET 16\n#define PRG32_PLATFORM_ACTOR_X_OFFSET 0\n#define PRG32_PLATFORM_ACTOR_Y_OFFSET 4\n#define PRG32_PLATFORM_COLLECT (1u << 5)\n#define PRG32_PLATFORM_HAZARD (1u << 4)\n#define PRG32_PLATFORM_HIT_HEAD (1u << 3)\n#define PRG32_PLATFORM_HIT_LEFT (1u << 1)\n#define PRG32_PLATFORM_HIT_RIGHT (1u << 2)\n#define PRG32_PLATFORM_ON_GROUND (1u << 0)\n#define PRG32_PLAYFIELD_COLS 64\n#define PRG32_PLAYFIELD_LAYERS 2\n#define PRG32_PLAYFIELD_ROWS 32\n#define PRG32_REMOTE_KEY_COUNT 11\n#define PRG32_SAVE_APP_ID_SIZE 64u\n#define PRG32_SAVE_APP_QUOTA 65536u\n#define PRG32_SAVE_ERR_BUSY (-8)\n#define PRG32_SAVE_ERR_FULL (-5)\n#define PRG32_SAVE_ERR_INVALID (-1)\n#define PRG32_SAVE_ERR_IO (-6)\n#define PRG32_SAVE_ERR_NOT_FOUND (-2)\n#define PRG32_SAVE_ERR_QUOTA (-4)\n#define PRG32_SAVE_ERR_TOO_SMALL (-3)\n#define PRG32_SAVE_ERR_UNAVAILABLE (-7)\n#define PRG32_SAVE_MAX_SIZE 16384u\n#define PRG32_SAVE_MIN_INTERVAL_MS 1000u\n#define PRG32_SAVE_SLOT_COUNT 9u\n#define PRG32_SCOREBOARD_TOP_MAX 5\n#define PRG32_SD_APPEND 2u           /* create, or write after the end */\n#define PRG32_SD_ERR_FULL (-7)        /* the card is full */\n#define PRG32_SD_ERR_HANDLE (-4)      /* not an open file of this cartridge */\n#define PRG32_SD_ERR_INVALID (-8)     /* a NULL buffer, an unknown mode, a read on a write file */\n#define PRG32_SD_ERR_IO (-6)          /* the card failed, or was taken out */\n#define PRG32_SD_ERR_NAME (-2)        /* a name outside the rules above */\n#define PRG32_SD_ERR_NOT_FOUND (-3)   /* no such file (or past the last, for list) */\n#define PRG32_SD_ERR_TOO_MANY (-5)    /* PRG32_SD_MAX_OPEN files already open */\n#define PRG32_SD_ERR_UNAVAILABLE (-1) /* no card, or no card slot on this target */\n#define PRG32_SD_MAX_OPEN 4u         /* files a cartridge may have open */\n#define PRG32_SD_NAME_MAX 32u        /* bytes of a name buffer, with the NUL */\n#define PRG32_SD_READ 0u             /* open an existing file to read */\n#define PRG32_SD_WRITE 1u            /* create, or empty an existing file, to write */\n#define PRG32_SPRITE_BPP_1 1\n#define PRG32_SPRITE_BPP_2 2\n#define PRG32_SPRITE_BPP_4 4\n#define PRG32_SPRITE_BPP_8 8\n#define PRG32_TEXT_COLS 40\n#define PRG32_TEXT_ROWS 25\n#define PRG32_TILE_COLS 40\n#define PRG32_TILE_FLAG_COLLECT (1u << 3)\n#define PRG32_TILE_FLAG_HAZARD (1u << 2)\n#define PRG32_TILE_FLAG_PLATFORM (1u << 1)\n#define PRG32_TILE_FLAG_SOLID (1u << 0)\n#define PRG32_TILE_H 8\n#define PRG32_TILE_ROWS 25\n#define PRG32_TILE_W 8\n#define PRG32_WIFI_KNOWN_MAX 4 /* most recently connected networks kept */\n#define PRG32_WIFI_SCAN_MAX 16 /* networks reported by one scan */\n"
+  "text": "/* PRG32 portable cartridge API: ABI 1.22 (hash 0x28080967).\n * Generated by tools/build_language_index.py from the PRG32 SDK at a82a465.\n * Read-only, for learning. Your game still writes  #include \"prg32.h\".\n * A PRG32 cartridge can call exactly the functions listed here. */\n\n\n/* ==== Runtime and input ==== */\n/* Milliseconds since the console started. Compare differences, not absolute times.  [feature: core] */\nuint32_t prg32_ticks_ms(void);\n/* Read the buttons held down now. Test one with  & PRG32_BTN_LEFT  and so on.  [feature: core] */\nuint32_t prg32_input_read(void);\n/* Read the buttons of player 1 or 2.  [feature: core] */\nuint32_t prg32_input_read_player(uint8_t player);\n/* Return the button mask used by resident menus, limited to the defined PRG32_BTN_* bits.  [feature: core] */\nuint32_t prg32_input_read_menu(void);\n/* Return the raw combined controller mask before any per-player filtering.  [feature: core] */\nuint32_t prg32_controller_read(void);\n\n/* ==== Basic audio and RGB indicator ==== */\n/* Play a MIDI note (0-127) on a channel for duration_ms milliseconds.  [feature: audio] */\nvoid prg32_audio_note(uint8_t channel, uint8_t instrument, uint8_t note, uint8_t volume, uint32_t duration_ms);\n\n/* ==== Audio engine ==== */\n/* Initialize the audio runtime; the resident firmware normally owns this call.  [feature: audio] */\nbool prg32_audio_init(const prg32_audio_config_t *config);\n/* Stop the audio runtime and release its output.  [feature: audio] */\nvoid prg32_audio_shutdown(void);\n/* Return PRG32_AUDIO_MODE_MONO or PRG32_AUDIO_MODE_STEREO.  [feature: audio] */\nprg32_audio_mode_t prg32_audio_get_mode(void);\n/* Play a registered sample centred; return the voice channel or a negative error.  [feature: audio] */\nint prg32_audio_play_sample(uint16_t sample_id, uint8_t volume, uint16_t pitch);\n/* Play a registered sample with a pan of -128 (left) to 127 (right); return the channel or a negative error.  [feature: audio] */\nint prg32_audio_play_sample_pan(uint16_t sample_id, uint8_t volume, uint16_t pitch, int8_t pan);\n/* Stop one voice channel.  [feature: audio] */\nvoid prg32_audio_stop_channel(int channel);\n/* Stop every sound.  [feature: audio] */\nvoid prg32_audio_stop_all(void);\n/* Start a PCM or synth instrument note on a channel until note_off.  [feature: audio] */\nvoid prg32_audio_note_on(uint8_t channel, uint8_t instrument, uint8_t note, uint8_t volume);\n/* Start a PCM or synth instrument note with pan on a channel until note_off.  [feature: audio] */\nvoid prg32_audio_note_on_pan(uint8_t channel, uint8_t instrument, uint8_t note, uint8_t volume, int8_t pan);\n\n/* ==== Basic audio and RGB indicator ==== */\n/* Stop the note on a channel.  [feature: audio] */\nvoid prg32_audio_note_off(uint8_t channel);\n/* Play a blocking sequence of MIDI notes on one channel; use tracks for asynchronous music.  [feature: audio] */\nvoid prg32_audio_notes(uint8_t channel, uint8_t instrument, uint8_t volume, const prg32_midi_note_t *notes, size_t count);\n\n/* ==== Audio engine ==== */\n/* Start a registered tracker stream.  [feature: audio] */\nvoid prg32_audio_play_track(uint16_t track_id);\n/* Stop the tracker stream.  [feature: audio] */\nvoid prg32_audio_stop_track(void);\n/* Set the tracker tempo in beats per minute.  [feature: audio] */\nvoid prg32_audio_set_tempo(uint16_t bpm);\n/* Set the global audio volume.  [feature: audio] */\nvoid prg32_audio_set_master_volume(uint8_t volume);\n/* Set the volume of one voice channel.  [feature: audio] */\nvoid prg32_audio_set_channel_volume(uint8_t channel, uint8_t volume);\n/* Set the pan of one voice channel, -128 (left) to 127 (right).  [feature: audio] */\nvoid prg32_audio_set_channel_pan(uint8_t channel, int8_t pan);\n\n/* ==== Network setup and score service ==== */\n/* Start Wi-Fi in the configured mode; return 0 on success. Cartridges must keep an offline path.  [feature: wifi] */\nint prg32_wifi_start_mode(const prg32_wifi_config_t *config);\n/* Return the active Wi-Fi mode.  [feature: wifi] */\nprg32_wifi_mode_t prg32_wifi_current_mode(void);\n/* Return the current IP address as text, owned by the firmware.  [feature: wifi] */\nconst char *prg32_wifi_current_ip(void);\n/* Return the current network name, owned by the firmware.  [feature: wifi] */\nconst char *prg32_wifi_current_ssid(void);\n/* Return nonzero while the setup button is held; 0 when the profile has no setup button.  [feature: wifi] */\nint prg32_wifi_setup_requested(void);\n/* Run the resident Wi-Fi setup screens; return 0 on success.  [feature: wifi] */\nint prg32_wifi_setup_run(void);\n\n/* ==== Multiplayer ==== */\n/* Prepare the Wi-Fi multiplayer frame exchange.  [feature: multiplayer] */\nvoid prg32_multiplayer_init(void);\n/* Return true when multiplayer networking can be used.  [feature: multiplayer] */\nbool prg32_multiplayer_available(void);\n/* Join a multiplayer room with a timeout in milliseconds; return 0 on success.  [feature: multiplayer] */\nint prg32_multiplayer_join(const char *cartridge_signature, uint32_t flags);\n/* Leave the current multiplayer room; return 0 on success.  [feature: multiplayer] */\nint prg32_multiplayer_leave(void);\n/* Exchange pending multiplayer frames; call once per update.  [feature: multiplayer] */\nvoid prg32_multiplayer_tick(void);\n/* Publish this player's position and two state words to peers; return 0 on success.  [feature: multiplayer] */\nint prg32_multiplayer_set_local_state(int16_t x, int16_t y, uint16_t sprite, uint16_t flags);\n/* Publish this player's input mask to peers; return 0 on success.  [feature: multiplayer] */\nint prg32_multiplayer_set_input(uint32_t input);\n/* Return the number of known peers.  [feature: multiplayer] */\nint prg32_multiplayer_get_peer_count(void);\n/* Copy the state of peer index into caller storage; return 0 on success.  [feature: multiplayer] */\nint prg32_multiplayer_get_peer(int index, prg32_player_state_t *out);\n\n/* ==== Cartridge loader and slots ==== */\n/* Return the number of valid cartridges stored in slots.  [feature: core] */\nint prg32_cart_stored_count(void);\n/* Copy the header information of one slot into caller storage; return 0 on success.  [feature: core] */\nint prg32_cart_get_slot_info(uint8_t slot, prg32_cart_info_t *info);\n/* Request loading the cartridge in a slot; return 0 on success.  [feature: core] */\nint prg32_cart_select_slot(uint8_t slot);\n/* Return the saved default slot, or a negative value when none is saved.  [feature: core] */\nint prg32_cart_default_slot(void);\n/* Save the default slot; return 0 on success.  [feature: core] */\nint prg32_cart_set_default_slot(int slot);\n/* Request loading the default slot; return 0 on success.  [feature: core] */\nint prg32_cart_select_default(void);\n\n/* ==== Resident setup and host transport ==== */\n/* Clear the 40x25 text console.  [feature: core] */\nvoid prg32_console_clear(void);\n/* Write one character to the text console.  [feature: core] */\nvoid prg32_console_putc(int ch);\n/* Write text on the 40x25 text console.  [feature: core] */\nvoid prg32_console_write(const char *s);\n/* Write a 32-bit value as hexadecimal to the text console.  [feature: core] */\nvoid prg32_console_hex32(uint32_t value);\n\n/* ==== Immediate-mode graphics and status bands ==== */\n/* Fill the whole game screen with one colour. Call it first in your draw function.  [feature: core] */\nvoid prg32_gfx_clear(uint16_t color);\n/* Show the finished frame. The kit's runtime does this for you after draw.  [feature: core] */\nvoid prg32_gfx_present(void);\n/* Enable or disable fullscreen drawing; mainly a resident firmware service.  [feature: core] */\nvoid prg32_gfx_set_fullscreen(int enabled);\n/* Return nonzero when fullscreen drawing is enabled.  [feature: core] */\nint prg32_gfx_fullscreen_enabled(void);\n/* Colour one pixel at (x, y).  [feature: core] */\nvoid prg32_gfx_pixel(int x, int y, uint16_t color);\n/* Draw a filled rectangle: top-left corner (x, y), width w, height h, colour.  [feature: core] */\nvoid prg32_gfx_rect(int x, int y, int w, int h, uint16_t color);\n/* Write text with the 8x8 font, top-left corner at (x, y).  [feature: core] */\nvoid prg32_gfx_text8(int x, int y, const char *s, uint16_t fg, uint16_t bg);\n/* Copy one screen row of RGB565 pixels; return the count copied or a negative error.  [feature: core] */\nint prg32_gfx_snapshot_row_rgb565(int y, uint16_t *out, size_t pixels);\n/* Set what a status band above or below the viewport shows.  [feature: core] */\nvoid prg32_band_set_mode(uint8_t band, prg32_band_mode_t mode);\n/* Return the mode of a status band.  [feature: core] */\nprg32_band_mode_t prg32_band_mode(uint8_t band);\n/* Return the display name of a band mode.  [feature: core] */\nconst char *prg32_band_mode_name(prg32_band_mode_t mode);\n/* Set the text of a status band; the runtime copies it.  [feature: core] */\nvoid prg32_band_set_text(uint8_t band, const char *text);\n/* Set the game information text shown in the bands.  [feature: core] */\nvoid prg32_band_set_game_info(const char *text);\n/* Append a message to the log band.  [feature: core] */\nvoid prg32_band_log(const char *message);\n/* Set the RGB565 foreground and background colors of a band.  [feature: core] */\nvoid prg32_band_set_colors(uint8_t band, uint16_t fg, uint16_t bg);\n/* Restore the default colors of a band.  [feature: core] */\nvoid prg32_band_use_default_colors(uint8_t band);\n/* Load the saved band configuration; mainly a resident firmware service.  [feature: core] */\nvoid prg32_band_load_config(void);\n/* Save the band configuration to flash; mainly a resident firmware service.  [feature: core] */\nvoid prg32_band_save_config(void);\n/* Draw a title and subtitle splash screen in the given colors.  [feature: core] */\nvoid prg32_splash_draw(const char *title, const char *subtitle, uint16_t bg, uint16_t fg, uint16_t accent);\n/* Show a splash screen for duration_ms, then return.  [feature: core] */\nvoid prg32_splash_show(const char *title, const char *subtitle, uint32_t duration_ms, uint16_t bg, uint16_t fg, uint16_t accent);\n/* Draw a game title splash screen in the given colors.  [feature: core] */\nvoid prg32_splash_draw_game(const char *title, const char *subtitle, uint16_t bg, uint16_t fg, uint16_t accent);\n/* Show a game title splash screen for duration_ms, then return.  [feature: core] */\nvoid prg32_splash_show_game(const char *title, const char *subtitle, uint32_t duration_ms, uint16_t bg, uint16_t fg, uint16_t accent);\n/* Show the default PRG32 splash screen.  [feature: core] */\nvoid prg32_splash_show_default(void);\n/* Draw the input and frame debug overlay at a position when enabled.  [feature: core] */\nvoid prg32_debug_overlay_draw(int enabled, int x, int y, uint32_t input_mask, uint32_t frame);\n\n/* ==== Runtime and input ==== */\n/* Block until every button in mask has been released.  [feature: core] */\nvoid prg32_input_wait_released(uint32_t mask);\n\n/* ==== On-screen text entry ==== */\n/* Initialize an on-screen keyboard that edits caller-owned text storage.  [feature: keyboard] */\nvoid prg32_keyboard_init(prg32_keyboard_t *keyboard, char *buffer, size_t capacity);\n/* Apply one frame of input to the keyboard; return nonzero when editing completes.  [feature: keyboard] */\nint prg32_keyboard_update(prg32_keyboard_t *keyboard, uint32_t input_mask);\n/* Draw the on-screen keyboard at a position.  [feature: keyboard] */\nvoid prg32_keyboard_draw(const prg32_keyboard_t *keyboard, int x, int y);\n/* Run a modal on-screen text entry; return the text length, or -1 when cancelled.  [feature: keyboard] */\nint prg32_text_input(char *buffer, size_t capacity, const char *title);\n\n/* ==== Tiles and scrolling playfields ==== */\n/* Clear the tile screen to an RGB565 color.  [feature: tilemap] */\nvoid prg32_tile_clear(uint16_t color);\n/* Define an 8x8 one-bit tile with RGB565 foreground and background colors.  [feature: tilemap] */\nvoid prg32_tile_define(uint8_t id, const uint8_t *bitmap8x8, uint16_t fg, uint16_t bg);\n/* Place a tile ID at tile coordinates.  [feature: tilemap] */\nvoid prg32_tile_put(uint8_t tx, uint8_t ty, uint8_t id);\n/* Draw the tile screen and publish it.  [feature: tilemap] */\nvoid prg32_tile_present(void);\n/* Fill a playfield layer with one tile ID.  [feature: tilemap] */\nvoid prg32_playfield_clear(uint8_t layer, uint8_t tile_id);\n/* Place a tile ID in a playfield layer.  [feature: tilemap] */\nvoid prg32_playfield_put(uint8_t layer, uint8_t tx, uint8_t ty, uint8_t id);\n/* Return the tile ID at a playfield position, or 0 outside the map.  [feature: tilemap] */\nuint8_t prg32_playfield_get(uint8_t layer, uint8_t tx, uint8_t ty);\n/* Set the scroll position of a layer in pixels.  [feature: tilemap] */\nvoid prg32_playfield_scroll(uint8_t layer, int x, int y);\n/* Move the scroll position of a layer by a pixel delta.  [feature: tilemap] */\nvoid prg32_playfield_scroll_by(uint8_t layer, int dx, int dy);\n/* Set the Q8 parallax factors of a layer; PRG32_PARALLAX_1X follows the camera exactly.  [feature: tilemap] */\nvoid prg32_playfield_parallax(uint8_t layer, int x_q8, int y_q8);\n/* Set the camera position in pixels.  [feature: tilemap] */\nvoid prg32_playfield_camera(int x, int y);\n/* Return the camera x position in pixels.  [feature: tilemap] */\nint prg32_playfield_camera_x(void);\n/* Return the camera y position in pixels.  [feature: tilemap] */\nint prg32_playfield_camera_y(void);\n/* Draw one layer; transparent_zero skips tile ID 0.  [feature: tilemap] */\nvoid prg32_playfield_draw(uint8_t layer, int transparent_zero);\n/* Draw both playfield layers with parallax.  [feature: tilemap] */\nvoid prg32_playfield_draw_dual(void);\n/* Draw the configured playfield composition and publish it.  [feature: tilemap] */\nvoid prg32_playfield_present(void);\n\n/* ==== Platform collision helpers ==== */\n/* Set the collision flags of a tile ID.  [feature: tilemap] */\nvoid prg32_platform_tile_flags(uint8_t tile_id, uint8_t flags);\n/* Return the collision flags of a tile ID.  [feature: tilemap] */\nuint8_t prg32_platform_tile_flags_get(uint8_t tile_id);\n/* Return the tile ID under a pixel position in a layer.  [feature: tilemap] */\nuint8_t prg32_platform_tile_at(uint8_t layer, int pixel_x, int pixel_y);\n/* Return nonzero when the pixel position in a layer is solid.  [feature: platformer] */\nint prg32_platform_solid_at(uint8_t layer, int pixel_x, int pixel_y);\n/* Initialize a platform actor with a layer, position, and size.  [feature: platformer] */\nvoid prg32_platform_actor_init(prg32_platform_actor_t *actor, uint8_t layer, int x, int y, int w, int h);\n/* Move an actor by a delta with collision; return PRG32_PLATFORM_* contacts.  [feature: platformer] */\nuint16_t prg32_platform_actor_move(prg32_platform_actor_t *actor, int dx, int dy);\n/* Move an actor from an input mask with jump and gravity; return PRG32_PLATFORM_* contacts.  [feature: platformer] */\nuint16_t prg32_platform_actor_step(prg32_platform_actor_t *actor, uint32_t input_mask, int move_speed, int jump_speed, int gravity, int max_fall);\n/* Move the camera to keep an actor inside a deadzone.  [feature: platformer] */\nvoid prg32_platform_camera_follow(const prg32_platform_actor_t *actor, int deadzone_x, int deadzone_y);\n\n/* ==== Sprites and animation ==== */\n/* Check whether two rectangles overlap (for collisions).  [feature: sprites] */\nint prg32_sprite_hitbox(int ax, int ay, int aw, int ah, int bx, int by, int bw, int bh);\n/* Draw an 8x8 sprite (RGB565 pixels) at (x, y).  [feature: sprites] */\nvoid prg32_sprite_draw_8x8(int x, int y, const uint8_t *bits, uint16_t fg, uint16_t bg);\n/* Draw a 16x16 sprite (RGB565 pixels) at (x, y).  [feature: sprites] */\nvoid prg32_sprite_draw_16x16(int x, int y, const uint16_t *rgb565);\n/* Return the animation frame index for a time, frame count, and frame duration.  [feature: sprites] */\nuint32_t prg32_sprite_anim_frame(uint32_t now_ms, uint32_t frame_count, uint32_t frame_ms);\n/* Draw one frame of an RGB565 sprite strip, skipping the transparent color.  [feature: sprites] */\nvoid prg32_sprite_draw_frame(int x, int y, int w, int h, const uint16_t *frames, uint32_t frame, uint16_t transparent);\n/* Initialize an animated RGB565 sprite descriptor.  [feature: sprites] */\nvoid prg32_sprite_anim_init(prg32_anim_sprite_t *sprite, const uint16_t *frames, uint16_t width, uint16_t height, uint16_t frame_count, uint16_t frame_ms, uint16_t transparent);\n/* Advance an animated sprite to the given time.  [feature: sprites] */\nvoid prg32_sprite_anim_update(prg32_anim_sprite_t *sprite, uint32_t now_ms);\n/* Draw the current frame of an animated sprite.  [feature: sprites] */\nvoid prg32_sprite_anim_draw(const prg32_anim_sprite_t *sprite, int x, int y);\n\n/* ==== Network setup and score service ==== */\n/* Save a score for a game and a player.  [feature: core] */\nint prg32_score_submit(const char *game, const char *player, uint32_t score);\n\n/* ==== Sprites and animation ==== */\n/* Draw a 24x24 RGB565 sprite.  [feature: sprites] */\nvoid prg32_sprite_draw_24x24(int x, int y, const uint16_t *rgb565);\n\n/* ==== Network setup and score service ==== */\n/* Copy the current player name into caller storage; return 0 on success.  [feature: core] */\nint prg32_score_player_get(char *out_player, size_t max_len);\n/* Set the current player name; return 0 on success.  [feature: core] */\nint prg32_score_player_set(const char *player);\n/* Ask for the player name with the on-screen keyboard; return 0 on success.  [feature: core] */\nint prg32_score_player_prompt(void);\n/* Store a score for the current player; return 0 on success.  [feature: core] */\nint prg32_score_submit_current_player(const char *game, uint32_t score);\n/* Send stored scores to the score server; return 0 on success.  [feature: core] */\nint prg32_score_sync_remote(void);\n/* Return the number of stored scores for a game.  [feature: core] */\nint prg32_score_count(const char *game);\n/* Copy one stored score of a game into caller storage; return 0 on success.  [feature: core] */\nint prg32_score_get(const char *game, int index, prg32_score_t *out_score);\n/* Show the scoreboard of a game with a title.  [feature: core] */\nint prg32_scoreboard_show(const char *game, const char *title);\n\n/* ==== Sprites and animation ==== */\n/* Draw a packed indexed-color frame without expanding it in cartridge memory.  [feature: sprites] */\nvoid prg32_sprite_draw_indexed(int x, int y, const prg32_indexed_sprite_t *sprite, uint32_t frame);\n/* Draw a planar indexed-color frame without expanding it in cartridge memory.  [feature: sprites] */\nvoid prg32_sprite_draw_bitplanes(int x, int y, const prg32_indexed_sprite_t *sprite, uint32_t frame);\n\n/* ==== Performance metrics ==== */\n/* Return the monotonic device timestamp in microseconds.  [feature: metrics] */\nuint64_t prg32_perf_now_us(void);\n/* Begin a versioned pluggable measurement suite.  [feature: metrics] */\nint prg32_perf_begin(const prg32_perf_suite_desc_t *suite);\n/* Begin a named case and allocate its temporary percentile workspace.  [feature: metrics] */\nint prg32_perf_case_begin(const prg32_perf_case_desc_t *desc, uint32_t expected_samples);\n/* Record one caller-measured frame in the active case.  [feature: metrics] */\nint prg32_perf_record(const prg32_perf_sample_t *sample);\n/* Aggregate the active case and release its temporary workspace.  [feature: metrics] */\nint prg32_perf_case_end(void);\n/* Complete and publish the active suite.  [feature: metrics] */\nint prg32_perf_end(void);\n/* Abort safely and release all session workspace.  [feature: metrics] */\nint prg32_perf_abort(void);\n/* Copy versioned lifecycle and heap state.  [feature: metrics] */\nint prg32_perf_get_state(prg32_perf_state_t *out);\n/* Copy the compact completed-run summary.  [feature: metrics] */\nint prg32_perf_get_summary(prg32_performance_summary_t *out);\n\n/* ==== Immediate-mode graphics and status bands ==== */\n/* Set one system-palette entry from a native RGB565 value.  [feature: graphics] */\nvoid prg32_palette_set(uint8_t index, uint16_t rgb565);\n/* Read one system-palette entry as native RGB565.  [feature: graphics] */\nuint16_t prg32_palette_get(uint8_t index);\n/* Draw one system-palette index.  [feature: graphics] */\nvoid prg32_gfx_pixel_indexed(int x, int y, uint8_t index);\n/* Fill a clipped rectangle with one system-palette index.  [feature: graphics] */\nvoid prg32_gfx_rect_indexed(int x, int y, int w, int h, uint8_t index);\n/* Clear the game viewport to one system-palette index.  [feature: graphics] */\nvoid prg32_gfx_clear_indexed(uint8_t index);\n\n/* ==== More functions ==== */\n/* A random number. Use  % n  to get a number from 0 to n-1.  [feature: core] */\nuint32_t prg32_random_number(uint32_t min, uint32_t max);\n\n/* ==== Multiplayer ==== */\n/* Return the player ID the server confirmed for this session, or 0 before admission.  [feature: multiplayer] */\nuint32_t prg32_multiplayer_local_player_id(void);\n\n/* ==== Runtime and input ==== */\n/* Return the horizontal stick position, -127 (left) to 127 (right), 0 at rest; without an analog stick LEFT/RIGHT give -127/127.  [feature: core] */\nint32_t prg32_input_axis_x(void);\n/* Return the vertical stick position, -127 (up) to 127 (down), 0 at rest; without an analog stick UP/DOWN give -127/127.  [feature: core] */\nint32_t prg32_input_axis_y(void);\n/* Copy fresh 12-bit ADC readings (0 to 4095) of both axes; return 0, or -1 with 2048 when there is no analog stick.  [feature: core] */\nint prg32_input_axes_raw(int *out_x, int *out_y);\n/* Return 1 when an analog stick is sampled, 0 when axis values come from digital directions.  [feature: core] */\nint prg32_input_has_analog(void);\n\n/* ==== Saves (ABI 1.9, feature PRG32_FEATURE_SAVES) ==== */\n/* Store size bytes (0 to 16384) as save slot 0..8 of the running application with the cartridge's schema number; return 0 once committed, or a negative PRG32_SAVE_ERR_* value and the previous save is kept.  [feature: saves] */\nint prg32_save_write(uint32_t slot, uint32_t schema, const void *data, uint32_t size);\n/* Copy save slot 0..8 into the buffer; return the byte count, or a negative PRG32_SAVE_ERR_* value (TOO_SMALL copies nothing).  [feature: saves] */\nint prg32_save_read(uint32_t slot, void *buffer, uint32_t capacity);\n/* Return 1 when save slot 0..8 holds a save of the running application, 0 when not, or a negative PRG32_SAVE_ERR_* value.  [feature: saves] */\nint prg32_save_exists(uint32_t slot);\n/* Return the byte count of save slot 0..8, or a negative PRG32_SAVE_ERR_* value (NOT_FOUND when empty).  [feature: saves] */\nint prg32_save_size(uint32_t slot);\n/* Delete save slot 0..8 of the running application; return 0, also when it was empty, or a negative PRG32_SAVE_ERR_* value.  [feature: saves] */\nint prg32_save_delete(uint32_t slot);\n/* Fill size, schema, sequence, and timestamp of save slot 0..8; return 0 or a negative PRG32_SAVE_ERR_* value.  [feature: saves] */\nint prg32_save_info(uint32_t slot, prg32_save_info_t *info);\n/* Fill the slot count, largest save, the application's quota and use, and the free space; return 0 or a negative PRG32_SAVE_ERR_* value.  [feature: saves] */\nint prg32_save_caps(prg32_save_caps_t *caps);\n\n/* ==== Audio engine ==== */\n/* Set the volume of bus 0 (music: the tracker) or 1 (SFX: cartridge calls), 0 to 255; 255 is unity.  [feature: audio_buses] */\nvoid prg32_audio_set_bus_volume(uint8_t bus, uint8_t volume);\n/* Put the notes the cartridge starts on a channel from now on on bus 0 (music) or 1 (SFX, the default).  [feature: audio_buses] */\nvoid prg32_audio_set_channel_bus(uint8_t channel, uint8_t bus);\n/* Return how many voices were stolen (0), overridden by the other bus (1), or dropped (2) since the cartridge was loaded.  [feature: audio_buses] */\nuint32_t prg32_audio_loss_count(uint8_t kind);\n/* Return the number of voices not playing, so a cartridge can avoid stealing one.  [feature: audio_buses] */\nuint8_t prg32_audio_free_voices(void);\n/* Return engine time: the whole milliseconds of audio the engine has rendered.  [feature: audio_schedule] */\nuint32_t prg32_audio_clock_ms(void);\n/* Queue prg32_audio_note for engine millisecond at_ms (channel, instrument, note, volume, duration_ms); return 0, or -1 when the queue is full.  [feature: audio_schedule] */\nint prg32_audio_note_at(uint32_t at_ms, uint8_t channel, uint8_t instrument, uint8_t note, uint8_t volume, uint32_t duration_ms);\n/* Queue prg32_audio_note_off(channel) for engine millisecond at_ms; return 0, or -1 when the queue is full.  [feature: audio_schedule] */\nint prg32_audio_note_off_at(uint32_t at_ms, uint8_t channel);\n/* Queue prg32_audio_play_sample_pan for engine millisecond at_ms (sample, volume, pitch, pan); return 0, or -1 when the queue is full.  [feature: audio_schedule] */\nint prg32_audio_play_sample_at(uint32_t at_ms, uint16_t sample_id, uint8_t volume, uint16_t pitch, int8_t pan);\n/* Return the number of voices of this firmware (8 on the ESP32-C6 and QEMU, 32 on the ESP32-P4).  [feature: audio_voices] */\nuint8_t prg32_audio_voice_count(void);\n/* Guarantee count voices to a bus (0 music, 1 SFX); return 0, or -1 for a bad bus or when both reserves would exceed the voices.  [feature: audio_voices] */\nint prg32_audio_reserve_voices(uint8_t bus, uint8_t count);\n/* Return the number of voices playing on a bus (0 for a bad bus).  [feature: audio_voices] */\nuint8_t prg32_audio_bus_voices(uint8_t bus);\n/* Play a 4-channel ProTracker module of size bytes from cartridge memory on voices 0-3 and the music bus (flags bit 0: loop); return 0, or a negative PRG32_AUDIO_MOD_ERR_* value and nothing plays.  [feature: audio_mod] */\nint prg32_audio_mod_play(const uint8_t *mod, uint32_t size, uint8_t flags);\n/* Stop the playing module and its voices.  [feature: audio_mod] */\nvoid prg32_audio_mod_stop(void);\n/* Return (order << 8) | row of the playing module, or 0xffffffff when none plays.  [feature: audio_mod] */\nuint32_t prg32_audio_mod_position(void);\n/* Choose one channel mix for every voice (0, the default) or one mix per bus (1), so the tracker and the cartridge no longer set each other's channel volume and pan; return 0, or -1 for another mode.  [feature: audio_mix] */\nint prg32_audio_set_mix_mode(uint8_t mode);\n/* Queue prg32_audio_set_channel_volume(channel, volume) for engine millisecond at_ms; return 0, or -1 when the queue is full.  [feature: audio_mix] */\nint prg32_audio_set_channel_volume_at(uint32_t at_ms, uint8_t channel, uint8_t volume);\n/* Queue prg32_audio_set_channel_pan(channel, pan) for engine millisecond at_ms; return 0, or -1 when the queue is full.  [feature: audio_mix] */\nint prg32_audio_set_channel_pan_at(uint32_t at_ms, uint8_t channel, int8_t pan);\n/* Queue prg32_audio_set_bus_volume(bus, volume) for engine millisecond at_ms; return 0, or -1 when the queue is full.  [feature: audio_mix] */\nint prg32_audio_set_bus_volume_at(uint32_t at_ms, uint8_t bus, uint8_t volume);\n/* Queue prg32_audio_set_tempo(bpm) for engine millisecond at_ms; return 0, or -1 when the queue is full.  [feature: audio_mix] */\nint prg32_audio_set_tempo_at(uint32_t at_ms, uint16_t bpm);\n/* As prg32_audio_play_sample_pan on the SFX bus; return the voice's handle (above 0), -1 when nothing started, or -2 when the music bus's reserve refused it.  [feature: audio_handles] */\nint prg32_audio_play_sample_handle(uint16_t sample_id, uint8_t volume, uint16_t pitch, int8_t pan);\n/* Start a note on channel with instrument, note and volume (0 = the instrument's) on the channel's bus, for duration_ms (0 = until released); return its handle (above 0), -1 when it did not start, or -2 when the other bus's reserve refused it.  [feature: audio_handles] */\nint prg32_audio_note_handle(uint8_t channel, uint8_t instrument, uint8_t note, uint8_t volume, uint32_t duration_ms);\n/* Return 1 while the voice a handle names still plays the sound it was started for (its release included), 0 otherwise.  [feature: audio_handles] */\nint prg32_audio_voice_playing(int handle);\n/* Silence the voice of a handle at once; return 0, or -1 when the handle no longer names a playing voice (counted as PRG32_AUDIO_LOSS_STALE).  [feature: audio_handles] */\nint prg32_audio_voice_stop(int handle);\n/* Release the voice of a handle as a note-off does (a synth voice fades out, a sample stops); return 0, or -1 for a stale handle (counted).  [feature: audio_handles] */\nint prg32_audio_voice_release(int handle);\n/* Set the volume of the voice of a handle alone, not its channel's mix; return 0, or -1 for a stale handle (counted).  [feature: audio_handles] */\nint prg32_audio_voice_set_volume(int handle, uint8_t volume);\n/* Set the pan (-64..63, clamped) of the voice of a handle alone, not its channel's mix; return 0, or -1 for a stale handle (counted).  [feature: audio_handles] */\nint prg32_audio_voice_set_pan(int handle, int8_t pan);\n/* Set the pitch (1024 = the sample's own rate, 0 = 1024) of the sample voice of a handle; return 0, -1 for a stale handle (counted), or -3 for a synth voice.  [feature: audio_handles] */\nint prg32_audio_voice_set_pitch(int handle, uint16_t pitch);\n/* Stop every voice playing sample sample_id and forget the sample, so the engine never reads its memory again; return the voices stopped, or -1 for a sample number past the table.  [feature: audio_handles] */\nint prg32_audio_release_sample(uint16_t sample_id);\n\n/* ==== Runtime and input ==== */\n/* Return the next character typed on a keyboard (ASCII: 32..126, Enter 10, Backspace 8, Tab 9, Escape 27, Delete 127), oldest first, or 0 when none is waiting; never blocks.  [feature: read_key] */\nuint16_t prg32_read_key(void);\n/* Fill *mouse with the movement since the last call (dx, dy counts, +y down; wheel counts, + away from the user; any excess kept for the next call) and the PRG32_MOUSE_* buttons down; return 1 while a mouse is connected, 0 (and *mouse zeroed) otherwise; NULL only tests for a mouse.  [feature: read_mouse] */\nint prg32_read_mouse(prg32_mouse_t *mouse);\n\n/* ==== More functions ==== */\n/* Print one printf-style line from a cartridge to the serial console (ESP-IDF log level INFO, tag prg32_cartridge_debug); text past 255 bytes is cut and ends with ...; NULL prints nothing.  [feature: core] */\nvoid prg32_debug(const char *format, ... arg2);\n\n/* ==== Files on the microSD card (ABI 1.19, feature PRG32_FEATURE_SD_FILES) ==== */\n/* Return 1 when a microSD card is mounted and the prg32_sd_* file calls can work, 0 otherwise (always 0 on a target without a card slot).  [feature: sd_files] */\nint prg32_sd_available(void);\n/* Open the cartridge's own file name (1 to 31 bytes of A-Z a-z 0-9 . _ -) in its folder PRG32/DATA/<application>/ of the card in mode PRG32_SD_READ, PRG32_SD_WRITE or PRG32_SD_APPEND; return a handle (0 or more) or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_open(const char *name, uint32_t mode);\n/* Read up to size bytes of an open file at its position into buffer; return the bytes read (0 at the end) or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_read(int handle, void *buffer, uint32_t size);\n/* Write size bytes to an open write or append file at its position; return size, or a negative PRG32_SD_ERR_* value (PRG32_SD_ERR_FULL when the card has no room).  [feature: sd_files] */\nint prg32_sd_write(int handle, const void *data, uint32_t size);\n/* Move an open file's position to offset bytes from its start; return 0 or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_seek(int handle, uint32_t offset);\n/* Write an open file's data to the card and free its handle; return 0 or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_close(int handle);\n/* Return the size in bytes of the cartridge's own file name, or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_size(const char *name);\n/* Delete the cartridge's own file name, which must not be open; return 0 or a negative PRG32_SD_ERR_* value.  [feature: sd_files] */\nint prg32_sd_delete(const char *name);\n/* Copy the name of the cartridge's file number index (directory order) into name (capacity bytes) and return its size, or PRG32_SD_ERR_NOT_FOUND past the last file.  [feature: sd_files] */\nint prg32_sd_list(uint32_t index, char *name, uint32_t capacity);\n/* Return 1 when a read of the file open for reading stopped at its end (as C's feof), 0 otherwise, or a negative PRG32_SD_ERR_* value; prg32_sd_seek clears it.  [feature: sd_files] */\nint prg32_sd_eof(int handle);\n\n/* ==== Cartridges on the microSD card (ABI 1.21, feature PRG32_FEATURE_SD_CARTS) ==== */\n/* Copy the file name of the card's cartridge number index (directory order) into name (capacity bytes) and return its size, or a negative PRG32_SD_ERR_* value; index 0 first mounts a card inserted later.  [feature: sd_carts] */\nint prg32_cart_card_list(uint32_t index, char *name, uint32_t capacity);\n/* Read and check a cartridge of the microSD card by file name and run it once the calling entry point returns; return 0 or a negative PRG32_SD_ERR_* value.  [feature: sd_carts] */\nint prg32_cart_card_run(const char *name);\n\n/* ==== Web requests (ABI 1.21, feature PRG32_FEATURE_WEB) ==== */\n/* Start one background GET of an http://, https:// or store:/ address, closing the earlier request; return 0 or a negative PRG32_WEB_ERR_* value.  [feature: web] */\nint prg32_web_get(const char *url);\n/* Return 0 while the request runs, then its HTTP status or a negative PRG32_WEB_ERR_* value.  [feature: web] */\nint prg32_web_status(void);\n/* Return the size in bytes of the finished request's body, or a negative PRG32_WEB_ERR_* value.  [feature: web] */\nint prg32_web_size(void);\n/* Copy up to size bytes of the finished body from offset into buffer and return how many, 0 past its end.  [feature: web] */\nint prg32_web_read(uint32_t offset, void *buffer, uint32_t size);\n/* Copy the address the finished body came from, after redirects, and return its length, or a negative PRG32_WEB_ERR_* value.  [feature: web] */\nint prg32_web_url(char *url, uint32_t capacity);\n/* Forget the request and free its body.  [feature: web] */\nvoid prg32_web_close(void);\n/* Start downloading a Cartridge Store game (id, version) into an empty slot, or onto the microSD card with slot -1, followed with prg32_web_status; return 0 or a negative PRG32_WEB_ERR_* value.  [feature: web] */\nint prg32_store_install(const char *id, const char *version, int slot);\n\n/* ==== Icons of stored cartridges (ABI 1.22, feature PRG32_FEATURE_CART_ICON) ==== */\n/* Copy up to size bytes of the icon file (PNG or JPEG) packaged with the cartridge in a slot, from offset, into buffer and return how many, 0 past its end, or -1 when the slot is empty or has no icon.  [feature: cart_icon] */\nint prg32_cart_icon_read(uint8_t slot, uint32_t offset, void *buffer, uint32_t size);\n\n/* ==== Types ==== */\n/* prg32_anim_sprite_t: see prg32.h in the PRG32 SDK. */\n/* prg32_audio_block_header_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_audio_command_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_audio_config_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_audio_event_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_audio_mode_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_audio_track_desc_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_band_mode_t: see prg32.h in the PRG32 SDK. */\n/* prg32_cart_header_t: see prg32.h in the PRG32 SDK. */\n/* prg32_cart_header_v2_t: see prg32.h in the PRG32 SDK. */\n/* prg32_cart_info_t: see prg32.h in the PRG32 SDK. */\n/* prg32_indexed_sprite_t: see prg32.h in the PRG32 SDK. */\n/* prg32_instrument_desc_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_joystick_calibration_t: see prg32.h in the PRG32 SDK. */\n/* prg32_keyboard_t: see prg32.h in the PRG32 SDK. */\n/* prg32_memory_stats_t: see prg32.h in the PRG32 SDK. */\n/* prg32_metric_sample_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_metrics_config_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_midi_note_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_mouse_t: see prg32.h in the PRG32 SDK. */\n/* prg32_perf_case_desc_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_perf_sample_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_perf_state_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_perf_suite_desc_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_performance_summary_t: see prg32_metrics.h in the PRG32 SDK. */\n/* prg32_platform_actor_t: see prg32.h in the PRG32 SDK. */\n/* prg32_player_state_t: see prg32_multiplayer.h in the PRG32 SDK. */\n/* prg32_sample_desc_t: see prg32_audio.h in the PRG32 SDK. */\n/* prg32_save_caps_t: see prg32.h in the PRG32 SDK. */\n/* prg32_save_info_t: see prg32.h in the PRG32 SDK. */\n/* prg32_score_t: see prg32.h in the PRG32 SDK. */\n/* prg32_wifi_config_t: see prg32.h in the PRG32 SDK. */\n/* prg32_wifi_mode_t: see prg32.h in the PRG32 SDK. */\n/* prg32_wifi_network_t: see prg32.h in the PRG32 SDK. */\n\n/* ==== Constants ==== */\n#define PRG32_AUDIO_BLOCK_MAGIC \"AUD0\"\n#define PRG32_AUDIO_BLOCK_VERSION 1\n#define PRG32_AUDIO_BUS_COUNT 2u\n#define PRG32_AUDIO_BUS_MUSIC 0u\n#define PRG32_AUDIO_BUS_SFX 1u\n#define PRG32_AUDIO_LOSS_DROPPED 2u\n#define PRG32_AUDIO_LOSS_KINDS 7u\n#define PRG32_AUDIO_LOSS_LATE 3u\n#define PRG32_AUDIO_LOSS_OVERRIDDEN 1u\n#define PRG32_AUDIO_LOSS_QUEUE_FULL 4u\n#define PRG32_AUDIO_LOSS_RESERVED 5u\n#define PRG32_AUDIO_LOSS_STALE 6u\n#define PRG32_AUDIO_LOSS_STOLEN 0u\n#define PRG32_AUDIO_MIX_PER_BUS 1u\n#define PRG32_AUDIO_MIX_SHARED 0u\n#define PRG32_AUDIO_MOD_ERR_ARGS (-1)\n#define PRG32_AUDIO_MOD_ERR_CHANNELS (-5)\n#define PRG32_AUDIO_MOD_ERR_FORMAT (-2)\n#define PRG32_AUDIO_MOD_ERR_SAMPLE (-4)\n#define PRG32_AUDIO_MOD_ERR_TRUNCATED (-3)\n#define PRG32_AUDIO_MOD_LOOP (1u << 0)\n#define PRG32_AUDIO_MOD_STOPPED 0xffffffffu\n#define PRG32_AUDIO_PAN_CENTER 0\n#define PRG32_AUDIO_PAN_LEFT (-64)\n#define PRG32_AUDIO_PAN_RIGHT 63\n#define PRG32_AUDIO_SAMPLE_INTERPOLATE (1u << 2)\n#define PRG32_AUDIO_SAMPLE_LOOP (1u << 0)\n#define PRG32_AUDIO_SAMPLE_PCM16 (1u << 1)\n#define PRG32_AUDIO_SCHEDULE_SLOTS 32u\n#define PRG32_AUDIO_SYNTH_MARKER 0x8000u\n#define PRG32_AUDIO_SYNTH_WAVE_NOISE 3u\n#define PRG32_AUDIO_SYNTH_WAVE_PULSE 2u\n#define PRG32_AUDIO_SYNTH_WAVE_SAW 1u\n#define PRG32_AUDIO_SYNTH_WAVE_TRIANGLE 0u\n#define PRG32_AUDIO_VOICE_ERR_KIND (-3)\n#define PRG32_AUDIO_VOICE_ERR_RESERVED (-2)\n#define PRG32_AUDIO_VOICE_ERR_STALE (-1)\n#define PRG32_BAND_BOTTOM 1\n#define PRG32_BAND_TOP 0\n#define PRG32_BTN_A (1u << 4)\n#define PRG32_BTN_B (1u << 5)\n#define PRG32_BTN_C (1u << 7)\n#define PRG32_BTN_D (1u << 8)\n#define PRG32_BTN_DOWN (1u << 3)\n#define PRG32_BTN_L (1u << 9)\n#define PRG32_BTN_LEFT (1u << 0)\n#define PRG32_BTN_R (1u << 10)\n#define PRG32_BTN_RIGHT (1u << 1)\n#define PRG32_BTN_SELECT PRG32_BTN_START\n#define PRG32_BTN_START (1u << 6)\n#define PRG32_BTN_UP (1u << 2)\n#define PRG32_CART_ABI_MAJOR 1\n#define PRG32_CART_ABI_MINOR 1\n#define PRG32_CART_ARCH_ESP32C6 \"esp32c6\"\n#define PRG32_CART_ARCH_QEMU \"qemu\"\n#define PRG32_CART_CARD_NAME_MAX 64u /* bytes of a name buffer, with the NUL */\n#define PRG32_CART_COLOPHON_ABI \"prg32-colophon-1.0\"\n#define PRG32_CART_FLAG_ABI_TABLE (1u << 2)\n#define PRG32_CART_FLAG_AUDIO_BLOCK (1u << 0)\n#define PRG32_CART_FLAG_MULTIPLAYER (1u << 1)\n#define PRG32_CART_FLAG_RELOCATABLE (1u << 3)\n#define PRG32_CART_LOAD_ADDR 0x40800000u\n#define PRG32_CART_MAGIC \"PRG2\"\n#define PRG32_CART_MAX_SIZE ((uint32_t)CONFIG_PRG32_CART_MAX_KIB * 1024u)\n#define PRG32_CART_META_ABI \"prg32-metadata-1.0\"\n#define PRG32_CART_META_BLOCK_COLOPHON \"COLO\"\n#define PRG32_CART_META_BLOCK_ICON \"ICON\"\n#define PRG32_CART_META_BLOCK_META \"META\"\n#define PRG32_CART_META_BLOCK_SCREENSHOT \"SCRN\"\n#define PRG32_CART_META_BLOCK_SIGNATURE \"SIGN\"\n#define PRG32_CART_META_MAGIC \"PRG32META\"\n#define PRG32_CART_META_VERSION 1\n#define PRG32_CART_NAME_LEN 32\n#define PRG32_CART_RAM_SIZE ((uint32_t)CONFIG_PRG32_CART_RAM_KIB * 1024u)\n#define PRG32_CART_SLOT_COUNT CONFIG_PRG32_CART_SLOT_COUNT\n#define PRG32_CART_SLOT_COUNT_MAX 32\n#define PRG32_COLOR_BLACK 0x0000\n#define PRG32_COLOR_BLUE 0x001f\n#define PRG32_COLOR_CYAN 0x07ff\n#define PRG32_COLOR_GREEN 0x07e0\n#define PRG32_COLOR_MAGENTA 0xf81f\n#define PRG32_COLOR_RED 0xf800\n#define PRG32_COLOR_WHITE 0xffff\n#define PRG32_COLOR_YELLOW 0xffe0\n#define PRG32_DEFAULT_INSTRUMENT_ID 0\n#define PRG32_FIRMWARE_VERSION \"dev\"\n#define PRG32_GAME_H 200\n#define PRG32_GAME_W 320\n#define PRG32_IMPORT_MODEL_ABI_TABLE 1u\n#define PRG32_IMPORT_MODEL_LEGACY_ABSOLUTE 0u\n#define PRG32_INPUT_BUTTONS_MASK 0x7ffu\n#define PRG32_KEY_BACKSPACE 8u\n#define PRG32_KEY_CHAR_MASK 0x00FFu /* the character of a typed key */\n#define PRG32_KEY_DELETE 127u\n#define PRG32_KEY_ENTER 10u\n#define PRG32_KEY_ESCAPE 27u\n#define PRG32_KEY_MOD_ALT 0x0200u   /* Left or Right Alt was held */\n#define PRG32_KEY_MOD_CTRL 0x0100u  /* Left or Right Ctrl was held */\n#define PRG32_KEY_NONE 0u\n#define PRG32_KEY_TAB 9u\n#define PRG32_LCD_H 240\n#define PRG32_LCD_W 320\n#define PRG32_MOUSE_BACK 0x08u\n#define PRG32_MOUSE_FORWARD 0x10u\n#define PRG32_MOUSE_LEFT 0x01u\n#define PRG32_MOUSE_MIDDLE 0x04u\n#define PRG32_MOUSE_RIGHT 0x02u\n#define PRG32_MP_FLAG_ENABLE (1u << 0)\n#define PRG32_MP_MAX_PEERS 8\n#define PRG32_PARALLAX_1X 256\n#define PRG32_PERF_ABI_VERSION 1u\n#define PRG32_PERF_COLOR_CUSTOM 2u\n#define PRG32_PERF_COLOR_INDEXED 1u\n#define PRG32_PERF_COLOR_RGB565 0u\n#define PRG32_PERF_STATE_ABORTED 3u\n#define PRG32_PERF_STATE_COMPLETE 2u\n#define PRG32_PERF_STATE_IDLE 0u\n#define PRG32_PERF_STATE_RUNNING 1u\n#define PRG32_PLATFORM_ACTOR_H_OFFSET 18\n#define PRG32_PLATFORM_ACTOR_LAYER_OFFSET 22\n#define PRG32_PLATFORM_ACTOR_SIZE 24\n#define PRG32_PLATFORM_ACTOR_STATE_OFFSET 20\n#define PRG32_PLATFORM_ACTOR_VX_OFFSET 8\n#define PRG32_PLATFORM_ACTOR_VY_OFFSET 12\n#define PRG32_PLATFORM_ACTOR_W_OFFSET 16\n#define PRG32_PLATFORM_ACTOR_X_OFFSET 0\n#define PRG32_PLATFORM_ACTOR_Y_OFFSET 4\n#define PRG32_PLATFORM_COLLECT (1u << 5)\n#define PRG32_PLATFORM_HAZARD (1u << 4)\n#define PRG32_PLATFORM_HIT_HEAD (1u << 3)\n#define PRG32_PLATFORM_HIT_LEFT (1u << 1)\n#define PRG32_PLATFORM_HIT_RIGHT (1u << 2)\n#define PRG32_PLATFORM_ON_GROUND (1u << 0)\n#define PRG32_PLAYFIELD_COLS 64\n#define PRG32_PLAYFIELD_LAYERS 2\n#define PRG32_PLAYFIELD_ROWS 32\n#define PRG32_REMOTE_KEY_COUNT 11\n#define PRG32_SAVE_APP_ID_SIZE 64u\n#define PRG32_SAVE_APP_QUOTA 65536u\n#define PRG32_SAVE_ERR_BUSY (-8)\n#define PRG32_SAVE_ERR_FULL (-5)\n#define PRG32_SAVE_ERR_INVALID (-1)\n#define PRG32_SAVE_ERR_IO (-6)\n#define PRG32_SAVE_ERR_NOT_FOUND (-2)\n#define PRG32_SAVE_ERR_QUOTA (-4)\n#define PRG32_SAVE_ERR_TOO_SMALL (-3)\n#define PRG32_SAVE_ERR_UNAVAILABLE (-7)\n#define PRG32_SAVE_MAX_SIZE 16384u\n#define PRG32_SAVE_MIN_INTERVAL_MS 1000u\n#define PRG32_SAVE_SLOT_COUNT 9u\n#define PRG32_SCOREBOARD_TOP_MAX 5\n#define PRG32_SD_APPEND 2u           /* create, or write after the end */\n#define PRG32_SD_ERR_FULL (-7)        /* the card is full */\n#define PRG32_SD_ERR_HANDLE (-4)      /* not an open file of this cartridge */\n#define PRG32_SD_ERR_INVALID (-8)     /* a NULL buffer, an unknown mode, a read on a write file */\n#define PRG32_SD_ERR_IO (-6)          /* the card failed, or was taken out */\n#define PRG32_SD_ERR_NAME (-2)        /* a name outside the rules above */\n#define PRG32_SD_ERR_NOT_FOUND (-3)   /* no such file (or past the last, for list) */\n#define PRG32_SD_ERR_TOO_MANY (-5)    /* PRG32_SD_MAX_OPEN files already open */\n#define PRG32_SD_ERR_UNAVAILABLE (-1) /* no card, or no card slot on this target */\n#define PRG32_SD_MAX_OPEN 4u         /* files a cartridge may have open */\n#define PRG32_SD_NAME_MAX 32u        /* bytes of a name buffer, with the NUL */\n#define PRG32_SD_READ 0u             /* open an existing file to read */\n#define PRG32_SD_WRITE 1u            /* create, or empty an existing file, to write */\n#define PRG32_SPRITE_BPP_1 1\n#define PRG32_SPRITE_BPP_2 2\n#define PRG32_SPRITE_BPP_4 4\n#define PRG32_SPRITE_BPP_8 8\n#define PRG32_STORE_TO_CARD (-1)      /* prg32_store_install(): PRG32/CARTS on the card */\n#define PRG32_TEXT_COLS 40\n#define PRG32_TEXT_ROWS 25\n#define PRG32_TILE_COLS 40\n#define PRG32_TILE_FLAG_COLLECT (1u << 3)\n#define PRG32_TILE_FLAG_HAZARD (1u << 2)\n#define PRG32_TILE_FLAG_PLATFORM (1u << 1)\n#define PRG32_TILE_FLAG_SOLID (1u << 0)\n#define PRG32_TILE_H 8\n#define PRG32_TILE_ROWS 25\n#define PRG32_TILE_W 8\n#define PRG32_WEB_BODY_MAX (48u * 1024u)  /* and without, if the heap has room */\n#define PRG32_WEB_ERR_BUSY (-3)       /* the last request is still being given up: try again */\n#define PRG32_WEB_ERR_CARTRIDGE (-9)  /* the Store's cartridge was refused */\n#define PRG32_WEB_ERR_CONNECT (-4)    /* no network, no such host, no answer */\n#define PRG32_WEB_ERR_IDLE (-1)       /* no request, or not finished yet */\n#define PRG32_WEB_ERR_IO (-5)         /* the answer broke off */\n#define PRG32_WEB_ERR_MEMORY (-7)     /* the console is out of memory */\n#define PRG32_WEB_ERR_SLOT (-8)       /* the slot is not empty, or no card is there */\n#define PRG32_WEB_ERR_TOO_LARGE (-6)  /* more than PRG32_WEB_BODY_MAX, or than capacity */\n#define PRG32_WEB_ERR_URL (-2)        /* not an address (or Store id) these calls take */\n#define PRG32_WEB_URL_MAX 256u        /* bytes of an address, with the NUL */\n#define PRG32_WIFI_KNOWN_MAX 4 /* most recently connected networks kept */\n#define PRG32_WIFI_SCAN_MAX 16 /* networks reported by one scan */\n"
  },
  "python": {
   "builtins": [
@@ -7657,14 +7985,14 @@
  "schema": "prg32-language-index/1",
  "sdk": {
   "inputs": {
-   "components/prg32/include/prg32.h": "614b73b1f8715d4addbbae336bf01986a3b9f0b5b2ba2754d2b1eabb562f1cc9",
+   "components/prg32/include/prg32.h": "2a1f29d4e24c180d5635cf4963ac6fec7b61a60ac197e4790ba80e78bd0589ff",
    "components/prg32/include/prg32_metrics.h": "1b5809121bccc4dd34462ae8bbbffd82d0effd54437fca90367bcb640a4afd43",
    "components/prg32/include/prg32_multiplayer.h": "5a60c437e7061137a873d69971f2059427f0b6a15f95cac7200fb0b9e77e6327",
    "components/prg32_audio/include/prg32_audio.h": "642d28a4e11e7f227df066b41a9e20ef14d508f24596e7183469da4bc5e1fb2b",
-   "prg32/abi/abi_generated.py": "7ec0d90ddf2d9c7b63307943f9cea52960c3d08683e41d0cdaf1cf84b0f98e37",
-   "prg32/abi/prg32_abi.json": "7f834d70a3e0f7e7f769741c07b5f49e79ddf92ee7d43ae70aa149e1a086f49b"
+   "prg32/abi/abi_generated.py": "130df7adbc0c1539f6d9191458653c335ed652b82c8c73f9363450ddaed706a3",
+   "prg32/abi/prg32_abi.json": "ff56a0915f30ca66719a70ffdc43bca0107b61e846fc7e7c701d88f11b5fea59"
   },
-  "revision": "c234566"
+  "revision": "a82a465"
  }
 };
 })(typeof window !== 'undefined' ? window : globalThis);

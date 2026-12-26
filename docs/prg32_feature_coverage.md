@@ -33,7 +33,11 @@ which ones also have blocks.
 | Wi-Fi (`wifi`) | - | - | `wifi_start_mode`, setup, status |
 | Metrics and performance (`metrics`) | - | - | `perf_*` measurement API |
 | Console and cartridge slots | - | - | `console_*`, `cart_*` slot services |
-| Files on the microSD card (`sd_files`, ABI 1.19) | - | no card: `prg32_sd_available()` is 0, the other calls return `PRG32_SD_ERR_UNAVAILABLE` | `prg32_sd_open/read/write/seek/close`, `sd_size`, `sd_delete`, `sd_list`, in the cartridge's own folder of the card |
+| Files on the microSD card (`sd_files`, new in 1.19) | - | no card: `prg32_sd_available()` is 0, the other calls return `PRG32_SD_ERR_UNAVAILABLE` | `prg32_sd_open/read/write/seek/close`, `sd_size`, `sd_delete`, `sd_list`, in the cartridge's own folder of the card; `sd_eof` new in 1.20 |
+| Ctrl and Alt on typed keys (`key_modifiers`, new in 1.20) | - | - | the high byte of `prg32_read_key()`: `PRG32_KEY_MOD_CTRL`, `PRG32_KEY_MOD_ALT` |
+| Cartridges on the microSD card (`sd_carts`, new in 1.21) | - | no card: `PRG32_SD_ERR_UNAVAILABLE` | `cart_card_list`, `cart_card_run` |
+| Web requests and Store games (`web`, new in 1.21) | - | no network: a request ends in `PRG32_WEB_ERR_CONNECT` | `web_get/status/size/read/url/close`, `store_install` |
+| Icons of stored cartridges (`cart_icon`, ABI 1.22) | - | empty slots: -1 | `cart_icon_read` |
 
 ## Feature bits
 

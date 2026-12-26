@@ -13,7 +13,8 @@ The PRG32 Cartridge Store is meant to offer the same flashing; the SDK's
 
 Flashing a release writes only three parts: the bootloader (at `0x0` on the ESP32-C6, `0x2000`
 on the ESP32-P4), the partition table (`0x8000`) and the application (`0x10000`). **Wi-Fi
-settings, joystick calibration, the eight cartridge slots, scores and saves stay on the board**,
+settings, joystick calibration, the cartridge slots (eight; 32 on the
+ESP32-P4), scores and saves stay on the board**,
 unless you ask for a full erase.
 
 ## For teachers and students
@@ -22,24 +23,23 @@ unless you ask for a full erase.
    DEV-KIT, into its **USB-UART** connector (the other USB port is for gamepads). Close the
    Deploy page and any serial monitor: only one program can use the board.
 2. Open **Firmware**. Choose a **release**: the newest is first, with the cartridge ABI it runs
-   (for example ABI 1.19). Cartridges built for another ABI may stop running after the update.
-3. Choose the **pin profile** that matches how your board is wired (`breadboard1`,
-   `breadboard2`, `pcb1`, `prg32-pad` on the ESP32-C6, `p4devkit1` on the ESP32-P4; each shows
-   its chip and a description). None is chosen for you. If you are not
+   (for example ABI 1.22). Cartridges built for another ABI may stop running after the update.
+3. Choose the **pin profile** that matches how your board is wired; each shows its chip and a
+   description (the names are [below](#pin-profile-names)). None is chosen for you. If you are not
    sure, ask your teacher: the wrong profile does not damage the board, but its buttons and
    screen will not work.
 4. Press **Download and check**. Each part is downloaded from the kit and checked against the
    SHA-256 in the release's manifest. The table shows each part, its address and its size.
 5. Press **Connect and flash**, pick the PRG32 in the browser's list, and wait. The list shows
-   only the profile's USB device: the ESP32-C6's own USB port, or the DEV-KIT's WCH CH343
-   USB-UART bridge. The page starts the chip's bootloader, checks that the chip is the profile's,
+   only the profile's USB device: the own USB port of an ESP32-C6 or an Olimex ESP32-P4-PC, or the
+   DEV-KIT's WCH CH343 USB-UART bridge. The page starts the chip's bootloader, checks that the chip is the profile's,
    writes the three parts, restarts the board and asks it for its version: **Done. The PRG32 now
    runs firmware v1.9.0.**
 
 | You see | What to do |
 | --- | --- |
-| a red box under the profile (`pcb1`) | read it. `pcb1` uses GPIO13, which is USB D+: after it boots, the USB connector stops answering. Never flash it on a breadboard. Tick the box only if the board is a `pcb1` board |
-| a blue **Note** under the profile (`p4devkit1`) | read it; it needs no tick. Its `--port` and `--erase-all` are the SDK flasher's words: here the browser's list is the port, and **Full erase** is the erase. A DEV-KIT that ran other firmware before needs one full erase |
+| a red box under the profile (`pcb1`, `prg32_pcb1_…`) | read it. `pcb1` uses GPIO13, which is USB D+: after it boots, the USB connector stops answering. Never flash it on a breadboard. Tick the box only if the board is a `pcb1` board |
+| a blue **Note** under the profile (ESP32-P4 boards) | read it; it needs no tick. Its `--port` and `--erase-all` are the SDK flasher's words: here the browser's list is the port, and **Full erase** is the erase. A DEV-KIT that ran other firmware before needs one full erase |
 | This board is a …, not an ESP32-P4 (or ESP32-C6) | the board and the profile are for different chips; nothing was written. Choose the board's profile |
 | The USB port is busy | close the Deploy page, serial monitors (idf.py, PlatformIO, Arduino) and the PRG32 command line |
 | The ESP32-C6 (or ESP32-P4) bootloader did not answer | hold **BOOT**, press and release **RESET**, release **BOOT**, then try again |
@@ -52,8 +52,22 @@ the layout of a cartridge file; it is not the ABI the release list shows (1.17),
 differ.
 
 **Full erase** (tick it, then confirm) erases the whole flash before writing. It **deletes the
-Wi-Fi settings, the joystick calibration, all eight cartridges and the scores**. Use it only
+Wi-Fi settings, the joystick calibration, all cartridges and the scores**. Use it only
 when a board does not start any more.
+
+### Pin profile names
+
+Releases since `v1.9.2` name a profile by its **profile ID**: brand, carrier, board, video and audio,
+joined by underscores (PRG32 `docs/usage/profiles.md`). Older releases use the short name.
+
+| Your board | Profile ID (since `v1.9.2`) | Short name (up to `v1.9.1`) |
+| --- | --- | --- |
+| first breadboard | `prg32_breadboard1_esp32c6devkit_ili9341_max98357a` | `breadboard1` |
+| second breadboard | `prg32_breadboard2_esp32c6devkit_ili9341_max98357a` | `breadboard2` |
+| PRG32 PCB 0.1 | `prg32_pcb1_esp32c6devkit_ili9341_max98357a` | `pcb1` |
+| PRG32-pad | `prg32_pad_esp32c6devkit_ili9341_max98357a` | `prg32-pad` |
+| Waveshare ESP32-P4 DEV-KIT, ILI9341 display | `waveshare_none_esp32p4devkit_ili9341_es8311` | `p4devkit1` |
+| Olimex ESP32-P4-PC (HDMI; its USB-C connector) | `olimex_none_esp32p4pc_lt8912b_es8311` | - |
 
 ## How it works
 

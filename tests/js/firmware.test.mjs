@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
   CHIPS, FirmwareError, PART_PLACES, chipMatches, findProfile, manifestProblems, orderedParts, overallProgress,
-  parseOffset, profileChip, sameVersion, sha256Hex, usbFilters, verifiedImages, writeFlashOptions
+  parseOffset, profileChip, profileUsbFilters, sameVersion, sha256Hex, usbFilters, verifiedImages, writeFlashOptions
 } from '../../static/js/prg32_firmware.js';
 
 function bytes(size, seed) {
@@ -159,6 +159,16 @@ test('the ESP32-P4 parts are written at their own offsets, exactly as released',
   const options = writeFlashOptions(manifest, images, () => {});
   assert.deepEqual(options.fileArray.map(item => item.address), [0x2000, 0x8000, 0x10000]);
   assert.deepEqual([options.flashMode, options.flashFreq, options.flashSize, options.eraseAll], ['keep', 'keep', 'keep', false]);
+});
+
+test('a profile ID that names a board is offered that board\'s USB device', () => {
+  const jtag = [{ usbVendorId: 0x303a, usbProductId: 0x1001 }];
+  const ch343 = [{ usbVendorId: 0x1a86, usbProductId: 0x55d3 }];
+  // The Olimex ESP32-P4-PC's USB-C connector is the ESP32-P4's own USB Serial/JTAG.
+  assert.deepEqual(profileUsbFilters('esp32p4', 'olimex_none_esp32p4pc_lt8912b_es8311'), jtag);
+  assert.deepEqual(profileUsbFilters('esp32p4', 'waveshare_none_esp32p4devkit_ili9341_es8311'), ch343);
+  assert.deepEqual(profileUsbFilters('esp32p4', 'p4devkit1'), ch343);       // the name up to v1.9.1
+  assert.deepEqual(profileUsbFilters('esp32c6', 'prg32_pcb1_esp32c6devkit_ili9341_max98357a'), jtag);
 });
 
 test('each chip is offered its own USB device and checked by the name esptool-js reports', () => {

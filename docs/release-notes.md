@@ -2,16 +2,33 @@
 
 ## Unreleased
 
+### PRG32 ABI 1.22, and the firmware releases with profile IDs
+
+- **Aligned with PRG32 `main` `a82a465`** (ABI 1.22, `0x28080967`, 202 calls) and PRG32-QT `bf1a29f`
+  (branch `abi-1.22-align`, not yet in its `main`). Cartridges compiled by the kit carry ABI 1.22;
+  older cartridges, ABI 1.21 included, still run.
+- New for Advanced C and assembly since 1.19, all known to code completion
+  ([prg32_feature_coverage.md](prg32_feature_coverage.md)): `prg32_sd_eof` and Ctrl/Alt on typed keys
+  (1.20), cartridges on the microSD card, web requests and Store games (1.21), icons of stored
+  cartridges (1.22). No block uses them. In the browser a cartridge never reaches the network: its
+  requests end in `PRG32_WEB_ERR_CONNECT`.
+- **Fixed: the Firmware page refused every firmware release since `v1.9.2`.** Those releases name a
+  profile by an ID longer than the 32 characters the kit allowed. The kit now takes up to 63, the
+  length the firmware itself reports, and lists all 36 regions a release keeps
+  ([firmware.md](firmware.md#pin-profile-names)).
+- **Fixed: the Olimex ESP32-P4-PC could not be chosen on the Firmware page.** It is flashed through the
+  ESP32-P4's own USB port, and the page offered only the DEV-KIT's CH343 bridge. Checked with a pretend
+  board only.
+- The sound is unchanged: recorded again in QEMU from PRG32 `a82a465`, three runs per cartridge, with
+  the same whole-recording hashes as before (`docs/evidence/qemu-audio/2026-12-26-main/`).
+
 ### PRG32 ABI 1.19: files on the microSD card
 
-- **Aligned with PRG32 `development` `c234566`** (ABI 1.19, `0x23d9dda4`) and PRG32-QT
-  `e65ec0a` (branch `abi-1.19-sd-files` from its `development`). Neither is in its `main` yet, so
-  this alignment stays on the kit's branch `align/prg32-abi-1.19` until both are.
+- Aligned first with PRG32 `development` `c234566` (ABI 1.19, `0x23d9dda4`) and PRG32-QT `e65ec0a`.
 - ABI 1.19 adds nine calls a cartridge can use to keep files in its own folder of a microSD card
   (`prg32_sd_open`, `_read`, `_write` and the others; feature `sd_files`). Only the ESP32-P4 has a
   card; the ESP32-C6, QEMU, PRG32-QT and the browser answer *no card*. Code completion knows the
   calls ([prg32_feature_coverage.md](prg32_feature_coverage.md)); no block uses them.
-- Cartridges compiled by the kit carry ABI 1.19; older cartridges, ABI 1.18 included, still run.
 - The browser core is rebuilt from both; the sound is unchanged (the engine sources it compiles did
   not change): recorded again in QEMU from PRG32 `c234566`, three runs per cartridge, with the same
   whole-recording hashes as before (`docs/evidence/qemu-audio/2026-12-13-development/`).

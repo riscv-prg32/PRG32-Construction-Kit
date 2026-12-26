@@ -364,3 +364,27 @@ def test_a_mirror_folder_with_a_format_1_1_release(tmp_path):
     assert release["chips"] == ["esp32c6", "esp32p4"] and "p4devkit1" in release["profiles"]
     app = "prg32-firmware-v1.9.0-esp32p4-p4devkit1-app.bin"
     assert client.get(f"/api/firmware/releases/v1.9.0/files/{app}").status_code == 200
+
+
+REAL_RELEASE = Path(__file__).resolve().parent / "fixtures" / "firmware"
+
+
+@pytest.mark.parametrize("name, profiles", [("prg32-firmware-1.1.json", 6), ("prg32-firmware.json", 4)])
+def test_the_manifests_of_the_real_release_v1_9_5_are_accepted(name, profiles):
+    """PRG32 v1.9.5 as published: its profiles have IDs of up to 49 characters, and "preserves" names
+    36 regions, because the ESP32-P4 has 32 cartridge slots."""
+    published = json.loads((REAL_RELEASE / f"v1.9.5-{name}").read_text(encoding="utf-8"))
+    checked = firmware.validate_manifest(published)
+    assert [item["name"] for item in checked["profiles"]] == [item["name"] for item in published["profiles"]]
+    assert len(checked["profiles"]) == profiles
+    assert checked["preserves"] == published["preserves"] and checked["preserves"][-1] == "cart31"
+    assert checked["abi"]["minor"] == 22
+
+
+def test_a_profile_name_longer_than_the_firmware_reports_is_refused():
+    manifest, _files = make_release("v1.8.0")
+    manifest["profiles"][0]["name"] = "a" * 63
+    firmware.validate_manifest(manifest)
+    manifest["profiles"][0]["name"] = "a" * 64
+    with pytest.raises(firmware.FirmwareProblem):
+        firmware.validate_manifest(manifest)

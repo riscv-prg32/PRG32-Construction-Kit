@@ -50,7 +50,8 @@ On the Deploy page, choose the project and compiled cartridge, then use **USB de
 
 1. choose a slot, `cart0` through `cart7` (none is chosen for you: pick one whose game nobody
    needs), select **store**, **run**, **performance**, or **debug**, and
-   confirm that the slot may be replaced;
+   confirm that the slot may be replaced. An ESP32-P4 has 32 slots since firmware `v1.9.2`; over USB
+   the page offers the first eight, and over Wi-Fi every slot the board lists;
 2. press **Connect and deploy over USB**. The browser lists only PRG32 ports: the ESP32-C6's
    native USB (`303a:1001`) and the ESP32-P4 DEV-KIT's CH343 bridge (`1a86:55d3`); a PRG32 you
    already allowed is reused without asking again;

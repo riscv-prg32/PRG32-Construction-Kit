@@ -3,7 +3,7 @@
   "description": "The PRG32 audio engine as the firmware implements it: what the Construction Kit's browser runtime, AudioStudio and packager must match. Every value comes from the PRG32 SDK sources named below; tests/test_audio_contract.py checks them against a checkout. docs/audio_engine.md explains them.",
   "reference": {
     "repository": "riscv-prg32/PRG32",
-    "checked_against": "b5a0cfe47a9a3d71643a63accfcc187a920b977f",
+    "checked_against": "a82a465f664b7ec1ac0af0c944af56e2e9d69053",
     "code": [
       "components/prg32_audio/include/prg32_audio.h",
       "components/prg32_audio/audio_config.h",

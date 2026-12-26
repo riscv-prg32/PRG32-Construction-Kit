@@ -37,6 +37,7 @@ set(KIT_CORE "${PRG32QT_DIR}/src/core")
 set(PRG32_CORE_SOURCES
   ${KIT_CORE}/Audio.cpp
   ${KIT_CORE}/Cartridge.cpp
+  ${KIT_CORE}/ConsoleService.cpp   # web, Store and icon calls (ABI 1.21, 1.22): here a console without a network
   ${KIT_CORE}/DebugFormat.cpp
   ${KIT_CORE}/Framebuffer.cpp
   ${KIT_CORE}/PerformanceTiming.cpp
