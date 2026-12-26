@@ -5,7 +5,7 @@
 ### PRG32 ABI 1.22, and the firmware releases with profile IDs
 
 - **Aligned with PRG32 `main` `a82a465`** (ABI 1.22, `0x28080967`, 202 calls) and PRG32-QT `bf1a29f`
-  (branch `abi-1.22-align`, not yet in its `main`). Cartridges compiled by the kit carry ABI 1.22;
+  (in its `main`; `1a9747b` there changes only a test). Cartridges compiled by the kit carry ABI 1.22;
   older cartridges, ABI 1.21 included, still run.
 - New for Advanced C and assembly since 1.19, all known to code completion
   ([prg32_feature_coverage.md](prg32_feature_coverage.md)): `prg32_sd_eof` and Ctrl/Alt on typed keys
