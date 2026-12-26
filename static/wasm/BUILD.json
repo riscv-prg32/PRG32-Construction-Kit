@@ -2,7 +2,7 @@
   "schema": "prg32-kit-wasm-build-1",
   "core": {
     "repository": "https://github.com/riscv-prg32/PRG32-QT",
-    "revision": "bf1a29f090fceaf82134c9dca5923c2ed145e54e",
+    "revision": "ba3ba32c39f873f3fb8ee2c2eb0788661586dcab",
     "version": "0.4.1",
     "license": "MIT"
   },
@@ -20,12 +20,12 @@
   "emscripten": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 7.0.5-git",
   "files": {
     "prg32-core.js": {
-      "sha256": "520a9b054a7fd93b1fd33dbba0ffdeb1c500f91c18679207e76fc4b38c1833c5",
+      "sha256": "bc35611f9ddf0adfc404f2a3eaf6c5926d79b47ee2255855c0ba8d3f75d089ea",
       "bytes": 15933
     },
     "prg32-core.wasm": {
-      "sha256": "d077514d48652936b8e940489fc9d888522ea548da03805fe184525b140f8f71",
-      "bytes": 186838
+      "sha256": "7f1dde0c3dc5af1564271cf23f93cea0db21d2161f55e1a20e95a2467fde7967",
+      "bytes": 189757
     }
   }
 }

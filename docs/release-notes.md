@@ -4,14 +4,16 @@
 
 ### PRG32 ABI 1.22, and the firmware releases with profile IDs
 
-- **Aligned with PRG32 `main` `a82a465`** (ABI 1.22, `0x28080967`, 202 calls) and PRG32-QT `bf1a29f`
-  (in its `main`; `1a9747b` there changes only a test). Cartridges compiled by the kit carry ABI 1.22;
+- **Aligned with PRG32 `main` `a82a465`** (ABI 1.22, `0x28080967`, 202 calls) and PRG32-QT `main`
+  `ba3ba32`. Cartridges compiled by the kit carry ABI 1.22;
   older cartridges, ABI 1.21 included, still run.
 - New for Advanced C and assembly since 1.19, all known to code completion
   ([prg32_feature_coverage.md](prg32_feature_coverage.md)): `prg32_sd_eof` and Ctrl/Alt on typed keys
   (1.20), cartridges on the microSD card, web requests and Store games (1.21), icons of stored
   cartridges (1.22). No block uses them. In the browser a cartridge never reaches the network: its
   requests end in `PRG32_WEB_ERR_CONNECT`.
+- A cartridge that requires a mouse (`read_mouse`) now runs in the browser instead of being refused; it is
+  told that no mouse is connected. A cartridge that asks about cartridge slots finds eight empty ones.
 - **Fixed: the Firmware page refused every firmware release since `v1.9.2`.** Those releases name a
   profile by an ID longer than the 32 characters the kit allowed. The kit now takes up to 63, the
   length the firmware itself reports, and lists all 36 regions a release keeps

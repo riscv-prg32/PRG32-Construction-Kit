@@ -32,7 +32,8 @@ which ones also have blocks.
 | Keyboard (`keyboard`) | through *ask the player's name* | - | `keyboard_init/update/draw`, `text_input` |
 | Wi-Fi (`wifi`) | - | - | `wifi_start_mode`, setup, status |
 | Metrics and performance (`metrics`) | - | - | `perf_*` measurement API |
-| Console and cartridge slots | - | - | `console_*`, `cart_*` slot services |
+| Mouse (`read_mouse`) | - | no mouse: `prg32_read_mouse()` is 0 | `prg32_read_mouse`; a USB mouse on the ESP32-P4 |
+| Console and cartridge slots | - | eight empty slots | `console_*`, `cart_*` slot services |
 | Files on the microSD card (`sd_files`, new in 1.19) | - | no card: `prg32_sd_available()` is 0, the other calls return `PRG32_SD_ERR_UNAVAILABLE` | `prg32_sd_open/read/write/seek/close`, `sd_size`, `sd_delete`, `sd_list`, in the cartridge's own folder of the card; `sd_eof` new in 1.20 |
 | Ctrl and Alt on typed keys (`key_modifiers`, new in 1.20) | - | - | the high byte of `prg32_read_key()`: `PRG32_KEY_MOD_CTRL`, `PRG32_KEY_MOD_ALT` |
 | Cartridges on the microSD card (`sd_carts`, new in 1.21) | - | no card: `PRG32_SD_ERR_UNAVAILABLE` | `cart_card_list`, `cart_card_run` |

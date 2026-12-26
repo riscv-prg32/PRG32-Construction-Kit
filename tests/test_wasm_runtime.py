@@ -21,6 +21,7 @@ from pathlib import Path
 import pytest
 
 from prg32_construction_kit.build_check import check_command
+from prg32_construction_kit.packager import run_prg32_build
 from prg32_construction_kit.project_format import SDK_ABI
 from prg32_construction_kit.sample_data import default_blocks
 
@@ -376,6 +377,36 @@ def test_kit_cartridges_run_the_same_in_the_browser_core(app, client, node, nati
         assert wasm_debug(node, cartridge, *script) == native_debug(native_harness, cartridge, *script)
         if payload["title"] in ("Pong", "Wasm C", "Hello Asm"):
             assert native[-1]["non_black"] > 0  # it really drew something
+
+
+MOUSE_AND_SLOTS_C = """#include "prg32.h"
+static int answers;
+void mouse_c_init(void) {
+    prg32_mouse_t mouse;
+    prg32_cart_info_t info;
+    answers = prg32_read_mouse(0) == 0 && prg32_read_mouse(&mouse) == 0 && mouse.dx == 0 && mouse.buttons == 0
+        && prg32_cart_stored_count() == 0 && prg32_cart_get_slot_info(0, &info) == 0 && info.stored == 0
+        && prg32_cart_select_slot(0) == -1 && prg32_cart_default_slot() == -1;
+}
+void mouse_c_update(void) {}
+void mouse_c_draw(void) { prg32_gfx_clear(0); if (answers) prg32_gfx_rect(10, 10, 40, 20, 0xFFE0); }
+"""
+
+
+def test_a_game_that_requires_a_mouse_loads_and_finds_none(app, node, native_harness, tmp_path):
+    """The browser provides `read_mouse` (PRG32-QT ba3ba32) but no mouse, and eight empty cartridge slots.
+    The game draws its rectangle only when every answer is the expected one."""
+    if not all(ok for ok, _ in check_command(app.config["PRG32_BUILD_COMMAND"])):
+        pytest.skip("PRG32 build toolchain is not installed")
+    source, cartridge = tmp_path / "game.c", tmp_path / "mouse.prg32"
+    source.write_text(MOUSE_AND_SLOTS_C)
+    # Built with the SDK, not through a project: a kit project cannot require `read_mouse` (source_project.FEATURES).
+    ok, log = run_prg32_build(app.config["PRG32_BUILD_COMMAND"], source, cartridge, "mouse_c", "mouse", "qemu", 64,
+                              ["read_mouse"], 120, None)
+    assert ok, log
+    states = wasm_states(node, cartridge, frames=10, every=10)
+    assert states == native_states(native_harness, cartridge, frames=10, every=10)
+    assert states[-1]["non_black"] > 0
 
 
 def test_fresh_build_matches_the_committed_module(prg32qt, tmp_path):
