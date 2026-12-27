@@ -46,7 +46,8 @@ A cartridge declares the optional firmware services it needs. For Blocks
 projects the kit works them out from the blocks and passes them to
 `python3 -m prg32 cartridge build --required-feature ...`; multiplayer
 projects also get `--multiplayer`, which sets the cartridge header flag. For
-Advanced C projects the student lists them in **Required PRG32 features**.
+Advanced C and assembly projects the student lists them in **Required PRG32
+features**, separated by commas.
 
 | Blocks used | Feature |
 | --- | --- |
@@ -54,6 +55,48 @@ Advanced C projects the student lists them in **Required PRG32 features**.
 | *touches*, *draw 8x8 sprite* | `sprites` |
 | tile and playfield blocks, `tile()` | `tilemap` |
 | multiplayer blocks, `peers()` | `multiplayer` |
+
+### Every feature name
+
+A feature says what the **firmware** must be able to do, not what is plugged into the board. A game that
+requires `read_mouse` starts on a board without a mouse, where `prg32_read_mouse()` answers 0; firmware too old
+to know the call refuses the game with a message instead of running it wrongly. So require a feature when
+your game calls it, and still check in the game that the mouse, the card or the network is there.
+
+Firmware v1.9.6 provides all of them, on every board. The browser refuses a
+game that requires `wifi`, `keyboard` or one of the ten advanced sound features marked *console only* below:
+those calls do nothing there. Such a game can still be compiled and sent to a console.
+
+| Feature | What the game may then use |
+| --- | --- |
+| `audio` | sound: `prg32_audio_*` |
+| `audio_plus` | stereo sound (PRG32 Audio Plus) |
+| `sprites` | `prg32_sprite_*` |
+| `tilemap` | tiles and playfields |
+| `platformer` | `prg32_platform_*` |
+| `multiplayer` | `prg32_multiplayer_*` |
+| `metrics` | `prg32_perf_*` measurements |
+| `wifi` | `prg32_wifi_*` (*console only*) |
+| `keyboard` | the on-screen keyboard, `prg32_keyboard_*` and `prg32_text_input` (*console only*) |
+| `saves` | `prg32_save_*`, saved games |
+| `save_min_interval` | a save changed again within one second answers `PRG32_SAVE_ERR_BUSY` |
+| `audio_pcm16` | 16-bit samples in the audio block (the build adds it when needed) (*console only*) |
+| `audio_long_samples` | samples of 65536 frames and more (the build adds it when needed) (*console only*) |
+| `audio_buses` | volume for music and effects apart (*console only*) |
+| `audio_schedule` | notes and samples started at an exact time (*console only*) |
+| `audio_voices` | counting and reserving voices (*console only*) |
+| `audio_mix` | mix modes and scheduled volume, pan and tempo changes (*console only*) |
+| `audio_handles` | changing or stopping one voice that is playing (*console only*) |
+| `audio_mod` | playing MOD music (*console only*) |
+| `audio_mod_extended` | MOD files of 1 to 32 channels and more effects (*console only*) |
+| `audio_mod_invert_loop` | the MOD effect EFx (*console only*) |
+| `read_key` | `prg32_read_key`: typed keys; 0 without a keyboard |
+| `key_modifiers` | Ctrl and Alt on those keys |
+| `read_mouse` | `prg32_read_mouse`; 0 without a mouse |
+| `sd_files` | `prg32_sd_*`: files on the microSD card; check `prg32_sd_available()` first |
+| `sd_carts` | `prg32_cart_card_list`, `prg32_cart_card_run` |
+| `web` | `prg32_web_*`, `prg32_store_install` |
+| `cart_icon` | `prg32_cart_icon_read` |
 
 ## Runtimes
 

@@ -14,6 +14,10 @@
   requests end in `PRG32_WEB_ERR_CONNECT`.
 - A cartridge that requires a mouse (`read_mouse`) now runs in the browser instead of being refused; it is
   told that no mouse is connected. A cartridge that asks about cartridge slots finds eight empty ones.
+- **Required PRG32 features** of a C or assembly project now takes every feature of the ABI (28 names, such
+  as `saves`, `web`, `sd_files` and `read_mouse`), not only the first nine; the browser
+  refuses a game that requires `wifi`, `keyboard` or an advanced sound feature, a console runs it
+  ([prg32_feature_coverage.md](prg32_feature_coverage.md#every-feature-name)).
 - **Fixed: the Firmware page refused every firmware release since `v1.9.2`.** Those releases name a
   profile by an ID longer than the 32 characters the kit allowed. The kit now takes up to 63, the
   length the firmware itself reports, and lists all 36 regions a release keeps

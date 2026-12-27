@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from prg32_construction_kit import project_format as pf
+from prg32_construction_kit import source_project
 from prg32_construction_kit.sample_data import default_blocks
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,6 +57,17 @@ def test_sdk_abi_matches_the_prg32_sdk_when_installed():
     assert (abi.ABI_MAJOR, abi.ABI_MINOR, f"0x{abi.ABI_HASH:08x}") == (
         pf.SDK_ABI["major"], pf.SDK_ABI["minor"], pf.SDK_ABI["hash"])
     assert tuple(abi.COMPATIBLE_ABI_HASHES) == pf.SDK_COMPATIBLE_ABI_HASHES
+    assert source_project.FEATURES == set(abi.FEATURE_BITS)
+
+
+def test_every_feature_is_documented_and_unknown_ones_are_refused():
+    page = (Path(__file__).resolve().parents[1] / "docs" / "prg32_feature_coverage.md").read_text()
+    table = page.split("### Every feature name")[1].split("\n## ")[0]
+    assert {name for name in source_project.FEATURES if f"| `{name}` |" not in table} == set()
+    assert source_project.validate_features(["web", "read_mouse", "web"]) == ["web", "read_mouse"]
+    for wrong in (["mouse"], ["READ_MOUSE"], "web", [1], [["web"]]):
+        with pytest.raises(ValueError):
+            source_project.validate_features(wrong)
 
 
 def test_manifest_describes_a_blocks_project(client):

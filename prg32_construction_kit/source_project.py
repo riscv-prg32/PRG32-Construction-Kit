@@ -10,7 +10,17 @@ from .messages import text as say
 _INCLUDE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]\s*$')
 # prg32_assets.h is not a file: the kit writes the project's art in its place (project_assets.py).
 _ALLOWED_HEADERS = {"prg32.h", "prg32_audio.h", "prg32_assets.h", "stdint.h", "stddef.h", "stdbool.h"}
-FEATURES = {"audio", "wifi", "multiplayer", "metrics", "audio_plus", "keyboard", "tilemap", "platformer", "sprites"}
+# The features a C or assembly project may require: the names of FEATURE_BITS in prg32/abi/abi_generated.py
+# of the PRG32 SDK (a test checks they still match). A feature says which calls or behaviour the firmware
+# must have, not which hardware: see docs/prg32_feature_coverage.md.
+FEATURES = {
+    "audio", "wifi", "multiplayer", "metrics", "audio_plus", "keyboard", "tilemap", "platformer", "sprites",
+    "saves", "save_min_interval",
+    "audio_pcm16", "audio_long_samples", "audio_buses", "audio_schedule", "audio_voices", "audio_mix",
+    "audio_handles", "audio_mod", "audio_mod_extended", "audio_mod_invert_loop",
+    "read_key", "key_modifiers", "read_mouse",
+    "sd_files", "sd_carts", "web", "cart_icon",
+}
 _LIFECYCLE = r'\bvoid\s+({prefix}_(?:init|update|draw))\s*\(\s*void\s*\)\s*\{{'
 _DIRECTIVE_START = re.compile(r"^\s*(?:#|%:)")
 # Words that let C code reach the host at compile time (inline assembly can

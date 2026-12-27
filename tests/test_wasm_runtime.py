@@ -21,9 +21,9 @@ from pathlib import Path
 import pytest
 
 from prg32_construction_kit.build_check import check_command
-from prg32_construction_kit.packager import run_prg32_build
 from prg32_construction_kit.project_format import SDK_ABI
 from prg32_construction_kit.sample_data import default_blocks
+from prg32_construction_kit.source_project import FEATURES
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC_WASM = ROOT / "static" / "wasm"
@@ -393,20 +393,43 @@ void mouse_c_draw(void) { prg32_gfx_clear(0); if (answers) prg32_gfx_rect(10, 10
 """
 
 
-def test_a_game_that_requires_a_mouse_loads_and_finds_none(app, node, native_harness, tmp_path):
-    """The browser provides `read_mouse` (PRG32-QT ba3ba32) but no mouse, and eight empty cartridge slots.
-    The game draws its rectangle only when every answer is the expected one."""
+def c_cartridge(app, client, path, title, source, features):
+    """Compile an Advanced C project that requires `features`, as a student does, into `path`."""
     if not all(ok for ok, _ in check_command(app.config["PRG32_BUILD_COMMAND"])):
         pytest.skip("PRG32 build toolchain is not installed")
-    source, cartridge = tmp_path / "game.c", tmp_path / "mouse.prg32"
-    source.write_text(MOUSE_AND_SLOTS_C)
-    # Built with the SDK, not through a project: a kit project cannot require `read_mouse` (source_project.FEATURES).
-    ok, log = run_prg32_build(app.config["PRG32_BUILD_COMMAND"], source, cartridge, "mouse_c", "mouse", "qemu", 64,
-                              ["read_mouse"], 120, None)
-    assert ok, log
+    project = client.post("/api/projects", json={"title": title, "game_json": {
+        "source_mode": "c", "source_c": source, "required_features": features}}).get_json()
+    result = client.post(f"/api/projects/{project['id']}/package", json={"architectures": ["qemu"]}).get_json()
+    assert result.get("build", {}).get("status") == "ready", result
+    path.write_bytes(client.get(f"/api/artifacts/{result['cartridge_artifacts'][0]['id']}/download").data)
+    return path
+
+
+def test_a_game_that_requires_a_mouse_loads_and_finds_none(app, client, node, native_harness, tmp_path):
+    """The browser provides `read_mouse` (PRG32-QT ba3ba32) but no mouse, and eight empty cartridge slots.
+    The game draws its rectangle only when every answer is the expected one."""
+    cartridge = c_cartridge(app, client, tmp_path / "mouse.prg32", "Mouse C", MOUSE_AND_SLOTS_C, ["read_mouse"])
     states = wasm_states(node, cartridge, frames=10, every=10)
     assert states == native_states(native_harness, cartridge, frames=10, every=10)
     assert states[-1]["non_black"] > 0
+
+
+def test_the_browser_provides_the_features_the_documentation_says(app, client, node, tmp_path):
+    """docs/prg32_feature_coverage.md marks the features the browser refuses with *console only*."""
+    page = (ROOT / "docs" / "prg32_feature_coverage.md").read_text().split("### Every feature name")[1]
+    console_only = {line.split("`")[1] for line in page.splitlines()
+                    if line.startswith("| `") and line.endswith("(*console only*) |")}
+    assert console_only and console_only < FEATURES
+    source = "void features_{0}_init(void) {{}}\nvoid features_{0}_update(void) {{}}\nvoid features_{0}_draw(void) {{}}\n"
+    provided = c_cartridge(app, client, tmp_path / "provided.prg32", "Features provided", source.format("provided"),
+                           sorted(FEATURES - console_only))
+    assert wasm_states(node, provided, frames=2, every=2)
+    # One cartridge that requires them all: the player's answer is the mask of every feature it lacks.
+    refused = c_cartridge(app, client, tmp_path / "refused.prg32", "Features refused", source.format("refused"),
+                          sorted(console_only))
+    result = run([node, str(ROOT / "tools" / "wasm_harness.mjs"), str(MODULE), str(refused), "1", "1"])
+    assert result.returncode == 3 and "unavailable features 0x" in result.stderr
+    assert int(result.stderr.split("0x")[1], 16).bit_count() == len(console_only)
 
 
 def test_fresh_build_matches_the_committed_module(prg32qt, tmp_path):
